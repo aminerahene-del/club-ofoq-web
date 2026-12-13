@@ -52,7 +52,7 @@
       pointer-events: none;
     }
     header {
-      background: rgba(7, 13, 25, 0.9);
+      background: rgba(7, 13, 25, 0.92);
       border-bottom: 1px solid rgba(245, 176, 39, 0.25);
       padding: 12px 24px;
       display: flex;
@@ -99,7 +99,7 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
     .nav-link {
       color: #e2e8f0;
@@ -108,15 +108,15 @@
       font-size: 15px;
       transition: 0.2s;
     }
-    .nav-link:hover { color: var(--gold); }
+    .nav-link:hover, .nav-link.active { color: var(--gold); }
     .btn-gold {
       background: linear-gradient(135deg, #f5b027 0%, #d97706 100%);
       color: #070d19;
-      padding: 9px 20px;
+      padding: 9px 18px;
       border-radius: 10px;
       text-decoration: none;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14.5px;
       border: none;
       cursor: pointer;
       font-family: inherit;
@@ -134,11 +134,11 @@
       background: rgba(15, 27, 46, 0.75);
       border: 1.5px solid var(--gold);
       color: var(--gold-light);
-      padding: 9px 20px;
+      padding: 8px 18px;
       border-radius: 10px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14.5px;
       transition: 0.2s;
       display: inline-flex;
       align-items: center;
@@ -146,6 +146,20 @@
     }
     .btn-outline-gold:hover {
       background: rgba(245, 176, 39, 0.15);
+    }
+    footer {
+      background: #050a14;
+      border-top: 2px solid rgba(245, 176, 39, 0.35);
+      padding: 20px 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: #f8fafc;
+      margin-top: 50px;
+    }
+    footer span.gold {
+      color: var(--gold);
+      font-weight: 900;
     }
 
     .auth-wrapper {
@@ -264,6 +278,7 @@
       </div>
     </a>
     <nav>
+      <a href="members.html" class="nav-link">قائمة الأعضاء</a>
       <a href="index.html" class="btn-outline-gold">&rarr; الرئيسية</a>
     </nav>
   </header>
@@ -353,6 +368,13 @@
           if (window.turnstile) turnstile.reset();
           captchaToken = '';
         } else {
+          if (data && data.user) {
+            await supabaseClient.from('members').upsert({
+              id: data.user.id,
+              full_name: fullName,
+              major: major || 'غير محدد'
+            });
+          }
           window.location.href = 'profile.html';
         }
       } else {
