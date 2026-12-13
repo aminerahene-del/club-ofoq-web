@@ -83,6 +83,13 @@
       color: #070d19;
     }
 
+    .nav-btn.primary {
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #070d19;
+      font-weight: 800;
+      border: none;
+    }
+
     .nav-btn.admin-link {
       display: none;
       background: rgba(245, 185, 66, 0.16);
@@ -119,6 +126,50 @@
       border-radius: 999px;
       font-size: 0.85rem;
       margin-bottom: 18px;
+    }
+
+    .join-banner {
+      display: none;
+      text-align: right;
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.14), rgba(30, 58, 138, 0.22));
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .join-banner h3 {
+      color: var(--gold);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .join-banner p {
+      color: var(--text-main);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .status-banner {
+      display: none;
+      padding: 14px 18px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .status-banner.pending {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    .status-banner.rejected {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
     }
 
     .avatar-section {
@@ -295,13 +346,38 @@
       <a href="admin.html" class="nav-btn admin-link" id="adminNavBtn">🛡️ لوحة الإدارة</a>
       <a href="index.html" class="nav-btn">الرئيسية</a>
       <a href="members.html" class="nav-btn">← قائمة الأعضاء</a>
+      <a href="profile.html#joinBanner" class="nav-btn primary" id="navJoinBtn" style="display:none;">🚀 طلب انضمام</a>
       <a href="profile.html" class="nav-btn" id="myOwnProfileLink" style="display:none;">ملفي الشخصي</a>
+      <a href="login.html" class="nav-btn" id="loginNavBtn" style="display:none;">تسجيل الدخول</a>
     </div>
   </header>
 
   <main class="container">
     <div class="profile-card" id="profileCard">
       <div class="view-badge" id="viewBadge">وضع المشاهدة فقط — ملف عضو</div>
+
+      <div class="status-banner pending" id="pendingBanner">
+        ⏳ طلب انضمامك إلى نادي أفق قيد المراجعة حالياً من قبل الإدارة.
+      </div>
+      <div class="status-banner rejected" id="rejectedBanner">
+        ❌ نأسف، لم يتم قبول طلب انضمامك السابق. يمكنك تحديث بياناتك وإعادة إرسال الطلب أدناه.
+      </div>
+
+      <div class="join-banner" id="joinBanner">
+        <h3>🚀 انضم إلى عائلة نادي أفق الطلابي</h3>
+        <p>حسابك مسجل كزائر حالياً. اكتب تخصصك ومهاراتك أو سبب رغبتك في الانضمام لإرسال طلب عضوية إلى الإدارة:</p>
+        <form id="joinRequestForm">
+          <div class="form-group">
+            <label>الاسم الكامل</label>
+            <input type="text" id="joinName" required placeholder="أدخل اسمك الكامل" />
+          </div>
+          <div class="form-group">
+            <label>تخصصك الجامعي وسبب رغبتك في الانضمام</label>
+            <textarea id="joinReason" rows="3" required placeholder="مثال: طالب إعلام آلي، مهتم بتنظيم الفعاليات والتصميم..."></textarea>
+          </div>
+          <button type="submit" class="save-btn" id="submitJoinBtn">إرسال طلب الانضمام إلى النادي</button>
+        </form>
+      </div>
 
       <div class="avatar-section">
         <div class="avatar-ring">
@@ -315,7 +391,7 @@
       <span class="profile-role" id="displayRole">...</span>
 
       <div class="info-box">
-        <span class="info-label">نبذة عن العضو</span>
+        <span class="info-label">نبذة تعريفية</span>
         <p class="info-value" id="displayBio">...</p>
       </div>
 
@@ -354,21 +430,26 @@
 
     const defaultAvatar = 'https://ui-avatars.com/api/?background=1e293b&color=f5b942&size=200&name=';
     let currentMember = null;
+    let loggedInProfile = null;
     let isOwner = false;
 
     async function initProfile() {
       const { data: { user } } = await supabaseClient.auth.getUser();
 
       if (user) {
-        const { data: loggedInMember } = await supabaseClient
+        const { data: myData } = await supabaseClient
           .from('members')
-          .select('is_admin')
+          .select('is_admin, status')
           .eq('id', user.id)
           .single();
 
-        if (loggedInMember && loggedInMember.is_admin === true) {
+        loggedInProfile = myData;
+
+        if (myData && myData.is_admin === true) {
           document.getElementById('adminNavBtn').style.display = 'inline-block';
         }
+      } else {
+        document.getElementById('loginNavBtn').style.display = 'inline-block';
       }
 
       const params = new URLSearchParams(window.location.search);
@@ -380,13 +461,32 @@
         return;
       }
 
-      const { data: member, error } = await supabaseClient
+      let { data: member, error } = await supabaseClient
         .from('members')
         .select('*')
         .eq('id', targetId)
         .single();
 
-      if (error || !member) {
+      if ((error || !member) && user && targetId === user.id) {
+        const defaultName = user.user_metadata?.full_name || user.email?.split('@')[0] || 'عضو جديد';
+        const { data: newMember, error: insertError } = await supabaseClient
+          .from('members')
+          .insert({
+            id: user.id,
+            full_name: defaultName,
+            role: 'حساب زائر',
+            status: 'guest'
+          })
+          .select()
+          .single();
+
+        if (!insertError) {
+          member = newMember;
+          loggedInProfile = newMember;
+        }
+      }
+
+      if (!member) {
         document.getElementById('displayName').textContent = 'لم يتم العثور على العضو';
         document.getElementById('displayRole').style.display = 'none';
         document.getElementById('displayBio').textContent = 'تأكد من صحة الرابط أو ارجع إلى قائمة الأعضاء.';
@@ -397,18 +497,22 @@
       isOwner = Boolean(user && (user.id === member.id || user.id === member.user_id));
 
       renderMemberData(member);
-      setupPermissions(user);
+      setupPermissions(user, member);
     }
 
     function renderMemberData(member) {
-      const name = member.full_name || member.name || 'عضو في نادي أفق';
-      const role = member.role || member.department || 'عضو نشط';
+      const name = member.full_name || member.name || 'مستخدم جديد';
+      let roleLabel = member.role || 'عضو نشط';
+      if (member.status === 'guest') roleLabel = 'حساب زائر (غير منضم للنادي بعد)';
+      if (member.status === 'pending') roleLabel = 'بانتظار موافقة الإدارة';
+      if (member.status === 'rejected') roleLabel = 'حساب زائر';
+
       const bio = member.bio || 'لا توجد نبذة مضافة بعد.';
       const skills = member.skills || '';
       const avatar = member.avatar_url || (defaultAvatar + encodeURIComponent(name));
 
       document.getElementById('displayName').textContent = name;
-      document.getElementById('displayRole').textContent = role;
+      document.getElementById('displayRole').textContent = roleLabel;
       document.getElementById('displayBio').textContent = bio;
       document.getElementById('displayAvatar').src = avatar;
 
@@ -422,14 +526,20 @@
       document.getElementById('inputName').value = name;
       document.getElementById('inputBio').value = member.bio || '';
       document.getElementById('inputSkills').value = skills;
+      document.getElementById('joinName').value = name;
+      document.getElementById('joinReason').value = member.bio || '';
     }
 
-    function setupPermissions(user) {
+    function setupPermissions(user, member) {
       const editSection = document.getElementById('editSection');
       const changePhotoBtn = document.getElementById('changePhotoBtn');
       const viewBadge = document.getElementById('viewBadge');
       const logoutBtn = document.getElementById('logoutBtn');
       const myOwnProfileLink = document.getElementById('myOwnProfileLink');
+      const navJoinBtn = document.getElementById('navJoinBtn');
+      const joinBanner = document.getElementById('joinBanner');
+      const pendingBanner = document.getElementById('pendingBanner');
+      const rejectedBanner = document.getElementById('rejectedBanner');
 
       if (isOwner) {
         editSection.style.display = 'block';
@@ -437,16 +547,72 @@
         logoutBtn.style.display = 'block';
         viewBadge.style.display = 'none';
         myOwnProfileLink.style.display = 'none';
+        navJoinBtn.style.display = 'none';
+
+        const status = member.status || 'guest';
+        if (status === 'guest') {
+          joinBanner.style.display = 'block';
+        } else if (status === 'pending') {
+          pendingBanner.style.display = 'block';
+        } else if (status === 'rejected') {
+          rejectedBanner.style.display = 'block';
+          joinBanner.style.display = 'block';
+        }
       } else {
         editSection.style.display = 'none';
         changePhotoBtn.style.display = 'none';
         logoutBtn.style.display = 'none';
         viewBadge.style.display = 'inline-block';
+
+        // إظهار زر طلب الانضمام في الهيدر فقط لمن لديه حساب مسجل (ولم يُقبل كعضو بعد)
         if (user) {
           myOwnProfileLink.style.display = 'inline-block';
+          const myStatus = loggedInProfile ? loggedInProfile.status : 'guest';
+          if (myStatus !== 'approved') {
+            navJoinBtn.style.display = 'inline-block';
+            if (myStatus === 'pending') {
+              navJoinBtn.textContent = '⏳ طلبك قيد المراجعة';
+            }
+          }
         }
       }
     }
+
+    document.getElementById('joinRequestForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isOwner || !currentMember) return;
+
+      const btn = document.getElementById('submitJoinBtn');
+      btn.textContent = 'جاري إرسال الطلب...';
+      btn.disabled = true;
+
+      const updates = {
+        full_name: document.getElementById('joinName').value.trim(),
+        bio: document.getElementById('joinReason').value.trim(),
+        status: 'pending'
+      };
+
+      const { data, error } = await supabaseClient
+        .from('members')
+        .update(updates)
+        .eq('id', currentMember.id)
+        .select()
+        .single();
+
+      btn.textContent = 'إرسال طلب الانضمام إلى النادي';
+      btn.disabled = false;
+
+      if (error) {
+        alert('حدث خطأ أثناء إرسال الطلب: ' + error.message);
+        return;
+      }
+
+      currentMember = data;
+      document.getElementById('joinBanner').style.display = 'none';
+      document.getElementById('rejectedBanner').style.display = 'none';
+      document.getElementById('pendingBanner').style.display = 'block';
+      renderMemberData(data);
+    });
 
     document.getElementById('editForm').addEventListener('submit', async (e) => {
       e.preventDefault();
