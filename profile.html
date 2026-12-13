@@ -189,7 +189,7 @@
       white-space: pre-line;
     }
 
-    /* قسم التعديل الخاص بصاحب الحساب فقط */
+    /* قسم التعديل الخاص بصاحب الحساب فقط (بدون تعديل الدور الإداري) */
     .edit-section {
       display: none;
       text-align: right;
@@ -308,17 +308,13 @@
         <p class="info-value" id="displaySkills"></p>
       </div>
 
-      <!-- نموذج التعديل: يظهر فقط لصاحب الحساب -->
+      <!-- نموذج التعديل: يظهر فقط لصاحب الحساب (بدون إمكانية تغيير الصفة/الدور) -->
       <div class="edit-section" id="editSection">
         <h3>تعديل بيانات ملفي الشخصي</h3>
         <form id="editForm">
           <div class="form-group">
             <label>الاسم الكامل</label>
             <input type="text" id="inputName" required />
-          </div>
-          <div class="form-group">
-            <label>الدور أو اللجنة في النادي</label>
-            <input type="text" id="inputRole" placeholder="مثال: عضو لجنة البرمجة والتطوير" />
           </div>
           <div class="form-group">
             <label>نبذة تعريفية</label>
@@ -398,9 +394,8 @@
         document.getElementById('skillsBox').style.display = 'none';
       }
 
-      // تعبئة حقول التعديل
+      // تعبئة حقول التعديل المسموحة فقط
       document.getElementById('inputName').value = name;
-      document.getElementById('inputRole').value = role;
       document.getElementById('inputBio').value = member.bio || '';
       document.getElementById('inputSkills').value = skills;
     }
@@ -429,7 +424,7 @@
       }
     }
 
-    // حفظ تعديلات الملف الشخصي
+    // حفظ تعديلات الملف الشخصي (الاسم والنبذة والمهارات فقط)
     document.getElementById('editForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isOwner || !currentMember) return;
@@ -440,7 +435,6 @@
 
       const updates = {
         full_name: document.getElementById('inputName').value.trim(),
-        role: document.getElementById('inputRole').value.trim(),
         bio: document.getElementById('inputBio').value.trim(),
         skills: document.getElementById('inputSkills').value.trim()
       };
