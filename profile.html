@@ -365,15 +365,15 @@
 
       <div class="join-banner" id="joinBanner">
         <h3>🚀 انضم إلى عائلة نادي أفق الطلابي</h3>
-        <p>حسابك مسجل كزائر حالياً. اكتب تخصصك ومهاراتك أو سبب رغبتك في الانضمام لإرسال طلب عضوية إلى الإدارة:</p>
+        <p>حسابك مسجل كزائر حالياً. أدخل اسمك الكامل وأحد حساباتك في وسائل التواصل الاجتماعي (إنستغرام، فيسبوك، تيليغرام...) لكي تتواصل معك الإدارة:</p>
         <form id="joinRequestForm">
           <div class="form-group">
             <label>الاسم الكامل</label>
             <input type="text" id="joinName" required placeholder="أدخل اسمك الكامل" />
           </div>
           <div class="form-group">
-            <label>تخصصك الجامعي وسبب رغبتك في الانضمام</label>
-            <textarea id="joinReason" rows="3" required placeholder="مثال: طالب إعلام آلي، مهتم بتنظيم الفعاليات والتصميم..."></textarea>
+            <label>أحد حساباتك في وسائل التواصل الاجتماعي للتواصل معك</label>
+            <input type="text" id="joinReason" required placeholder="مثال: Instagram: @username أو رابط حسابك على فيسبوك / تيليغرام" />
           </div>
           <button type="submit" class="save-btn" id="submitJoinBtn">إرسال طلب الانضمام إلى النادي</button>
         </form>
@@ -391,7 +391,7 @@
       <span class="profile-role" id="displayRole">...</span>
 
       <div class="info-box">
-        <span class="info-label">نبذة تعريفية</span>
+        <span class="info-label">نبذة تعريفية / وسيلة التواصل</span>
         <p class="info-value" id="displayBio">...</p>
       </div>
 
@@ -564,7 +564,6 @@
         logoutBtn.style.display = 'none';
         viewBadge.style.display = 'inline-block';
 
-        // إظهار زر طلب الانضمام في الهيدر فقط لمن لديه حساب مسجل (ولم يُقبل كعضو بعد)
         if (user) {
           myOwnProfileLink.style.display = 'inline-block';
           const myStatus = loggedInProfile ? loggedInProfile.status : 'guest';
