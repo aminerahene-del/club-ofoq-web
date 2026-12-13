@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم الإدارة - نادي أفق الطلابي</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#070d19" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-dark: #070d19;
+      --card-bg: rgba(15, 25, 45, 0.9);
+      --gold: #f5b942;
+      --gold-light: #ffd875;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-gold: rgba(245, 185, 66, 0.28);
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(245, 185, 66, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(30, 58, 138, 0.25) 0%, transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 50px;
+      display: none; /* مخفي حتى يتم التحقق من صلاحية الإدارة */
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      background: rgba(7, 13, 25, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .admin-pill {
+      background: rgba(245, 185, 66, 0.16);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-gold);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.25s;
+    }
+
+    .nav-btn:hover {
+      background: var(--gold);
+      color: #070d19;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 28px 18px;
+    }
+
+    /* بطاقات الإحصائيات */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-info span {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stat-info strong {
+      font-size: 1.8rem;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .stat-icon {
+      font-size: 2rem;
+      background: rgba(245, 185, 66, 0.12);
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* التبويبات */
+    .tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-gold);
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #070d19;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .search-bar {
+      width: 100%;
+      max-width: 450px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: var(--card-bg);
+      color: var(--text-main);
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    /* بطاقات الطلبات والأعضاء */
+    .list-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .item-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .member-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .member-meta img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+    }
+
+    .member-details h3 {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .member-details p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .badge-admin {
+      background: rgba(245, 185, 66, 0.2);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      font-size: 0.75rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .role-input {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: rgba(7, 13, 25, 0.85);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      width: 200px;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.88;
+    }
+
+    .btn-approve {
+      background: var(--green);
+      color: #052e16;
+    }
+
+    .btn-reject, .btn-delete {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .btn-save {
+      background: var(--gold);
+      color: #070d19;
+    }
+
+    .btn-admin-toggle {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px dashed var(--border-gold);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">
+      ✨ نادي أفق الطلابي
+      <span class="admin-pill">لوحة الإدارة</span>
+    </a>
+    <div class="nav-actions">
+      <a href="members.html" class="nav-btn">قائمة الأعضاء</a>
+      <a href="profile.html" class="nav-btn">ملفي الشخصي</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- الإحصائيات -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-info">
+          <span>طلبات الانضمام المعلقة</span>
+          <strong id="pendingCount">0</strong>
+        </div>
+        <div class="stat-icon">⏳</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info">
+          <span>الأعضاء المقبولون</span>
+          <strong id="approvedCount">0</strong>
+        </div>
+        <div class="stat-icon">👥</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-info">
+          <span>فريق الإدارة</span>
+          <strong id="adminsCount">0</strong>
+        </div>
+        <div class="stat-icon">🛡️</div>
+      </div>
+    </div>
+
+    <!-- التبويبات -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('pendingTab', this)">طلبات الانضمام المعلقة</button>
+      <button class="tab-btn" onclick="switchTab('membersTab', this)">إدارة الأعضاء والرتب</button>
+    </div>
+
+    <!-- قسم طلبات الانضمام -->
+    <div id="pendingTab" class="tab-content active">
+      <div class="list-grid" id="pendingList">
+        <div class="empty-state">جاري تحميل الطلبات...</div>
+      </div>
+    </div>
+
+    <!-- قسم إدارة الأعضاء -->
+    <div id="membersTab" class="tab-content">
+      <input type="text" id="memberSearch" class="search-bar" placeholder="ابحث عن عضو بالاسم أو الرتبة..." />
+      <div class="list-grid" id="approvedList">
+        <div class="empty-state">جاري تحميل الأعضاء...</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://sichzcohndhpqafwrili.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const defaultAvatar = 'https://ui-avatars.com/api/?background=1e293b&color=f5b942&size=200&name=';
+    let currentUserId = null;
+    let allMembers = [];
+
+    // 1. التحقق من صلاحية الإدارة قبل عرض الصفحة
+    async function verifyAdminAccess() {
+      const { data: { user } } = await supabaseClient.auth.getUser();
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      currentUserId = user.id;
+
+      const { data: profile, error } = await supabaseClient
+        .from('members')
+        .select('is_admin')
+        .eq('id', user.id)
+        .single();
+
+      if (error || !profile || profile.is_admin !== true) {
+        alert('عذراً، هذه الصفحة مخصصة لإدارة النادي فقط.');
+        window.location.href = 'index.html';
+        return;
+      }
+
+      // إظهار الصفحة بعد التأكد أنه مدير
+      document.body.style.display = 'block';
+      loadAllData();
+    }
+
+    // 2. جلب البيانات
+    async function loadAllData() {
+      const { data, error } = await supabaseClient
+        .from('members')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        alert('خطأ في جلب البيانات: ' + error.message);
+        return;
+      }
+
+      allMembers = data || [];
+      renderDashboard();
+    }
+
+    function renderDashboard(searchTerm = '') {
+      const pending = allMembers.filter(m => m.status === 'pending');
+      const approved = allMembers.filter(m => m.status !== 'pending');
+      const admins = allMembers.filter(m => m.is_admin === true);
+
+      document.getElementById('pendingCount').textContent = pending.length;
+      document.getElementById('approvedCount').textContent = approved.length;
+      document.getElementById('adminsCount').textContent = admins.length;
+
+      // عرض الطلبات المعلقة
+      const pendingContainer = document.getElementById('pendingList');
+      if (pending.length === 0) {
+        pendingContainer.innerHTML = '<div class="empty-state">لا توجد طلبات انضمام معلقة حالياً ✨</div>';
+      } else {
+        pendingContainer.innerHTML = '';
+        pending.forEach(req => {
+          const name = req.full_name || req.name || 'متقدم جديد';
+          const avatar = req.avatar_url || (defaultAvatar + encodeURIComponent(name));
+          const info = req.bio || req.department || 'يرغب في الانضمام إلى نادي أفق الطلابي';
+
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <div class="member-meta">
+              <img src="${avatar}" alt="${name}" />
+              <div class="member-details">
+                <h3>${name}</h3>
+                <p>${info}</p>
+              </div>
+            </div>
+            <div class="controls">
+              <button class="btn btn-approve" onclick="approveMember('${req.id}')">✓ قبول العضو</button>
+              <button class="btn btn-reject" onclick="deleteMember('${req.id}', '${name}')">✕ رفض</button>
+            </div>
+          `;
+          pendingContainer.appendChild(card);
+        });
+      }
+
+      // عرض الأعضاء المقبولين
+      const filteredApproved = approved.filter(m => {
+        const name = (m.full_name || m.name || '').toLowerCase();
+        const role = (m.role || '').toLowerCase();
+        return name.includes(searchTerm) || role.includes(searchTerm);
+      });
+
+      const approvedContainer = document.getElementById('approvedList');
+      if (filteredApproved.length === 0) {
+        approvedContainer.innerHTML = '<div class="empty-state">لا يوجد أعضاء مطابقون.</div>';
+      } else {
+        approvedContainer.innerHTML = '';
+        filteredApproved.forEach(member => {
+          const name = member.full_name || member.name || 'عضو';
+          const role = member.role || 'عضو نشط';
+          const avatar = member.avatar_url || (defaultAvatar + encodeURIComponent(name));
+          const isAdmin = member.is_admin === true;
+          const isSelf = member.id === currentUserId;
+
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <div class="member-meta">
+              <img src="${avatar}" alt="${name}" />
+              <div class="member-details">
+                <h3>
+                  ${name}
+                  ${isAdmin ? '<span class="badge-admin">إدارة (Admin)</span>' : ''}
+                </h3>
+                <p>${member.bio || 'عضو في نادي أفق'}</p>
+              </div>
+            </div>
+            <div class="controls">
+              <input type="text" class="role-input" id="role-${member.id}" value="${role}" placeholder="رتبة أو لجنة العضو" />
+              <button class="btn btn-save" onclick="updateRole('${member.id}')">حفظ الرتبة</button>
+              ${!isSelf ? `
+                <button class="btn btn-admin-toggle" onclick="toggleAdmin('${member.id}', ${isAdmin})">
+                  ${isAdmin ? 'سحب الإدارة' : 'منح إدارة'}
+                </button>
+                <button class="btn btn-delete" onclick="deleteMember('${member.id}', '${name}')">حذف</button>
+              ` : ''}
+            </div>
+          `;
+          approvedContainer.appendChild(card);
+        });
+      }
+    }
+
+    // قبول عضو
+    async function approveMember(id) {
+      const { error } = await supabaseClient
+        .from('members')
+        .update({ status: 'approved', role: 'عضو نشط' })
+        .eq('id', id);
+
+      if (error) return alert('خطأ: ' + error.message);
+      loadAllData();
+    }
+
+    // تحديث رتبة العضو
+    async function updateRole(id) {
+      const newRole = document.getElementById(`role-${id}`).value.trim();
+      if (!newRole) return alert('يرجى كتابة الرتبة أولاً');
+
+      const { error } = await supabaseClient
+        .from('members')
+        .update({ role: newRole })
+        .eq('id', id);
+
+      if (error) return alert('تعذر حفظ الرتبة: ' + error.message);
+      alert('تم تحديث رتبة العضو بنجاح!');
+      loadAllData();
+    }
+
+    // منح أو سحب صلاحية الإدارة
+    async function toggleAdmin(id, currentStatus) {
+      const actionText = currentStatus ? 'سحب صلاحية الإدارة من' : 'منح صلاحية الإدارة لـ';
+      if (!confirm(`هل أنت متأكد من ${actionText} هذا العضو؟`)) return;
+
+      const { error } = await supabaseClient
+        .from('members')
+        .update({ is_admin: !currentStatus })
+        .eq('id', id);
+
+      if (error) return alert('خطأ: ' + error.message);
+      loadAllData();
+    }
+
+    // رفض طلب أو حذف عضو
+    async function deleteMember(id, name) {
+      if (!confirm(`هل أنت متأكد من حذف/رفض "${name}"؟`)) return;
+
+      const { error } = await supabaseClient
+        .from('members')
+        .delete()
+        .eq('id', id);
+
+      if (error) return alert('خطأ: ' + error.message);
+      loadAllData();
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    document.getElementById('memberSearch').addEventListener('input', (e) => {
+      renderDashboard(e.target.value.trim().toLowerCase());
+    });
+
+    verifyAdminAccess();
+  </script>
+</body>
+</html>
