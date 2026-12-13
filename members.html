@@ -81,9 +81,16 @@
       transition: 0.25s;
     }
 
-    .nav-btn:hover, .nav-btn.primary {
+    .nav-btn:hover {
       background: var(--gold);
       color: #070d19;
+    }
+
+    .nav-btn.primary {
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #070d19;
+      font-weight: 800;
+      border: none;
     }
 
     .nav-btn.admin-link {
@@ -239,7 +246,8 @@
     <div class="nav-actions">
       <a href="admin.html" class="nav-btn admin-link" id="adminNavBtn">🛡️ لوحة الإدارة</a>
       <a href="index.html" class="nav-btn">الرئيسية</a>
-      <a href="profile.html" class="nav-btn primary" id="myProfileBtn">حسابي</a>
+      <a href="profile.html#joinBanner" class="nav-btn primary" id="navJoinBtn" style="display:none;">🚀 طلب انضمام</a>
+      <a href="login.html" class="nav-btn" id="authBtn">تسجيل الدخول</a>
     </div>
   </header>
 
@@ -266,18 +274,38 @@
     let allMembers = [];
     const defaultAvatar = 'https://ui-avatars.com/api/?background=1e293b&color=f5b942&size=200&name=';
 
-    async function checkAdminAccess() {
+    async function checkUserHeader() {
       const { data: { user } } = await supabaseClient.auth.getUser();
-      if (!user) return;
+      const authBtn = document.getElementById('authBtn');
+      const navJoinBtn = document.getElementById('navJoinBtn');
+
+      // إذا لم يكن لديه حساب، يبقى زر طلب الانضمام مخفياً
+      if (!user) {
+        navJoinBtn.style.display = 'none';
+        return;
+      }
+
+      authBtn.textContent = 'ملفي الشخصي';
+      authBtn.href = 'profile.html';
 
       const { data: member } = await supabaseClient
         .from('members')
-        .select('is_admin')
+        .select('is_admin, status')
         .eq('id', user.id)
         .single();
 
       if (member && member.is_admin === true) {
         document.getElementById('adminNavBtn').style.display = 'inline-block';
+      }
+
+      const status = member ? member.status : 'guest';
+      if (status === 'approved') {
+        navJoinBtn.style.display = 'none';
+      } else if (status === 'pending') {
+        navJoinBtn.style.display = 'inline-block';
+        navJoinBtn.textContent = '⏳ طلبك قيد المراجعة';
+      } else {
+        navJoinBtn.style.display = 'inline-block';
       }
     }
 
@@ -287,7 +315,7 @@
       const { data, error } = await supabaseClient
         .from('members')
         .select('*')
-        .neq('status', 'pending')
+        .eq('status', 'approved')
         .order('created_at', { ascending: true });
 
       if (error) {
@@ -344,7 +372,7 @@
       renderMembers(filtered);
     });
 
-    checkAdminAccess();
+    checkUserHeader();
     fetchMembers();
   </script>
 </body>
