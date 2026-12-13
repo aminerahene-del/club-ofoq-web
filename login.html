@@ -14,11 +14,19 @@
       background: #0b1120;
       color: #f8fafc;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
       padding: 16px;
     }
+    .back-home {
+      color: #94a3b8;
+      text-decoration: none;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .back-home:hover { color: #e09819; }
     .card {
       background: #1e293b;
       border: 1px solid #e09819;
@@ -109,6 +117,7 @@
   </style>
 </head>
 <body>
+  <a href="index.html" class="back-home">&rarr; العودة إلى الصفحة الرئيسية</a>
   <div class="card">
     <h2>نادي أفق الطلابي</h2>
     <p class="subtitle">بوابة الأعضاء والطلبة</p>
@@ -122,11 +131,11 @@
       <div id="signup-fields" style="display: none;">
         <input type="text" id="full-name" placeholder="الاسم واللقب الكامل" />
         <input type="text" id="major" placeholder="التخصص / السنة الدراسية" />
+        <input type="tel" id="phone" placeholder="رقم الهاتف (اختياري)" />
       </div>
       <input type="email" id="email" placeholder="البريد الإلكتروني" required />
       <input type="password" id="password" placeholder="كلمة المرور (6 أحرف على الأقل)" required />
 
-      <!-- مربع التحقق من أنه إنسان Cloudflare Turnstile -->
       <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtZ4p3r1pAvzxxo" data-callback="onCaptchaSuccess" data-expired-callback="onCaptchaExpired"></div>
 
       <button type="submit" class="submit-btn" id="submit-btn">دخول</button>
@@ -142,13 +151,8 @@
     let mode = 'login';
     let captchaToken = '';
 
-    function onCaptchaSuccess(token) {
-      captchaToken = token;
-    }
-
-    function onCaptchaExpired() {
-      captchaToken = '';
-    }
+    function onCaptchaSuccess(token) { captchaToken = token; }
+    function onCaptchaExpired() { captchaToken = ''; }
 
     function switchMode(newMode) {
       mode = newMode;
@@ -161,7 +165,7 @@
     }
 
     supabaseClient.auth.getSession().then(({ data }) => {
-      if (data.session) window.location.href = 'index.html';
+      if (data.session) window.location.href = 'profile.html';
     });
 
     document.getElementById('auth-form').addEventListener('submit', async (e) => {
@@ -180,13 +184,14 @@
       if (mode === 'signup') {
         const fullName = document.getElementById('full-name').value.trim();
         const major = document.getElementById('major').value.trim();
+        const phone = document.getElementById('phone').value.trim();
 
         const { data, error } = await supabaseClient.auth.signUp({
           email,
           password,
           options: {
             captchaToken,
-            data: { full_name: fullName, major: major }
+            data: { full_name: fullName, major: major, phone: phone }
           }
         });
 
@@ -195,7 +200,7 @@
           if (window.turnstile) turnstile.reset();
           captchaToken = '';
         } else {
-          window.location.href = 'index.html';
+          window.location.href = 'profile.html';
         }
       } else {
         const { data, error } = await supabaseClient.auth.signInWithPassword({
@@ -209,7 +214,7 @@
           if (window.turnstile) turnstile.reset();
           captchaToken = '';
         } else {
-          window.location.href = 'index.html';
+          window.location.href = 'profile.html';
         }
       }
     });
