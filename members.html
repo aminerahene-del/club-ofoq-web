@@ -48,6 +48,8 @@
       position: sticky;
       top: 0;
       z-index: 100;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .brand {
@@ -62,8 +64,9 @@
 
     .nav-actions {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .nav-btn {
@@ -79,6 +82,18 @@
     }
 
     .nav-btn:hover, .nav-btn.primary {
+      background: var(--gold);
+      color: #070d19;
+    }
+
+    .nav-btn.admin-link {
+      display: none;
+      background: rgba(245, 185, 66, 0.16);
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+
+    .nav-btn.admin-link:hover {
       background: var(--gold);
       color: #070d19;
     }
@@ -222,6 +237,7 @@
   <header>
     <a href="index.html" class="brand">✨ نادي أفق الطلابي</a>
     <div class="nav-actions">
+      <a href="admin.html" class="nav-btn admin-link" id="adminNavBtn">🛡️ لوحة الإدارة</a>
       <a href="index.html" class="nav-btn">الرئيسية</a>
       <a href="profile.html" class="nav-btn primary" id="myProfileBtn">حسابي</a>
     </div>
@@ -250,12 +266,28 @@
     let allMembers = [];
     const defaultAvatar = 'https://ui-avatars.com/api/?background=1e293b&color=f5b942&size=200&name=';
 
+    async function checkAdminAccess() {
+      const { data: { user } } = await supabaseClient.auth.getUser();
+      if (!user) return;
+
+      const { data: member } = await supabaseClient
+        .from('members')
+        .select('is_admin')
+        .eq('id', user.id)
+        .single();
+
+      if (member && member.is_admin === true) {
+        document.getElementById('adminNavBtn').style.display = 'inline-block';
+      }
+    }
+
     async function fetchMembers() {
       const grid = document.getElementById('membersGrid');
 
       const { data, error } = await supabaseClient
         .from('members')
         .select('*')
+        .neq('status', 'pending')
         .order('created_at', { ascending: true });
 
       if (error) {
@@ -312,6 +344,7 @@
       renderMembers(filtered);
     });
 
+    checkAdminAccess();
     fetchMembers();
   </script>
 </body>
