@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نادي أفق - تسجيل الدخول</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #e09819;
+      border-radius: 16px;
+      padding: 32px 24px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+    h2 {
+      color: #e09819;
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-size: 26px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: #0f172a;
+      padding: 6px;
+      border-radius: 10px;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: transparent;
+      color: #94a3b8;
+      font-weight: bold;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+    .tab.active {
+      background: #e09819;
+      color: #0b1120;
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #e09819;
+    }
+    .cf-turnstile {
+      margin: 14px 0;
+      display: flex;
+      justify-content: center;
+    }
+    button.submit-btn {
+      width: 100%;
+      padding: 13px;
+      background: #e09819;
+      color: #0b1120;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button.submit-btn:hover {
+      background: #f59e0b;
+    }
+    .msg {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 14px;
+      color: #facc15;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>نادي أفق الطلابي</h2>
+    <p class="subtitle">بوابة الأعضاء والطلبة</p>
+
+    <div class="tabs">
+      <button type="button" class="tab active" id="tab-login" onclick="switchMode('login')">تسجيل الدخول</button>
+      <button type="button" class="tab" id="tab-signup" onclick="switchMode('signup')">حساب جديد</button>
+    </div>
+
+    <form id="auth-form">
+      <div id="signup-fields" style="display: none;">
+        <input type="text" id="full-name" placeholder="الاسم واللقب الكامل" />
+        <input type="text" id="major" placeholder="التخصص / السنة الدراسية" />
+      </div>
+      <input type="email" id="email" placeholder="البريد الإلكتروني" required />
+      <input type="password" id="password" placeholder="كلمة المرور (6 أحرف على الأقل)" required />
+
+      <!-- مربع التحقق من أنه إنسان Cloudflare Turnstile -->
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtZ4p3r1pAvzxxo" data-callback="onCaptchaSuccess" data-expired-callback="onCaptchaExpired"></div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">دخول</button>
+    </form>
+    <div class="msg" id="message"></div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://sichzcohndhpqafwrili.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpY2h6Y29obmRocHFhZndyaWxpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMDExMTcsImV4cCI6MjExMjY3NzExN30.eF0AP3AMmwFbQPqk9VdeHXDivGw0fDEbY-VP3prKFq4";
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let mode = 'login';
+    let captchaToken = '';
+
+    function onCaptchaSuccess(token) {
+      captchaToken = token;
+    }
+
+    function onCaptchaExpired() {
+      captchaToken = '';
+    }
+
+    function switchMode(newMode) {
+      mode = newMode;
+      document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+      document.getElementById('tab-signup').classList.toggle('active', mode === 'signup');
+      document.getElementById('signup-fields').style.display = mode === 'signup' ? 'block' : 'none';
+      document.getElementById('full-name').required = mode === 'signup';
+      document.getElementById('submit-btn').textContent = mode === 'login' ? 'دخول' : 'إنشاء الحساب';
+      document.getElementById('message').textContent = '';
+    }
+
+    supabaseClient.auth.getSession().then(({ data }) => {
+      if (data.session) window.location.href = 'index.html';
+    });
+
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('message');
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!captchaToken) {
+        msg.textContent = 'يرجى إتمام التحقق من أنك إنسان أولاً.';
+        return;
+      }
+
+      msg.textContent = 'جاري المعالجة...';
+
+      if (mode === 'signup') {
+        const fullName = document.getElementById('full-name').value.trim();
+        const major = document.getElementById('major').value.trim();
+
+        const { data, error } = await supabaseClient.auth.signUp({
+          email,
+          password,
+          options: {
+            captchaToken,
+            data: { full_name: fullName, major: major }
+          }
+        });
+
+        if (error) {
+          msg.textContent = 'خطأ: ' + error.message;
+          if (window.turnstile) turnstile.reset();
+          captchaToken = '';
+        } else {
+          window.location.href = 'index.html';
+        }
+      } else {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email,
+          password,
+          options: { captchaToken }
+        });
+
+        if (error) {
+          msg.textContent = 'بيانات الدخول غير صحيحة: ' + error.message;
+          if (window.turnstile) turnstile.reset();
+          captchaToken = '';
+        } else {
+          window.location.href = 'index.html';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
