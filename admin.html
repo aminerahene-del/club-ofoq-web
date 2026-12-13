@@ -37,7 +37,7 @@
       color: var(--text-main);
       min-height: 100vh;
       padding-bottom: 50px;
-      display: none; /* مخفي حتى يتم التحقق من صلاحية الإدارة */
+      display: none;
     }
 
     header {
@@ -103,7 +103,6 @@
       padding: 28px 18px;
     }
 
-    /* بطاقات الإحصائيات */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -145,7 +144,6 @@
       justify-content: center;
     }
 
-    /* التبويبات */
     .tabs {
       display: flex;
       gap: 12px;
@@ -193,7 +191,6 @@
       outline: none;
     }
 
-    /* بطاقات الطلبات والأعضاء */
     .list-grid {
       display: flex;
       flex-direction: column;
@@ -323,13 +320,13 @@
       <span class="admin-pill">لوحة الإدارة</span>
     </a>
     <div class="nav-actions">
+      <a href="index.html" class="nav-btn">الرئيسية</a>
       <a href="members.html" class="nav-btn">قائمة الأعضاء</a>
       <a href="profile.html" class="nav-btn">ملفي الشخصي</a>
     </div>
   </header>
 
   <main class="container">
-    <!-- الإحصائيات -->
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-info">
@@ -354,20 +351,17 @@
       </div>
     </div>
 
-    <!-- التبويبات -->
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('pendingTab', this)">طلبات الانضمام المعلقة</button>
       <button class="tab-btn" onclick="switchTab('membersTab', this)">إدارة الأعضاء والرتب</button>
     </div>
 
-    <!-- قسم طلبات الانضمام -->
     <div id="pendingTab" class="tab-content active">
       <div class="list-grid" id="pendingList">
         <div class="empty-state">جاري تحميل الطلبات...</div>
       </div>
     </div>
 
-    <!-- قسم إدارة الأعضاء -->
     <div id="membersTab" class="tab-content">
       <input type="text" id="memberSearch" class="search-bar" placeholder="ابحث عن عضو بالاسم أو الرتبة..." />
       <div class="list-grid" id="approvedList">
@@ -385,7 +379,6 @@
     let currentUserId = null;
     let allMembers = [];
 
-    // 1. التحقق من صلاحية الإدارة قبل عرض الصفحة
     async function verifyAdminAccess() {
       const { data: { user } } = await supabaseClient.auth.getUser();
       if (!user) {
@@ -407,12 +400,10 @@
         return;
       }
 
-      // إظهار الصفحة بعد التأكد أنه مدير
       document.body.style.display = 'block';
       loadAllData();
     }
 
-    // 2. جلب البيانات
     async function loadAllData() {
       const { data, error } = await supabaseClient
         .from('members')
@@ -437,7 +428,6 @@
       document.getElementById('approvedCount').textContent = approved.length;
       document.getElementById('adminsCount').textContent = admins.length;
 
-      // عرض الطلبات المعلقة
       const pendingContainer = document.getElementById('pendingList');
       if (pending.length === 0) {
         pendingContainer.innerHTML = '<div class="empty-state">لا توجد طلبات انضمام معلقة حالياً ✨</div>';
@@ -467,7 +457,6 @@
         });
       }
 
-      // عرض الأعضاء المقبولين
       const filteredApproved = approved.filter(m => {
         const name = (m.full_name || m.name || '').toLowerCase();
         const role = (m.role || '').toLowerCase();
@@ -515,7 +504,6 @@
       }
     }
 
-    // قبول عضو
     async function approveMember(id) {
       const { error } = await supabaseClient
         .from('members')
@@ -526,7 +514,6 @@
       loadAllData();
     }
 
-    // تحديث رتبة العضو
     async function updateRole(id) {
       const newRole = document.getElementById(`role-${id}`).value.trim();
       if (!newRole) return alert('يرجى كتابة الرتبة أولاً');
@@ -541,7 +528,6 @@
       loadAllData();
     }
 
-    // منح أو سحب صلاحية الإدارة
     async function toggleAdmin(id, currentStatus) {
       const actionText = currentStatus ? 'سحب صلاحية الإدارة من' : 'منح صلاحية الإدارة لـ';
       if (!confirm(`هل أنت متأكد من ${actionText} هذا العضو؟`)) return;
@@ -555,7 +541,6 @@
       loadAllData();
     }
 
-    // رفض طلب أو حذف عضو
     async function deleteMember(id, name) {
       if (!confirm(`هل أنت متأكد من حذف/رفض "${name}"؟`)) return;
 
