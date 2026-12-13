@@ -51,7 +51,7 @@
       pointer-events: none;
     }
     header {
-      background: rgba(7, 13, 25, 0.9);
+      background: rgba(7, 13, 25, 0.92);
       border-bottom: 1px solid rgba(245, 176, 39, 0.25);
       padding: 12px 24px;
       display: flex;
@@ -98,7 +98,7 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
     .nav-link {
       color: #e2e8f0;
@@ -107,15 +107,15 @@
       font-size: 15px;
       transition: 0.2s;
     }
-    .nav-link:hover { color: var(--gold); }
+    .nav-link:hover, .nav-link.active { color: var(--gold); }
     .btn-gold {
       background: linear-gradient(135deg, #f5b027 0%, #d97706 100%);
       color: #070d19;
-      padding: 9px 20px;
+      padding: 9px 18px;
       border-radius: 10px;
       text-decoration: none;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14.5px;
       border: none;
       cursor: pointer;
       font-family: inherit;
@@ -133,11 +133,11 @@
       background: rgba(15, 27, 46, 0.75);
       border: 1.5px solid var(--gold);
       color: var(--gold-light);
-      padding: 9px 20px;
+      padding: 8px 18px;
       border-radius: 10px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14.5px;
       transition: 0.2s;
       display: inline-flex;
       align-items: center;
@@ -145,6 +145,20 @@
     }
     .btn-outline-gold:hover {
       background: rgba(245, 176, 39, 0.15);
+    }
+    footer {
+      background: #050a14;
+      border-top: 2px solid rgba(245, 176, 39, 0.35);
+      padding: 20px 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: #f8fafc;
+      margin-top: 50px;
+    }
+    footer span.gold {
+      color: var(--gold);
+      font-weight: 900;
     }
 
     .logout-btn {
@@ -206,19 +220,18 @@
       box-shadow: 0 0 18px rgba(245, 176, 39, 0.4);
     }
     .profile-title h1 {
-      margin: 0 0 4px;
+      margin: 0 0 6px;
       font-size: 23px;
       color: #ffffff;
     }
     .badge {
       display: inline-block;
-      background: rgba(245, 176, 39, 0.16);
-      color: var(--gold-light);
-      border: 1px solid rgba(245, 176, 39, 0.45);
-      padding: 3px 12px;
+      background: linear-gradient(135deg, #f5b027, #d97706);
+      color: #070d19;
+      padding: 4px 14px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 900;
     }
     .info-grid {
       display: grid;
@@ -288,6 +301,7 @@
       </div>
     </a>
     <nav>
+      <a href="members.html" class="nav-link">قائمة الأعضاء</a>
       <a href="index.html" class="btn-outline-gold">الرئيسية</a>
       <button class="logout-btn" onclick="logout()">خروج</button>
     </nav>
@@ -300,7 +314,7 @@
           <div class="avatar" id="avatar-letter">أ</div>
           <div class="profile-title">
             <h1 id="display-name">جاري التحميل...</h1>
-            <span class="badge">بطاقة عضوية رسمية • OFOQ CLUB</span>
+            <span class="badge" id="display-role">★ عضو نشط</span>
           </div>
         </div>
       </div>
@@ -340,6 +354,8 @@
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpY2h6Y29obmRocHFhZndyaWxpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMDExMTcsImV4cCI6MjExMjY3NzExN30.eF0AP3AMmwFbQPqk9VdeHXDivGw0fDEbY-VP3prKFq4";
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    let currentUserId = null;
+
     async function loadProfile() {
       const { data: { session } } = await supabaseClient.auth.getSession();
       if (!session) {
@@ -348,13 +364,33 @@
       }
 
       const user = session.user;
+      currentUserId = user.id;
       const meta = user.user_metadata || {};
       const fullName = meta.full_name || 'عضو نادي أفق';
       const major = meta.major || 'غير محدد';
       const phone = meta.phone || 'غير مضاف';
       const joinedDate = new Date(user.created_at).toLocaleDateString('ar-DZ');
 
+      // جلب الرتبة من جدول members
+      const { data: memberRow } = await supabaseClient
+        .from('members')
+        .select('role, full_name, major')
+        .eq('id', user.id)
+        .single();
+
+      const role = (memberRow && memberRow.role) ? memberRow.role : 'عضو نشط';
+
+      // ضمان وجود سجل للعضو في جدول members إذا سجّل قبل إنشاء الجدول
+      if (!memberRow) {
+        await supabaseClient.from('members').upsert({
+          id: user.id,
+          full_name: fullName,
+          major: major
+        });
+      }
+
       document.getElementById('display-name').textContent = fullName;
+      document.getElementById('display-role').textContent = '★ ' + role;
       document.getElementById('avatar-letter').textContent = fullName.charAt(0);
       document.getElementById('display-email').textContent = user.email;
       document.getElementById('display-major').textContent = major;
@@ -379,6 +415,14 @@
       const { error } = await supabaseClient.auth.updateUser({
         data: { full_name: fullName, major: major, phone: phone }
       });
+
+      if (currentUserId) {
+        await supabaseClient.from('members').upsert({
+          id: currentUserId,
+          full_name: fullName,
+          major: major || 'غير محدد'
+        });
+      }
 
       if (error) {
         msg.style.color = '#ef4444';
