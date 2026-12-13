@@ -97,7 +97,13 @@
       font-size: 0.98rem;
       cursor: pointer;
       border: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
     }
 
     .btn-primary {
@@ -106,7 +112,7 @@
       box-shadow: 0 8px 24px rgba(245, 185, 66, 0.28);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       transform: translateY(-2px);
       box-shadow: 0 12px 30px rgba(245, 185, 66, 0.42);
     }
@@ -364,6 +370,59 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
     }
 
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(245, 185, 66, 0.12));
+      border: 1.5px solid #34d399;
+      border-radius: 18px;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .success-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: rgba(52, 211, 153, 0.2);
+      border: 2px solid #34d399;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #34d399;
+    }
+
+    .success-box h3 {
+      color: #6ee7b7;
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .success-box p {
+      color: var(--text-main);
+      margin-bottom: 20px;
+      font-size: 1.02rem;
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid #f87171;
+      color: #fca5a5;
+      text-align: center;
+      font-size: 0.94rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border-gold);
@@ -426,13 +485,9 @@
           </defs>
           <circle cx="100" cy="100" r="92" fill="#091326" stroke="url(#goldGrad)" stroke-width="5"/>
           <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(245,185,66,0.3)" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <!-- Sun -->
           <circle cx="100" cy="78" r="32" fill="url(#goldGrad)"/>
-          <!-- Mountains -->
           <path d="M32 132 L76 74 L102 104 L126 68 L168 132 Z" fill="#0D1B36" stroke="url(#goldGrad)" stroke-width="3" stroke-linejoin="round"/>
-          <!-- Orbit Ring -->
           <ellipse cx="100" cy="108" rx="82" ry="22" transform="rotate(-14 100 108)" fill="none" stroke="url(#goldGrad)" stroke-width="4.5"/>
-          <!-- Title -->
           <text x="100" y="96" text-anchor="middle" fill="#FFD97D" font-size="15" font-weight="bold">نادي</text>
           <text x="100" y="126" text-anchor="middle" fill="#FFFFFF" font-size="34" font-weight="900">أفق</text>
           <text x="100" y="154" text-anchor="middle" fill="#F5B942" font-size="11" font-weight="bold">نتعلم • نلعب • نكتشف معًا</text>
@@ -566,7 +621,7 @@
     </div>
   </section>
 
-  <!-- Registration Form (Direct POST to Formspree for 100% compatibility) -->
+  <!-- Registration Form (AJAX fetch so user stays on page with Arabic confirmation) -->
   <section id="join">
     <div class="container">
       <div class="section-head">
@@ -575,7 +630,7 @@
       </div>
 
       <div class="join-box">
-        <form action="https://formspree.io/f/xdezeqwl" method="POST">
+        <form id="joinForm" action="https://formspree.io/f/xdezeqwl" method="POST">
           <div class="form-group">
             <label for="full_name">الاسم واللقب الكامل *</label>
             <input type="text" id="full_name" name="الاسم_الكامل" class="form-control" placeholder="أدخل اسمك ولقبك" required />
@@ -613,10 +668,22 @@
             <textarea id="motivation" name="الفضول_والحماس" rows="3" class="form-control" placeholder="احكيلنا باختصار واش حمسك..."></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.05rem; padding: 14px;">
+          <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; font-size: 1.05rem; padding: 14px;">
             إرسال طلب الانضمام
           </button>
+
+          <div id="errorMsg" class="error-msg">
+            حدث خطأ أثناء الإرسال، يرجى التحقق من الاتصال بالإنترنت والمحاولة مرة أخرى.
+          </div>
         </form>
+
+        <!-- In-page Arabic Success State -->
+        <div id="successBox" class="success-box">
+          <div class="success-icon">✓</div>
+          <h3>تمت عملية التسجيل بنجاح!</h3>
+          <p>شكراً لانضمامك إلى <strong>نادي أفق</strong>. لقد تم استلام طلبك بنجاح وسنتواصل معك قريباً.</p>
+          <button type="button" class="btn btn-outline" onclick="resetJoinForm()">تسجيل عضو آخر</button>
+        </div>
       </div>
     </div>
   </section>
@@ -634,6 +701,50 @@
   </footer>
 
   <script>
+    // Handle Join Form submission without leaving the website
+    const joinForm = document.getElementById('joinForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const successBox = document.getElementById('successBox');
+    const errorMsg = document.getElementById('errorMsg');
+
+    joinForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      errorMsg.style.display = 'none';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جاري إرسال طلبك...';
+
+      const formData = new FormData(joinForm);
+
+      try {
+        const response = await fetch(joinForm.action, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          joinForm.reset();
+          joinForm.style.display = 'none';
+          successBox.style.display = 'block';
+        } else {
+          errorMsg.style.display = 'block';
+        }
+      } catch (err) {
+        errorMsg.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'إرسال طلب الانضمام';
+      }
+    });
+
+    function resetJoinForm() {
+      successBox.style.display = 'none';
+      joinForm.style.display = 'block';
+    }
+
+    // Member Card Live Preview
     function updateCard() {
       document.getElementById('outName').textContent = document.getElementById('inName').value || 'مستكشف أفق';
       document.getElementById('outSpec').textContent = document.getElementById('inSpec').value || '—';
@@ -649,14 +760,12 @@
       canvas.height = 540;
       const ctx = canvas.getContext('2d');
 
-      // Background
       const grad = ctx.createLinearGradient(0, 0, 900, 540);
       grad.addColorStop(0, '#091326');
       grad.addColorStop(1, '#16294d');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 900, 540);
 
-      // Gold Border
       ctx.strokeStyle = '#f5b942';
       ctx.lineWidth = 8;
       ctx.strokeRect(20, 20, 860, 500);
@@ -664,7 +773,6 @@
       ctx.direction = 'rtl';
       ctx.textAlign = 'right';
 
-      // Header
       ctx.fillStyle = '#f5b942';
       ctx.font = 'bold 34px Tahoma, sans-serif';
       ctx.fillText('نادي أفق — عضو رسمي', 840, 85);
@@ -673,7 +781,6 @@
       ctx.font = '20px Tahoma, sans-serif';
       ctx.fillText('نتعلم . نلعب . نكتشف معًا', 840, 122);
 
-      // Fields
       const name = document.getElementById('outName').textContent;
       const spec = document.getElementById('outSpec').textContent;
       const hobby = document.getElementById('outHobby').textContent;
