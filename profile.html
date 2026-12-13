@@ -202,7 +202,7 @@
     .flip-card {
       position: relative;
       width: 100%;
-      min-height: 275px;
+      min-height: 265px;
       transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
       transform-style: preserve-3d;
     }
@@ -214,7 +214,7 @@
     .id-face {
       position: relative;
       width: 100%;
-      min-height: 275px;
+      min-height: 265px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       border-radius: 22px;
@@ -367,16 +367,17 @@
 
     .id-back-top {
       display: flex;
-      gap: 14px;
+      gap: 16px;
       align-items: center;
+      margin: auto 0;
     }
 
     .qr-box {
       background: #ffffff;
       padding: 6px;
       border-radius: 12px;
-      width: 86px;
-      height: 86px;
+      width: 92px;
+      height: 92px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -392,47 +393,27 @@
     .id-back-details {
       text-align: right;
       flex: 1;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
     }
 
     .id-back-details div {
-      margin-bottom: 5px;
+      margin-bottom: 8px;
       color: var(--cream);
+      line-height: 1.45;
     }
 
     .id-back-details span {
       color: var(--gold);
-      font-weight: 700;
-    }
-
-    .id-badges-box {
-      background: rgba(245, 185, 66, 0.1);
-      border: 1px solid rgba(245, 185, 66, 0.3);
-      border-radius: 12px;
-      padding: 10px 12px;
-      text-align: right;
-      margin-top: 10px;
-    }
-
-    .id-badges-title {
-      font-size: 0.78rem;
-      color: var(--gold-bright);
       font-weight: 800;
-      margin-bottom: 3px;
-    }
-
-    .id-badges-text {
-      font-size: 0.82rem;
-      color: var(--cream);
-      line-height: 1.4;
     }
 
     .id-motto-footer {
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       color: var(--gold);
-      font-weight: 700;
-      margin-top: 8px;
+      font-weight: 800;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(245, 185, 66, 0.3);
     }
 
     .id-actions-bar {
@@ -680,7 +661,7 @@
 
     <!-- ================= قسم بطاقة أفق ID (للأعضاء المقبولين) ================= -->
     <section class="id-section" id="ofoqIdSection">
-      <div class="id-hint">👆 اضغط على بطاقة «أفق ID» لقلبها واستعراض رمز QR وسجل المشاركات</div>
+      <div class="id-hint">👆 اضغط على بطاقة «أفق ID» لقلبها واستعراض رمز QR والبيانات</div>
 
       <div class="flip-scene" onclick="toggleFlipCard()">
         <div class="flip-card" id="ofoqFlipCard">
@@ -720,13 +701,8 @@
               <div class="id-back-details">
                 <div><span>هوايتي:</span> <b id="idHobby">الاستكشاف والتعلم</b></div>
                 <div><span>أحب في أفق:</span> <b id="idLove">روح الفريق والتحديات</b></div>
-                <div><span>شعاري:</span> <b id="idQuote">نتعلم • نلعب • نكتشف معاً</b></div>
+                <div><span>جملة تعبر عني:</span> <b id="idQuote">نتعلم • نلعب • نكتشف معاً</b></div>
               </div>
-            </div>
-
-            <div class="id-badges-box">
-              <div class="id-badges-title">🏅 سجل المشاركات والأوسمة</div>
-              <div class="id-badges-text" id="idBadges">عضو نشط في رحلة الاستكشاف ✨</div>
             </div>
 
             <div class="id-motto-footer">نتعلم • نلعب • نكتشف معاً</div>
@@ -928,7 +904,6 @@
       const skills = member.skills || '';
       const specialty = member.specialty || '';
       const loveOfoq = member.love_ofoq || '';
-      const badges = member.badges || 'عضو نشط في رحلة الاستكشاف ✨';
       const avatar = member.avatar_url || (defaultAvatar + encodeURIComponent(name));
 
       // رقم العضوية التسلسلي
@@ -953,7 +928,6 @@
         document.getElementById('idHobby').textContent = skills || 'الاستكشاف والتحديات';
         document.getElementById('idLove').textContent = loveOfoq || 'الأجواء الممتعة وبناء الصداقات';
         document.getElementById('idQuote').textContent = bio;
-        document.getElementById('idBadges').textContent = badges;
       } else {
         document.getElementById('ofoqIdSection').style.display = 'none';
         document.getElementById('guestHeaderBlock').style.display = 'block';
