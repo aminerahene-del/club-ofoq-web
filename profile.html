@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نادي أفق - الحساب الشخصي</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    header {
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      color: #e09819;
+      font-size: 22px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .home-btn {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      font-size: 14px;
+    }
+    .home-btn:hover {
+      border-color: #e09819;
+      color: #e09819;
+    }
+    .logout-btn {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    main {
+      max-width: 760px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+    .profile-card {
+      background: #1e293b;
+      border: 1px solid #e09819;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+    }
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #e09819;
+      color: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .profile-title h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      color: #f8fafc;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .info-item {
+      background: #0f172a;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+    }
+    .info-item label {
+      display: block;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .info-item span {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+    h2 {
+      color: #e09819;
+      font-size: 18px;
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus { border-color: #e09819; }
+    .save-btn {
+      background: #e09819;
+      color: #0b1120;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .save-btn:hover { background: #f59e0b; }
+    .msg {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #4ade80;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand">نادي أفق</a>
+    <div class="header-actions">
+      <a href="index.html" class="home-btn">الصفحة الرئيسية</a>
+      <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="avatar" id="avatar-letter">أ</div>
+        <div class="profile-title">
+          <h1 id="display-name">جاري التحميل...</h1>
+          <span class="badge">عضو نشط في نادي أفق</span>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <label>البريد الإلكتروني</label>
+          <span id="display-email">---</span>
+        </div>
+        <div class="info-item">
+          <label>التخصص / السنة الدراسية</label>
+          <span id="display-major">---</span>
+        </div>
+        <div class="info-item">
+          <label>رقم الهاتف</label>
+          <span id="display-phone">---</span>
+        </div>
+        <div class="info-item">
+          <label>تاريخ الانضمام</label>
+          <span id="display-date">---</span>
+        </div>
+      </div>
+
+      <h2>تعديل بياناتي الشخصية</h2>
+      <form id="update-form">
+        <input type="text" id="edit-name" placeholder="الاسم واللقب الكامل" required />
+        <input type="text" id="edit-major" placeholder="التخصص / السنة الدراسية" />
+        <input type="tel" id="edit-phone" placeholder="رقم الهاتف" />
+        <button type="submit" class="save-btn">حفظ التعديلات</button>
+      </form>
+      <div class="msg" id="update-msg"></div>
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://sichzcohndhpqafwrili.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpY2h6Y29obmRocHFhZndyaWxpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMDExMTcsImV4cCI6MjExMjY3NzExN30.eF0AP3AMmwFbQPqk9VdeHXDivGw0fDEbY-VP3prKFq4";
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    async function loadProfile() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (!session) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const user = session.user;
+      const meta = user.user_metadata || {};
+      const fullName = meta.full_name || 'عضو نادي أفق';
+      const major = meta.major || 'غير محدد';
+      const phone = meta.phone || 'غير مضاف';
+      const joinedDate = new Date(user.created_at).toLocaleDateString('ar-DZ');
+
+      document.getElementById('display-name').textContent = fullName;
+      document.getElementById('avatar-letter').textContent = fullName.charAt(0);
+      document.getElementById('display-email').textContent = user.email;
+      document.getElementById('display-major').textContent = major;
+      document.getElementById('display-phone').textContent = phone;
+      document.getElementById('display-date').textContent = joinedDate;
+
+      document.getElementById('edit-name').value = meta.full_name || '';
+      document.getElementById('edit-major').value = meta.major || '';
+      document.getElementById('edit-phone').value = meta.phone || '';
+    }
+
+    document.getElementById('update-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('update-msg');
+      msg.style.color = '#facc15';
+      msg.textContent = 'جاري حفظ التعديلات...';
+
+      const fullName = document.getElementById('edit-name').value.trim();
+      const major = document.getElementById('edit-major').value.trim();
+      const phone = document.getElementById('edit-phone').value.trim();
+
+      const { error } = await supabaseClient.auth.updateUser({
+        data: { full_name: fullName, major: major, phone: phone }
+      });
+
+      if (error) {
+        msg.style.color = '#ef4444';
+        msg.textContent = 'حدث خطأ: ' + error.message;
+      } else {
+        msg.style.color = '#4ade80';
+        msg.textContent = 'تم تحديث بياناتك بنجاح!';
+        loadProfile();
+      }
+    });
+
+    async function logout() {
+      await supabaseClient.auth.signOut();
+      window.location.href = 'index.html';
+    }
+
+    loadProfile();
+  </script>
+</body>
+</html>
