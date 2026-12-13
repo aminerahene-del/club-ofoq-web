@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>نادي أفق | نتعلم . نلعب . نكتشف معًا</title>
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg-dark: #070d19;
@@ -62,21 +64,21 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 0;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-weight: 800;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       color: var(--gold);
     }
 
     .nav-links {
       display: flex;
-      gap: 20px;
+      gap: 18px;
       align-items: center;
       font-size: 0.95rem;
       color: var(--text-muted);
@@ -86,22 +88,28 @@
       color: var(--gold);
     }
 
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 24px;
+      padding: 10px 20px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       cursor: pointer;
       border: none;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
     }
 
     .btn:disabled {
-      opacity: 0.65;
+      opacity: 0.6;
       cursor: not-allowed;
       transform: none;
     }
@@ -127,15 +135,28 @@
       background: var(--gold-dim);
     }
 
+    .user-chip {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
     /* Hero */
     .hero {
-      padding: 64px 0 48px;
+      padding: 60px 0 44px;
       text-align: center;
     }
 
     .logo-emblem {
-      width: 170px;
-      height: 170px;
+      width: 165px;
+      height: 165px;
       margin: 0 auto 22px;
       filter: drop-shadow(0 12px 32px rgba(245, 185, 66, 0.25));
     }
@@ -202,12 +223,12 @@
 
     /* Sections */
     section {
-      padding: 56px 0;
+      padding: 52px 0;
     }
 
     .section-head {
       text-align: center;
-      margin-bottom: 38px;
+      margin-bottom: 36px;
     }
 
     .section-head h2 {
@@ -281,18 +302,7 @@
       margin-bottom: 8px;
     }
 
-    /* Member Card Generator */
-    .card-gen-wrap {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 28px;
-      align-items: center;
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 22px;
-      padding: 28px;
-    }
-
+    /* Forms & Inputs */
     .form-group {
       margin-bottom: 16px;
       text-align: right;
@@ -319,6 +329,113 @@
 
     .form-control:focus {
       border-color: var(--gold);
+    }
+
+    .pin-input {
+      letter-spacing: 10px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      text-align: center;
+      direction: ltr;
+    }
+
+    /* Auth Section (Supabase OTP PIN Login & Register) */
+    .auth-box {
+      max-width: 540px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1.5px solid var(--gold);
+      border-radius: 24px;
+      padding: 30px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #070d19;
+      padding: 6px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .auth-tab {
+      padding: 10px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .auth-tab.active {
+      background: var(--gold);
+      color: #09101f;
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 0.93rem;
+    }
+
+    .status-info {
+      background: rgba(245, 185, 66, 0.14);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+    }
+
+    .status-error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid #f87171;
+      color: #fca5a5;
+    }
+
+    .status-success {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid #34d399;
+      color: #6ee7b7;
+    }
+
+    .member-dashboard {
+      display: none;
+      text-align: center;
+      padding: 18px 10px;
+    }
+
+    .member-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--gold-dim);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-size: 1.9rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    /* Member Card Generator */
+    .card-gen-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 28px;
     }
 
     .id-preview {
@@ -394,30 +511,6 @@
       color: #34d399;
     }
 
-    .success-box h3 {
-      color: #6ee7b7;
-      font-size: 1.45rem;
-      margin-bottom: 10px;
-    }
-
-    .success-box p {
-      color: var(--text-main);
-      margin-bottom: 20px;
-      font-size: 1.02rem;
-    }
-
-    .error-msg {
-      display: none;
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid #f87171;
-      color: #fca5a5;
-      text-align: center;
-      font-size: 0.94rem;
-    }
-
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -445,6 +538,10 @@
       .nav-links {
         display: none;
       }
+      .btn {
+        padding: 9px 14px;
+        font-size: 0.86rem;
+      }
     }
   </style>
 </head>
@@ -454,7 +551,7 @@
   <header>
     <div class="container nav">
       <a href="#" class="brand">
-        <svg width="34" height="34" viewBox="0 0 100 100" fill="none">
+        <svg width="32" height="32" viewBox="0 0 100 100" fill="none">
           <circle cx="50" cy="50" r="46" fill="#0B162C" stroke="#F5B942" stroke-width="4"/>
           <circle cx="50" cy="44" r="18" fill="#F5B942"/>
           <path d="M18 68 L42 38 L56 54 L68 42 L84 68 Z" fill="#070D19" stroke="#F5B942" stroke-width="2.5"/>
@@ -465,9 +562,13 @@
       <nav class="nav-links">
         <a href="#activities">أنشطتنا</a>
         <a href="#member-card">بطاقة العضو</a>
-        <a href="#join">التسجيل</a>
+        <a href="#join">استمارة الانضمام</a>
       </nav>
-      <a href="#join" class="btn btn-primary">انضم إلينا</a>
+      <div class="nav-actions">
+        <span id="navUserChip" class="user-chip">👤 <span id="navUserName">عضو</span></span>
+        <a href="#auth-section" id="navAuthBtn" class="btn btn-outline">حساب الأعضاء</a>
+        <a href="#join" class="btn btn-primary">انضم إلينا</a>
+      </div>
     </div>
   </header>
 
@@ -500,7 +601,7 @@
       <p>مساحة طلابية وشبابية تجمع بين المتعة، المعرفة، والتجربة العملية بعيداً عن الروتين.</p>
 
       <div class="hero-actions">
-        <a href="#join" class="btn btn-primary">سجّل الآن في النادي</a>
+        <a href="#auth-section" class="btn btn-primary">إنشاء حساب / تسجيل الدخول</a>
         <a href="#member-card" class="btn btn-outline">اصنع بطاقة عضويتك</a>
       </div>
 
@@ -508,6 +609,98 @@
         <div class="pillar-badge">✨ نتعلم بلا ملل</div>
         <div class="pillar-badge">⚡ نستمتع بلا إضاعة وقت</div>
         <div class="pillar-badge">🤝 نبني صداقات</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Supabase Member Authentication Section (Sign Up with PIN / Login) -->
+  <section id="auth-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>فضاء الأعضاء — تسجيل الدخول وإنشاء حساب</h2>
+        <p>أنشئ حسابك الشخصي في نادي أفق عبر كود التحقق (PIN) المرسل إلى بريدك الإلكتروني.</p>
+      </div>
+
+      <div class="auth-box">
+        <!-- Logged Out View -->
+        <div id="authFormsWrap">
+          <div class="auth-tabs">
+            <button type="button" id="tabRegister" class="auth-tab active" onclick="switchAuthTab('register')">حساب جديد (PIN)</button>
+            <button type="button" id="tabLogin" class="auth-tab" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+          </div>
+
+          <!-- Step 1: Register New Account (Sends 6-digit PIN to email) -->
+          <form id="registerForm">
+            <div class="form-group">
+              <label for="regName">الاسم واللقب *</label>
+              <input type="text" id="regName" class="form-control" placeholder="أدخل اسمك الكامل" required />
+            </div>
+            <div class="form-group">
+              <label for="regSpec">التخصص والسنة الدراسية *</label>
+              <input type="text" id="regSpec" class="form-control" placeholder="مثال: سنة أولى إعلام آلي" required />
+            </div>
+            <div class="form-group">
+              <label for="regEmail">البريد الإلكتروني *</label>
+              <input type="email" id="regEmail" class="form-control" placeholder="example@gmail.com" required />
+            </div>
+            <div class="form-group">
+              <label for="regPass">كلمة المرور (6 أحرف على الأقل) *</label>
+              <input type="password" id="regPass" class="form-control" minlength="6" placeholder="••••••••" required />
+            </div>
+            <button type="submit" id="btnSendPin" class="btn btn-primary" style="width: 100%; padding: 13px;">
+              إرسال كود التحقق (PIN) إلى الإيميل
+            </button>
+          </form>
+
+          <!-- Step 1B: Verify 6-Digit PIN -->
+          <form id="verifyPinForm" style="display: none;">
+            <p style="text-align: center; color: var(--gold-light); margin-bottom: 14px; font-size: 0.95rem;">
+              أدخل كود التحقق المكون من 6 أرقام المرسل إلى:<br/>
+              <strong id="pinTargetEmail" style="color: #fff;"></strong>
+            </p>
+            <div class="form-group">
+              <label for="pinCode">كود التحقق (PIN) *</label>
+              <input type="text" id="pinCode" class="form-control pin-input" maxlength="6" inputmode="numeric" placeholder="000000" required />
+            </div>
+            <button type="submit" id="btnVerifyPin" class="btn btn-primary" style="width: 100%; padding: 13px; margin-bottom: 10px;">
+              تأكيد الكود وتفعيل الحساب
+            </button>
+            <button type="button" class="btn btn-outline" style="width: 100%; padding: 10px;" onclick="backToRegister()">
+              تغيير البريد الإلكتروني
+            </button>
+          </form>
+
+          <!-- Login Form -->
+          <form id="loginForm" style="display: none;">
+            <div class="form-group">
+              <label for="loginEmail">البريد الإلكتروني *</label>
+              <input type="email" id="loginEmail" class="form-control" placeholder="example@gmail.com" required />
+            </div>
+            <div class="form-group">
+              <label for="loginPass">كلمة المرور *</label>
+              <input type="password" id="loginPass" class="form-control" placeholder="••••••••" required />
+            </div>
+            <button type="submit" id="btnLogin" class="btn btn-primary" style="width: 100%; padding: 13px;">
+              دخول إلى حسابي
+            </button>
+          </form>
+
+          <div id="authStatus" class="status-banner"></div>
+        </div>
+
+        <!-- Logged In Member Dashboard -->
+        <div id="memberDashboard" class="member-dashboard">
+          <div class="member-avatar" id="dashAvatar">أ</div>
+          <span class="pill" style="margin-bottom: 10px;">حساب عضو مفعّل ✓</span>
+          <h3 id="dashName" style="font-size: 1.5rem; color: #fff; margin-bottom: 4px;">مرحباً بك</h3>
+          <p id="dashSpec" style="color: var(--gold); font-weight: 600; margin-bottom: 6px;"></p>
+          <p id="dashEmail" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;"></p>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+            <a href="#member-card" class="btn btn-primary" onclick="fillCardFromAccount()">توليد بطاقة عضويتي</a>
+            <button type="button" class="btn btn-outline" onclick="logoutMember()">تسجيل الخروج</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -621,7 +814,7 @@
     </div>
   </section>
 
-  <!-- Registration Form (AJAX fetch so user stays on page with Arabic confirmation) -->
+  <!-- Registration Form (In-page Arabic confirmation via Formspree) -->
   <section id="join">
     <div class="container">
       <div class="section-head">
@@ -672,7 +865,7 @@
             إرسال طلب الانضمام
           </button>
 
-          <div id="errorMsg" class="error-msg">
+          <div id="errorMsg" class="status-banner status-error">
             حدث خطأ أثناء الإرسال، يرجى التحقق من الاتصال بالإنترنت والمحاولة مرة أخرى.
           </div>
         </form>
@@ -680,8 +873,8 @@
         <!-- In-page Arabic Success State -->
         <div id="successBox" class="success-box">
           <div class="success-icon">✓</div>
-          <h3>تمت عملية التسجيل بنجاح!</h3>
-          <p>شكراً لانضمامك إلى <strong>نادي أفق</strong>. لقد تم استلام طلبك بنجاح وسنتواصل معك قريباً.</p>
+          <h3 style="color: #6ee7b7; font-size: 1.45rem; margin-bottom: 10px;">تمت عملية التسجيل بنجاح!</h3>
+          <p style="color: var(--text-main); margin-bottom: 20px;">شكراً لانضمامك إلى <strong>نادي أفق</strong>. لقد تم استلام طلبك بنجاح وسنتواصل معك قريباً.</p>
           <button type="button" class="btn btn-outline" onclick="resetJoinForm()">تسجيل عضو آخر</button>
         </div>
       </div>
@@ -701,7 +894,204 @@
   </footer>
 
   <script>
-    // Handle Join Form submission without leaving the website
+    // ==========================================
+    // 1. SUPABASE AUTHENTICATION (OTP PIN + LOGIN)
+    // ==========================================
+    const SUPABASE_URL = 'https://sichzcohndhpqafwrili.supabase.co';
+    const SUPABASE_KEY = 'Sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let pendingEmail = '';
+    let currentMember = null;
+
+    function showAuthStatus(msg, type) {
+      const box = document.getElementById('authStatus');
+      box.textContent = msg;
+      box.className = 'status-banner status-' + type;
+      box.style.display = 'block';
+    }
+
+    function hideAuthStatus() {
+      document.getElementById('authStatus').style.display = 'none';
+    }
+
+    function switchAuthTab(tab) {
+      hideAuthStatus();
+      document.getElementById('verifyPinForm').style.display = 'none';
+      if (tab === 'register') {
+        document.getElementById('tabRegister').classList.add('active');
+        document.getElementById('tabLogin').classList.remove('active');
+        document.getElementById('registerForm').style.display = 'block';
+        document.getElementById('loginForm').style.display = 'none';
+      } else {
+        document.getElementById('tabLogin').classList.add('active');
+        document.getElementById('tabRegister').classList.remove('active');
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('registerForm').style.display = 'none';
+      }
+    }
+
+    function backToRegister() {
+      hideAuthStatus();
+      document.getElementById('verifyPinForm').style.display = 'none';
+      document.getElementById('registerForm').style.display = 'block';
+    }
+
+    // Step 1: Sign Up & Send 6-Digit PIN to Email
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      hideAuthStatus();
+
+      const fullName = document.getElementById('regName').value.trim();
+      const spec = document.getElementById('regSpec').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPass').value;
+
+      const btn = document.getElementById('btnSendPin');
+      btn.disabled = true;
+      btn.textContent = 'جاري إرسال كود PIN...';
+
+      try {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email: email,
+          password: password,
+          options: {
+            data: {
+              full_name: fullName,
+              specialty: spec
+            }
+          }
+        });
+
+        if (error) {
+          showAuthStatus('تعذر إنشاء الحساب: ' + error.message, 'error');
+        } else {
+          pendingEmail = email;
+          document.getElementById('pinTargetEmail').textContent = email;
+          document.getElementById('registerForm').style.display = 'none';
+          document.getElementById('verifyPinForm').style.display = 'block';
+          showAuthStatus('تم إرسال كود التحقق (PIN) إلى بريدك الإلكتروني! تحقق من صندوق الوارد أو الرسائل غير المرغوب فيها (Spam).', 'info');
+        }
+      } catch (err) {
+        showAuthStatus('حدث خطأ في الاتصال، حاول مرة أخرى.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'إرسال كود التحقق (PIN) إلى الإيميل';
+      }
+    });
+
+    // Step 2: Verify 6-Digit PIN Code
+    document.getElementById('verifyPinForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      hideAuthStatus();
+
+      const token = document.getElementById('pinCode').value.trim();
+      const btn = document.getElementById('btnVerifyPin');
+      btn.disabled = true;
+      btn.textContent = 'جاري التحقق من الكود...';
+
+      try {
+        const { data, error } = await supabaseClient.auth.verifyOtp({
+          email: pendingEmail,
+          token: token,
+          type: 'signup'
+        });
+
+        if (error) {
+          showAuthStatus('كود التحقق غير صحيح أو منتهي الصلاحية: ' + error.message, 'error');
+        } else if (data.user) {
+          document.getElementById('verifyPinForm').reset();
+          document.getElementById('registerForm').reset();
+          renderUserState(data.user);
+        }
+      } catch (err) {
+        showAuthStatus('حدث خطأ أثناء التحقق من الكود.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'تأكيد الكود وتفعيل الحساب';
+      }
+    });
+
+    // Login Existing Member
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      hideAuthStatus();
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPass').value;
+
+      const btn = document.getElementById('btnLogin');
+      btn.disabled = true;
+      btn.textContent = 'جاري تسجيل الدخول...';
+
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
+
+        if (error) {
+          showAuthStatus('خطأ في البريد الإلكتروني أو كلمة المرور: ' + error.message, 'error');
+        } else if (data.user) {
+          document.getElementById('loginForm').reset();
+          renderUserState(data.user);
+        }
+      } catch (err) {
+        showAuthStatus('تعذر تسجيل الدخول، تحقق من الإنترنت.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'دخول إلى حسابي';
+      }
+    });
+
+    function renderUserState(user) {
+      currentMember = user;
+      const meta = user.user_metadata || {};
+      const name = meta.full_name || user.email.split('@')[0];
+      const spec = meta.specialty || 'عضو في نادي أفق';
+
+      document.getElementById('authFormsWrap').style.display = 'none';
+      document.getElementById('memberDashboard').style.display = 'block';
+
+      document.getElementById('dashAvatar').textContent = name.charAt(0);
+      document.getElementById('dashName').textContent = 'مرحباً، ' + name;
+      document.getElementById('dashSpec').textContent = spec;
+      document.getElementById('dashEmail').textContent = user.email;
+
+      document.getElementById('navUserName').textContent = name;
+      document.getElementById('navUserChip').style.display = 'inline-flex';
+      document.getElementById('navAuthBtn').textContent = 'حسابي';
+    }
+
+    async function logoutMember() {
+      await supabaseClient.auth.signOut();
+      currentMember = null;
+      document.getElementById('memberDashboard').style.display = 'none';
+      document.getElementById('authFormsWrap').style.display = 'block';
+      document.getElementById('navUserChip').style.display = 'none';
+      document.getElementById('navAuthBtn').textContent = 'حساب الأعضاء';
+      switchAuthTab('login');
+    }
+
+    function fillCardFromAccount() {
+      if (!currentMember) return;
+      const meta = currentMember.user_metadata || {};
+      if (meta.full_name) document.getElementById('inName').value = meta.full_name;
+      if (meta.specialty) document.getElementById('inSpec').value = meta.specialty;
+      updateCard();
+    }
+
+    // Check existing session on page load
+    (async function initSession() {
+      const { data } = await supabaseClient.auth.getSession();
+      if (data && data.session && data.session.user) {
+        renderUserState(data.session.user);
+      }
+    })();
+
+    // ==========================================
+    // 2. JOIN FORM (IN-PAGE ARABIC CONFIRMATION)
+    // ==========================================
     const joinForm = document.getElementById('joinForm');
     const submitBtn = document.getElementById('submitBtn');
     const successBox = document.getElementById('successBox');
@@ -719,9 +1109,7 @@
         const response = await fetch(joinForm.action, {
           method: 'POST',
           body: formData,
-          headers: {
-            'Accept': 'application/json'
-          }
+          headers: { 'Accept': 'application/json' }
         });
 
         if (response.ok) {
@@ -744,7 +1132,9 @@
       joinForm.style.display = 'block';
     }
 
-    // Member Card Live Preview
+    // ==========================================
+    // 3. MEMBER CARD GENERATOR
+    // ==========================================
     function updateCard() {
       document.getElementById('outName').textContent = document.getElementById('inName').value || 'مستكشف أفق';
       document.getElementById('outSpec').textContent = document.getElementById('inSpec').value || '—';
