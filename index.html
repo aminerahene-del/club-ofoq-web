@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نادي أفق - الصفحة الرئيسية</title>
+  <title>نادي أفق الطلابي - الصفحة الرئيسية</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     * { box-sizing: border-box; }
@@ -12,126 +12,229 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background: #0b1120;
       color: #f8fafc;
-      min-height: 100vh;
+      line-height: 1.7;
     }
     header {
-      background: #1e293b;
+      background: rgba(30, 41, 59, 0.95);
       border-bottom: 1px solid #334155;
       padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
     }
     .brand {
       color: #e09819;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: bold;
+      text-decoration: none;
     }
-    .user-area {
+    nav {
       display: flex;
       align-items: center;
       gap: 14px;
     }
-    .logout-btn {
-      background: #ef4444;
-      color: #fff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
+    .nav-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
     }
-    main {
-      max-width: 900px;
-      margin: 40px auto;
+    .nav-link:hover { color: #e09819; }
+    .btn-primary {
+      background: #e09819;
+      color: #0b1120;
+      padding: 9px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 15px;
+      transition: 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #f59e0b; }
+    .btn-outline {
+      border: 1px solid #e09819;
+      color: #e09819;
+      padding: 9px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 15px;
+      transition: 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover {
+      background: rgba(224, 152, 25, 0.12);
+    }
+    .hero {
+      text-align: center;
+      padding: 70px 20px 55px;
+      background: radial-gradient(circle at top, #1e293b 0%, #0b1120 75%);
+      border-bottom: 1px solid #1e293b;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(224, 152, 25, 0.15);
+      color: #facc15;
+      border: 1px solid rgba(224, 152, 25, 0.4);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 36px;
+      color: #f8fafc;
+      margin: 0 auto 16px;
+      max-width: 720px;
+    }
+    .hero h1 span { color: #e09819; }
+    .hero p {
+      color: #94a3b8;
+      font-size: 18px;
+      max-width: 650px;
+      margin: 0 auto 28px;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section {
+      max-width: 1000px;
+      margin: 50px auto;
       padding: 0 20px;
     }
-    .welcome-box {
-      background: #1e293b;
-      border: 1px solid #e09819;
-      border-radius: 16px;
-      padding: 28px;
-      margin-bottom: 24px;
-    }
-    .welcome-box h1 {
+    .section-title {
+      text-align: center;
       color: #e09819;
-      margin-top: 0;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .section-desc {
+      text-align: center;
+      color: #94a3b8;
+      max-width: 620px;
+      margin: 0 auto 32px;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
     }
     .card {
       background: #1e293b;
       border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 24px;
+      transition: 0.2s;
+    }
+    .card:hover {
+      border-color: #e09819;
+      transform: translateY(-3px);
     }
     .card h3 {
       color: #facc15;
       margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+    .card p {
+      color: #cbd5e1;
+      margin: 0;
+      font-size: 15px;
+    }
+    .about-box {
+      background: #1e293b;
+      border-right: 4px solid #e09819;
+      border-radius: 12px;
+      padding: 28px;
+    }
+    footer {
+      text-align: center;
+      padding: 28px 16px;
+      border-top: 1px solid #1e293b;
+      color: #64748b;
+      font-size: 14px;
+      margin-top: 60px;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">نادي أفق</div>
-    <div class="user-area">
-      <span id="student-name">جاري التحميل...</span>
-      <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
-    </div>
+    <a href="index.html" class="brand">نادي أفق</a>
+    <nav id="nav-actions">
+      <a href="#about" class="nav-link">من نحن</a>
+      <a href="#activities" class="nav-link">الأنشطة</a>
+      <a href="login.html" class="btn-primary" id="auth-btn">تسجيل الدخول</a>
+    </nav>
   </header>
 
-  <main>
-    <div class="welcome-box">
-      <h1 id="welcome-title">مرحباً بك في نادي أفق</h1>
-      <p id="student-info">مساحة الأعضاء والأنشطة الطلابية.</p>
+  <section class="hero">
+    <div class="hero-badge">فضاء الإبداع والمعرفة الجامعية</div>
+    <h1>مرحباً بكم في <span>نادي أفق</span> الطلابي</h1>
+    <p>نادي علمي، ثقافي، وتقني يجمع الطلبة الطموحين لتطوير مهاراتهم، بناء مشاريع حقيقية، وصناعة أثر إيجابي داخل الجامعة وخارجها.</p>
+    <div class="hero-actions" id="hero-buttons">
+      <a href="login.html" class="btn-primary">انضم إلينا الآن</a>
+      <a href="#about" class="btn-outline">تعرّف على النادي</a>
     </div>
+  </section>
 
+  <section class="section" id="about">
+    <h2 class="section-title">رؤيتنا ورسالتنا</h2>
+    <p class="section-desc">نؤمن بأن الطالب الجامعي يمتلك طاقات إبداعية تحتاج إلى البيئة المناسبة للانطلاق.</p>
+    <div class="about-box">
+      <p>تأسس <strong>نادي أفق</strong> ليكون جسراً بين الدراسة الأكاديمية والتطبيق العملي، من خلال تنظيم ورشات تكوينية، مسابقات برمجية وثقافية، ومبادرات طلابية تعزز روح العمل الجماعي والقيادة لدى الطلبة.</p>
+    </div>
+  </section>
+
+  <section class="section" id="activities">
+    <h2 class="section-title">مجالات نشاط النادي</h2>
+    <p class="section-desc">برامج متنوعة تناسب مختلف التخصصات والاهتمامات الطلابية</p>
     <div class="grid">
       <div class="card">
-        <h3>الورشات والفعاليات</h3>
-        <p>تابع أحدث الدورات التدريبية واللقاءات العلمية القادمة للنادي.</p>
+        <h3>التكوين والورشات</h3>
+        <p>دورات تدريبية تطبيقية في التكنولوجيا، التصميم، ريادة الأعمال، والمهارات الشخصية يقدمها مختصون وطلبة متميزون.</p>
       </div>
       <div class="card">
-        <h3>مشاريع النادي</h3>
-        <p>استكشف الفرق الطلابية والمشاريع التقنية والثقافية الجارية.</p>
+        <h3>المشاريع والابتكار</h3>
+        <p>تشكيل فرق طلابية للعمل على مشاريع تقنية وعلمية مشتركة والمشاركة في المسابقات الوطنية.</p>
       </div>
       <div class="card">
-        <h3>بطاقة العضوية</h3>
-        <p id="member-email">البريد المسجل: ---</p>
+        <h3>الفعاليات الثقافية</h3>
+        <p>ندوات فكرية، نوادي قراءة، وأيام دراسية تفتح آفاق النقاش وتبادل الخبرات بين الطلبة.</p>
       </div>
     </div>
-  </main>
+  </section>
+
+  <footer>
+    جميع الحقوق محفوظة &copy; 2026 نادي أفق الطلابي
+  </footer>
 
   <script>
     const SUPABASE_URL = "https://sichzcohndhpqafwrili.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNpY2h6Y29obmRocHFhZndyaWxpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMDExMTcsImV4cCI6MjExMjY3NzExN30.eF0AP3AMmwFbQPqk9VdeHXDivGw0fDEbY-VP3prKFq4";
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    async function checkAuth() {
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      if (!session) {
-        window.location.href = 'login.html';
-        return;
+    // تحديث الأزرار تلقائياً إذا كان الطالب مسجلاً للدخول
+    supabaseClient.auth.getSession().then(({ data: { session } }) => {
+      if (session) {
+        const authBtn = document.getElementById('auth-btn');
+        authBtn.textContent = 'حسابي الشخصي';
+        authBtn.href = 'profile.html';
+
+        const heroBtns = document.getElementById('hero-buttons');
+        heroBtns.innerHTML = `
+          <a href="profile.html" class="btn-primary">الانتقال إلى حسابي الشخصي</a>
+          <a href="#activities" class="btn-outline">استكشاف الأنشطة</a>
+        `;
       }
-      const user = session.user;
-      const fullName = user.user_metadata?.full_name || user.email;
-      const major = user.user_metadata?.major || 'عضو في النادي';
-
-      document.getElementById('student-name').textContent = fullName;
-      document.getElementById('welcome-title').textContent = 'مرحباً بك، ' + fullName;
-      document.getElementById('student-info').textContent = 'التخصص / الصفة: ' + major;
-      document.getElementById('member-email').textContent = 'البريد المسجل: ' + user.email;
-    }
-
-    async function logout() {
-      await supabaseClient.auth.signOut();
-      window.location.href = 'login.html';
-    }
-
-    checkAuth();
+    });
   </script>
 </body>
 </html>
