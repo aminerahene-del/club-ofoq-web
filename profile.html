@@ -48,6 +48,8 @@
       position: sticky;
       top: 0;
       z-index: 100;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .brand {
@@ -60,6 +62,7 @@
     .nav-actions {
       display: flex;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .nav-btn {
@@ -76,6 +79,18 @@
     }
 
     .nav-btn:hover {
+      background: var(--gold);
+      color: #070d19;
+    }
+
+    .nav-btn.admin-link {
+      display: none;
+      background: rgba(245, 185, 66, 0.16);
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+
+    .nav-btn.admin-link:hover {
       background: var(--gold);
       color: #070d19;
     }
@@ -189,7 +204,6 @@
       white-space: pre-line;
     }
 
-    /* قسم التعديل الخاص بصاحب الحساب فقط (بدون تعديل الدور الإداري) */
     .edit-section {
       display: none;
       text-align: right;
@@ -278,6 +292,8 @@
   <header>
     <a href="index.html" class="brand">✨ نادي أفق الطلابي</a>
     <div class="nav-actions">
+      <a href="admin.html" class="nav-btn admin-link" id="adminNavBtn">🛡️ لوحة الإدارة</a>
+      <a href="index.html" class="nav-btn">الرئيسية</a>
       <a href="members.html" class="nav-btn">← قائمة الأعضاء</a>
       <a href="profile.html" class="nav-btn" id="myOwnProfileLink" style="display:none;">ملفي الشخصي</a>
     </div>
@@ -308,7 +324,6 @@
         <p class="info-value" id="displaySkills"></p>
       </div>
 
-      <!-- نموذج التعديل: يظهر فقط لصاحب الحساب (بدون إمكانية تغيير الصفة/الدور) -->
       <div class="edit-section" id="editSection">
         <h3>تعديل بيانات ملفي الشخصي</h3>
         <form id="editForm">
@@ -344,10 +359,20 @@
     async function initProfile() {
       const { data: { user } } = await supabaseClient.auth.getUser();
 
+      if (user) {
+        const { data: loggedInMember } = await supabaseClient
+          .from('members')
+          .select('is_admin')
+          .eq('id', user.id)
+          .single();
+
+        if (loggedInMember && loggedInMember.is_admin === true) {
+          document.getElementById('adminNavBtn').style.display = 'inline-block';
+        }
+      }
+
       const params = new URLSearchParams(window.location.search);
       const requestedId = params.get('id');
-
-      // تحديد المعرف المطلوب عرضه
       const targetId = requestedId || (user ? user.id : null);
 
       if (!targetId) {
@@ -394,7 +419,6 @@
         document.getElementById('skillsBox').style.display = 'none';
       }
 
-      // تعبئة حقول التعديل المسموحة فقط
       document.getElementById('inputName').value = name;
       document.getElementById('inputBio').value = member.bio || '';
       document.getElementById('inputSkills').value = skills;
@@ -424,7 +448,6 @@
       }
     }
 
-    // حفظ تعديلات الملف الشخصي (الاسم والنبذة والمهارات فقط)
     document.getElementById('editForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isOwner || !currentMember) return;
@@ -462,7 +485,6 @@
       setTimeout(() => { toast.style.display = 'none'; }, 3000);
     });
 
-    // تغيير الصورة الشخصية
     document.getElementById('changePhotoBtn').addEventListener('click', () => {
       if (isOwner) document.getElementById('avatarInput').click();
     });
@@ -499,7 +521,6 @@
       }
     });
 
-    // تسجيل الخروج
     document.getElementById('logoutBtn').addEventListener('click', async () => {
       await supabaseClient.auth.signOut();
       window.location.href = 'index.html';
