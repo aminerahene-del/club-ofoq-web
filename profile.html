@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الملف الشخصي - نادي أفق الطلابي</title>
+  <title>أفق ID - الملف الشخصي | نادي أفق</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#070d19" />
+  <meta name="theme-color" content="#060d1f" />
   <link rel="apple-touch-icon" href="icon-512.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     :root {
-      --bg-dark: #070d19;
-      --card-bg: rgba(15, 25, 45, 0.9);
+      --bg-navy: #060d1f;
+      --bg-deep: #0b1630;
+      --card-bg: rgba(12, 24, 52, 0.9);
       --gold: #f5b942;
-      --gold-light: #ffd875;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-gold: rgba(245, 185, 66, 0.3);
+      --gold-bright: #ffd97d;
+      --gold-dark: #c98618;
+      --cream: #f8fafc;
+      --muted: #94a3b8;
+      --border-gold: rgba(245, 185, 66, 0.35);
     }
 
     * {
@@ -28,22 +31,22 @@
     }
 
     body {
-      background-color: var(--bg-dark);
+      background-color: var(--bg-navy);
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(245, 185, 66, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 85% 85%, rgba(30, 58, 138, 0.25) 0%, transparent 50%);
-      color: var(--text-main);
+        radial-gradient(circle at 20% 15%, rgba(245, 185, 66, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(29, 78, 216, 0.22) 0%, transparent 50%);
+      color: var(--cream);
       min-height: 100vh;
-      padding-bottom: 50px;
+      padding-bottom: 60px;
     }
 
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 18px 24px;
-      background: rgba(7, 13, 25, 0.92);
-      backdrop-filter: blur(10px);
+      padding: 14px 24px;
+      background: rgba(6, 13, 31, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-gold);
       position: sticky;
       top: 0;
@@ -55,37 +58,41 @@
     .brand {
       text-decoration: none;
       color: var(--gold);
-      font-weight: 800;
+      font-weight: 900;
       font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .nav-actions {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .nav-btn {
       text-decoration: none;
-      color: var(--text-main);
+      color: var(--cream);
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border-gold);
       padding: 7px 14px;
       border-radius: 10px;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: 0.25s;
     }
 
     .nav-btn:hover {
       background: var(--gold);
-      color: #070d19;
+      color: var(--bg-navy);
     }
 
     .nav-btn.primary {
-      background: linear-gradient(135deg, var(--gold), #d97706);
-      color: #070d19;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--bg-navy);
       font-weight: 800;
       border: none;
     }
@@ -93,71 +100,44 @@
     .nav-btn.admin-link {
       display: none;
       background: rgba(245, 185, 66, 0.16);
-      color: var(--gold-light);
+      color: var(--gold-bright);
       border-color: var(--gold);
     }
 
     .nav-btn.admin-link:hover {
       background: var(--gold);
-      color: #070d19;
+      color: var(--bg-navy);
     }
 
     .container {
       max-width: 680px;
-      margin: 34px auto;
+      margin: 28px auto;
       padding: 0 18px;
-    }
-
-    .profile-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-gold);
-      border-radius: 22px;
-      padding: 34px 26px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
-      text-align: center;
     }
 
     .view-badge {
       display: none;
+      text-align: center;
+      width: fit-content;
+      margin: 0 auto 18px;
       background: rgba(56, 189, 248, 0.14);
       color: #7dd3fc;
       border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 5px 14px;
+      padding: 5px 16px;
       border-radius: 999px;
       font-size: 0.85rem;
-      margin-bottom: 18px;
+      font-weight: 700;
     }
 
-    .join-banner {
-      display: none;
-      text-align: right;
-      background: linear-gradient(135deg, rgba(245, 185, 66, 0.14), rgba(30, 58, 138, 0.22));
-      border: 1px solid var(--gold);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 24px;
-    }
-
-    .join-banner h3 {
-      color: var(--gold);
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-    }
-
-    .join-banner p {
-      color: var(--text-main);
-      font-size: 0.92rem;
-      margin-bottom: 14px;
-      line-height: 1.5;
-    }
-
+    /* إشعارات حالة الانضمام */
     .status-banner {
       display: none;
-      padding: 14px 18px;
-      border-radius: 14px;
+      padding: 15px 18px;
+      border-radius: 16px;
       margin-bottom: 22px;
       font-weight: 700;
       font-size: 0.95rem;
+      text-align: center;
     }
 
     .status-banner.pending {
@@ -172,85 +152,401 @@
       color: #fca5a5;
     }
 
-    .avatar-section {
-      position: relative;
-      width: 126px;
-      height: 126px;
-      margin: 0 auto 18px;
+    .join-banner {
+      display: none;
+      text-align: right;
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.15), rgba(15, 29, 64, 0.92));
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 26px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.4);
     }
 
-    .avatar-ring {
+    .join-banner h3 {
+      color: var(--gold);
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .join-banner p {
+      color: var(--cream);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    /* ================= بطاقة أفق ID الرقمية القابلة للقلب ================= */
+    .id-section {
+      display: none; /* تظهر للأعضاء المقبولين approved فقط */
+      margin-bottom: 28px;
+    }
+
+    .id-hint {
+      text-align: center;
+      color: var(--gold-bright);
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+
+    .flip-scene {
+      perspective: 1200px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 275px;
+      transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .id-face {
+      position: relative;
+      width: 100%;
+      min-height: 275px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      border: 1.5px solid var(--gold);
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(245, 185, 66, 0.1);
+      overflow: hidden;
+    }
+
+    /* الوجه الأمامي لبطاقة أفق ID */
+    .id-front {
+      background: linear-gradient(135deg, #0b1736 0%, #070e22 60%, #1c1917 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .id-front::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      left: -40px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 185, 66, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .id-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(245, 185, 66, 0.25);
+      padding-bottom: 10px;
+    }
+
+    .id-club-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .id-club-brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+    }
+
+    .id-club-brand span {
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--gold);
+    }
+
+    .id-tag {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--bg-navy);
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.8px;
+    }
+
+    .id-card-body {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .id-avatar-box {
+      position: relative;
+      width: 86px;
+      height: 86px;
+      flex-shrink: 0;
+    }
+
+    .id-avatar-box img {
       width: 100%;
       height: 100%;
-      border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, var(--gold), #b45309);
+      border-radius: 18px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #0f172a;
     }
 
-    .avatar-ring img {
+    .id-main-info {
+      text-align: right;
+      flex: 1;
+    }
+
+    .id-main-info h2 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .id-role-pill {
+      display: inline-block;
+      background: rgba(245, 185, 66, 0.16);
+      color: var(--gold-bright);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      padding: 2px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .id-specialty {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .id-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(245, 185, 66, 0.3);
+      font-size: 0.8rem;
+    }
+
+    .id-serial {
+      font-family: monospace;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 1px;
+    }
+
+    .id-join-date {
+      color: var(--muted);
+    }
+
+    /* الوجه الخلفي لبطاقة أفق ID */
+    .id-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #101d3d 0%, #060d1f 100%);
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .id-back-top {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 12px;
+      width: 86px;
+      height: 86px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--gold);
+    }
+
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .id-back-details {
+      text-align: right;
+      flex: 1;
+      font-size: 0.84rem;
+    }
+
+    .id-back-details div {
+      margin-bottom: 5px;
+      color: var(--cream);
+    }
+
+    .id-back-details span {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .id-badges-box {
+      background: rgba(245, 185, 66, 0.1);
+      border: 1px solid rgba(245, 185, 66, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: right;
+      margin-top: 10px;
+    }
+
+    .id-badges-title {
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .id-badges-text {
+      font-size: 0.82rem;
+      color: var(--cream);
+      line-height: 1.4;
+    }
+
+    .id-motto-footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .id-actions-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .action-chip {
+      background: rgba(245, 185, 66, 0.14);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .action-chip:hover {
+      background: var(--gold);
+      color: var(--bg-navy);
+    }
+
+    /* ================= بطاقة التفاصيل والتعديل ================= */
+    .profile-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .guest-avatar-wrap {
+      position: relative;
+      width: 116px;
+      height: 116px;
+      margin: 0 auto 14px;
+    }
+
+    .guest-avatar-wrap img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
+      border: 3px solid var(--gold);
       background: #0f172a;
     }
 
     .change-photo-btn {
       display: none;
       position: absolute;
-      bottom: 2px;
-      right: 2px;
+      bottom: 0;
+      right: 0;
       background: var(--gold);
-      color: #070d19;
+      color: var(--bg-navy);
       border: none;
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      font-size: 1.1rem;
+      font-size: 1rem;
       font-weight: bold;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     }
 
     .profile-name {
-      font-size: 1.65rem;
+      font-size: 1.5rem;
       font-weight: 800;
-      color: var(--text-main);
+      color: var(--cream);
       margin-bottom: 6px;
     }
 
     .profile-role {
       display: inline-block;
       background: rgba(245, 185, 66, 0.15);
-      color: var(--gold-light);
+      color: var(--gold-bright);
       border: 1px solid rgba(245, 185, 66, 0.35);
       padding: 4px 16px;
       border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 22px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      text-align: right;
     }
 
     .info-box {
-      text-align: right;
-      background: rgba(7, 13, 25, 0.65);
+      background: rgba(6, 13, 31, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
+      padding: 14px 16px;
     }
 
     .info-label {
       color: var(--gold);
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 6px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 4px;
       display: block;
     }
 
     .info-value {
-      color: var(--text-main);
-      font-size: 1rem;
+      color: var(--cream);
+      font-size: 0.96rem;
       line-height: 1.6;
       white-space: pre-line;
     }
@@ -258,8 +554,8 @@
     .edit-section {
       display: none;
       text-align: right;
-      margin-top: 26px;
-      padding-top: 24px;
+      margin-top: 24px;
+      padding-top: 22px;
       border-top: 1px solid var(--border-gold);
     }
 
@@ -270,25 +566,26 @@
     }
 
     .form-group {
-      margin-bottom: 15px;
+      margin-bottom: 14px;
     }
 
     .form-group label {
       display: block;
       margin-bottom: 6px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
     }
 
     .form-group input,
     .form-group textarea {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 12px;
       border: 1px solid var(--border-gold);
-      background: rgba(7, 13, 25, 0.85);
-      color: var(--text-main);
-      font-size: 0.98rem;
+      background: rgba(6, 13, 31, 0.85);
+      color: var(--cream);
+      font-size: 0.95rem;
       outline: none;
     }
 
@@ -302,13 +599,13 @@
       padding: 13px;
       border: none;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold), #d97706);
-      color: #070d19;
-      font-size: 1.05rem;
-      font-weight: 800;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      color: var(--bg-navy);
+      font-size: 1.02rem;
+      font-weight: 900;
       cursor: pointer;
       transition: 0.25s;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .save-btn:hover {
@@ -330,22 +627,23 @@
     }
 
     .toast {
-      margin-top: 14px;
+      margin-top: 12px;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
       color: #4ade80;
       display: none;
+      text-align: center;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <a href="index.html" class="brand">✨ نادي أفق الطلابي</a>
+    <a href="index.html" class="brand">✨ نادي أفق</a>
     <div class="nav-actions">
       <a href="admin.html" class="nav-btn admin-link" id="adminNavBtn">🛡️ لوحة الإدارة</a>
       <a href="index.html" class="nav-btn">الرئيسية</a>
-      <a href="members.html" class="nav-btn">← قائمة الأعضاء</a>
+      <a href="members.html" class="nav-btn">← الأعضاء</a>
       <a href="profile.html#joinBanner" class="nav-btn primary" id="navJoinBtn" style="display:none;">🚀 طلب انضمام</a>
       <a href="profile.html" class="nav-btn" id="myOwnProfileLink" style="display:none;">ملفي الشخصي</a>
       <a href="login.html" class="nav-btn" id="loginNavBtn" style="display:none;">تسجيل الدخول</a>
@@ -353,71 +651,158 @@
   </header>
 
   <main class="container">
-    <div class="profile-card" id="profileCard">
-      <div class="view-badge" id="viewBadge">وضع المشاهدة فقط — ملف عضو</div>
+    <div class="view-badge" id="viewBadge">وضع المشاهدة فقط — بطاقة عضو</div>
 
-      <div class="status-banner pending" id="pendingBanner">
-        ⏳ طلب انضمامك إلى نادي أفق قيد المراجعة حالياً من قبل الإدارة.
-      </div>
-      <div class="status-banner rejected" id="rejectedBanner">
-        ❌ نأسف، لم يتم قبول طلب انضمامك السابق. يمكنك تحديث بياناتك وإعادة إرسال الطلب أدناه.
-      </div>
+    <!-- إشعارات حالة طلب الانضمام -->
+    <div class="status-banner pending" id="pendingBanner">
+      ⏳ طلب انضمامك إلى نادي أفق قيد المراجعة حالياً من قبل الإدارة.
+    </div>
+    <div class="status-banner rejected" id="rejectedBanner">
+      ❌ نأسف، لم يتم قبول طلب انضمامك السابق. يمكنك تحديث بياناتك وإعادة إرسال الطلب أدناه.
+    </div>
 
-      <div class="join-banner" id="joinBanner">
-        <h3>🚀 انضم إلى عائلة نادي أفق الطلابي</h3>
-        <p>حسابك مسجل كزائر حالياً. أدخل اسمك الكامل وأحد حساباتك في وسائل التواصل الاجتماعي (إنستغرام، فيسبوك، تيليغرام...) لكي تتواصل معك الإدارة:</p>
-        <form id="joinRequestForm">
-          <div class="form-group">
-            <label>الاسم الكامل</label>
-            <input type="text" id="joinName" required placeholder="أدخل اسمك الكامل" />
-          </div>
-          <div class="form-group">
-            <label>أحد حساباتك في وسائل التواصل الاجتماعي للتواصل معك</label>
-            <input type="text" id="joinReason" required placeholder="مثال: Instagram: @username أو رابط حسابك على فيسبوك / تيليغرام" />
-          </div>
-          <button type="submit" class="save-btn" id="submitJoinBtn">إرسال طلب الانضمام إلى النادي</button>
-        </form>
-      </div>
-
-      <div class="avatar-section">
-        <div class="avatar-ring">
-          <img id="displayAvatar" src="https://ui-avatars.com/api/?background=1e293b&color=f5b942&size=200&name=Ofoq" alt="صورة العضو" />
+    <!-- نموذج تقديم طلب الانضمام (للزوار المسجلين فقط) -->
+    <div class="join-banner" id="joinBanner">
+      <h3>🚀 انضم إلى عائلة نادي أفق</h3>
+      <p>حسابك مسجل كزائر حالياً. أدخل اسمك الكامل وأحد حساباتك في وسائل التواصل الاجتماعي (إنستغرام، فيسبوك، تيليغرام...) لكي تتواصل معك الإدارة:</p>
+      <form id="joinRequestForm">
+        <div class="form-group">
+          <label>الاسم الكامل</label>
+          <input type="text" id="joinName" required placeholder="أدخل اسمك الكامل" />
         </div>
-        <button type="button" class="change-photo-btn" id="changePhotoBtn" title="تغيير الصورة">📷</button>
-        <input type="file" id="avatarInput" accept="image/*" style="display:none;" />
+        <div class="form-group">
+          <label>أحد حساباتك في وسائل التواصل الاجتماعي للتواصل معك</label>
+          <input type="text" id="joinReason" required placeholder="مثال: Instagram: @username أو رابط حسابك على فيسبوك / تيليغرام" />
+        </div>
+        <button type="submit" class="save-btn" id="submitJoinBtn">إرسال طلب الانضمام إلى النادي</button>
+      </form>
+    </div>
+
+    <!-- ================= قسم بطاقة أفق ID (للأعضاء المقبولين) ================= -->
+    <section class="id-section" id="ofoqIdSection">
+      <div class="id-hint">👆 اضغط على بطاقة «أفق ID» لقلبها واستعراض رمز QR وسجل المشاركات</div>
+
+      <div class="flip-scene" onclick="toggleFlipCard()">
+        <div class="flip-card" id="ofoqFlipCard">
+          <!-- الوجه الأمامي -->
+          <div class="id-face id-front" id="idCardFrontCapture">
+            <div class="id-card-header">
+              <div class="id-club-brand">
+                <img src="icon-512.png" alt="شعار أفق" onerror="this.style.display='none'" />
+                <span>نادي أفق</span>
+              </div>
+              <span class="id-tag">OFOQ ID</span>
+            </div>
+
+            <div class="id-card-body">
+              <div class="id-avatar-box">
+                <img id="idAvatar" src="https://ui-avatars.com/api/?background=0b1630&color=f5b942&size=200&name=Ofoq" alt="صورة العضو" crossorigin="anonymous" />
+              </div>
+              <div class="id-main-info">
+                <h2 id="idName">...</h2>
+                <div class="id-role-pill" id="idRole">عضو في نادي أفق</div>
+                <div class="id-specialty" id="idSpecialty">تخصصي / سنتي الدراسية</div>
+              </div>
+            </div>
+
+            <div class="id-card-footer">
+              <span class="id-serial" id="idNumber">OFOQ-001</span>
+              <span class="id-join-date" id="idJoinDate">انضم في: 2026</span>
+            </div>
+          </div>
+
+          <!-- الوجه الخلفي -->
+          <div class="id-face id-back">
+            <div class="id-back-top">
+              <div class="qr-box">
+                <img id="idQrImg" src="" alt="QR Code" />
+              </div>
+              <div class="id-back-details">
+                <div><span>هوايتي:</span> <b id="idHobby">الاستكشاف والتعلم</b></div>
+                <div><span>أحب في أفق:</span> <b id="idLove">روح الفريق والتحديات</b></div>
+                <div><span>شعاري:</span> <b id="idQuote">نتعلم • نلعب • نكتشف معاً</b></div>
+              </div>
+            </div>
+
+            <div class="id-badges-box">
+              <div class="id-badges-title">🏅 سجل المشاركات والأوسمة</div>
+              <div class="id-badges-text" id="idBadges">عضو نشط في رحلة الاستكشاف ✨</div>
+            </div>
+
+            <div class="id-motto-footer">نتعلم • نلعب • نكتشف معاً</div>
+          </div>
+        </div>
       </div>
 
-      <h1 class="profile-name" id="displayName">جاري التحميل...</h1>
-      <span class="profile-role" id="displayRole">...</span>
+      <div class="id-actions-bar">
+        <button type="button" class="action-chip" onclick="toggleFlipCard()">🔄 قلب البطاقة</button>
+        <button type="button" class="action-chip" onclick="downloadIdCard()">📥 حفظ البطاقة كصورة</button>
+        <button type="button" class="action-chip" id="idChangePhotoBtn" style="display:none;" onclick="triggerPhotoUpload()">📷 تغيير صورتي</button>
+      </div>
+    </section>
 
-      <div class="info-box">
-        <span class="info-label">نبذة تعريفية / وسيلة التواصل</span>
-        <p class="info-value" id="displayBio">...</p>
+    <!-- بطاقة المعلومات الكاملة والتعديل -->
+    <div class="profile-card">
+      <div id="guestHeaderBlock">
+        <div class="guest-avatar-wrap">
+          <img id="displayAvatar" src="https://ui-avatars.com/api/?background=0b1630&color=f5b942&size=200&name=Ofoq" alt="صورة المستخدم" />
+          <button type="button" class="change-photo-btn" id="changePhotoBtn" title="تغيير الصورة" onclick="triggerPhotoUpload()">📷</button>
+        </div>
+        <h1 class="profile-name" id="displayName">جاري التحميل...</h1>
+        <span class="profile-role" id="displayRole">...</span>
       </div>
 
-      <div class="info-box" id="skillsBox" style="display:none;">
-        <span class="info-label">المهارات والاهتمامات</span>
-        <p class="info-value" id="displaySkills"></p>
+      <input type="file" id="avatarInput" accept="image/*" style="display:none;" />
+
+      <div class="info-grid">
+        <div class="info-box">
+          <span class="info-label">جملة تعبر عني / وسيلة التواصل</span>
+          <p class="info-value" id="displayBio">...</p>
+        </div>
+
+        <div class="info-box" id="specialtyBox" style="display:none;">
+          <span class="info-label">🎓 تخصصي / سنتي</span>
+          <p class="info-value" id="displaySpecialty"></p>
+        </div>
+
+        <div class="info-box" id="skillsBox" style="display:none;">
+          <span class="info-label">🎯 هوايتي ومهاراتي</span>
+          <p class="info-value" id="displaySkills"></p>
+        </div>
+
+        <div class="info-box" id="loveBox" style="display:none;">
+          <span class="info-label">💛 شيء أحبه في أفق</span>
+          <p class="info-value" id="displayLove"></p>
+        </div>
       </div>
 
+      <!-- قسم التعديل لصاحب الحساب فقط -->
       <div class="edit-section" id="editSection">
-        <h3>تعديل بيانات ملفي الشخصي</h3>
+        <h3>تعديل بطاقتي وبياناتي</h3>
         <form id="editForm">
           <div class="form-group">
             <label>الاسم الكامل</label>
             <input type="text" id="inputName" required />
           </div>
           <div class="form-group">
-            <label>نبذة تعريفية</label>
-            <textarea id="inputBio" rows="3" placeholder="اكتب نبذة قصيرة عنك..."></textarea>
+            <label>تخصصي / سنتي الدراسية</label>
+            <input type="text" id="inputSpecialty" placeholder="مثال: إعلام آلي - سنة ثانية ليسانس" />
           </div>
           <div class="form-group">
-            <label>المهارات والاهتمامات</label>
-            <input type="text" id="inputSkills" placeholder="مثال: تصميم، برمجة، تنظيم فعاليات..." />
+            <label>هوايتي ومهاراتي</label>
+            <input type="text" id="inputSkills" placeholder="مثال: الشطرنج، التصميم، التصوير، الألغاز..." />
           </div>
-          <button type="submit" class="save-btn" id="saveBtn">حفظ التعديلات</button>
+          <div class="form-group">
+            <label>شيء أحبه في أفق</label>
+            <input type="text" id="inputLove" placeholder="مثال: التحديات الجماعية والأجواء العائلية" />
+          </div>
+          <div class="form-group">
+            <label>جملة تعبر عني</label>
+            <textarea id="inputBio" rows="2" placeholder="اكتب جملة قصيرة تعبر عنك..."></textarea>
+          </div>
+          <button type="submit" class="save-btn" id="saveBtn">حفظ التعديلات على بطاقتي</button>
         </form>
-        <div class="toast" id="toastMsg">تم حفظ التغييرات بنجاح!</div>
+        <div class="toast" id="toastMsg">تم تحديث بطاقة أفق ID بنجاح! ✨</div>
         <button type="button" class="logout-btn" id="logoutBtn">تسجيل الخروج</button>
       </div>
     </div>
@@ -428,10 +813,36 @@
     const SUPABASE_KEY = 'sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const defaultAvatar = 'https://ui-avatars.com/api/?background=1e293b&color=f5b942&size=200&name=';
+    const defaultAvatar = 'https://ui-avatars.com/api/?background=0b1630&color=f5b942&size=200&name=';
     let currentMember = null;
     let loggedInProfile = null;
     let isOwner = false;
+
+    function toggleFlipCard() {
+      document.getElementById('ofoqFlipCard').classList.toggle('is-flipped');
+    }
+
+    function triggerPhotoUpload() {
+      if (isOwner) document.getElementById('avatarInput').click();
+    }
+
+    async function downloadIdCard() {
+      const cardEl = document.getElementById('idCardFrontCapture');
+      try {
+        const canvas = await html2canvas(cardEl, {
+          backgroundColor: '#060d1f',
+          scale: 2,
+          useCORS: true
+        });
+        const link = document.createElement('a');
+        const safeName = (currentMember?.full_name || 'member').replace(/\s+/g, '_');
+        link.download = `Ofoq_ID_${safeName}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch (err) {
+        alert('تعذر حفظ الصورة، جرب أخذ لقطة شاشة للبطاقة.');
+      }
+    }
 
     async function initProfile() {
       const { data: { user } } = await supabaseClient.auth.getUser();
@@ -500,21 +911,66 @@
       setupPermissions(user, member);
     }
 
+    function formatJoinDate(dateStr) {
+      if (!dateStr) return '2026';
+      const d = new Date(dateStr);
+      return d.toLocaleDateString('ar-DZ', { year: 'numeric', month: 'long' });
+    }
+
     function renderMemberData(member) {
-      const name = member.full_name || member.name || 'مستخدم جديد';
-      let roleLabel = member.role || 'عضو نشط';
+      const name = member.full_name || member.name || 'عضو في نادي أفق';
+      let roleLabel = member.role || 'عضو في نادي أفق';
       if (member.status === 'guest') roleLabel = 'حساب زائر (غير منضم للنادي بعد)';
       if (member.status === 'pending') roleLabel = 'بانتظار موافقة الإدارة';
       if (member.status === 'rejected') roleLabel = 'حساب زائر';
 
-      const bio = member.bio || 'لا توجد نبذة مضافة بعد.';
+      const bio = member.bio || 'نتعلم • نلعب • نكتشف معاً';
       const skills = member.skills || '';
+      const specialty = member.specialty || '';
+      const loveOfoq = member.love_ofoq || '';
+      const badges = member.badges || 'عضو نشط في رحلة الاستكشاف ✨';
       const avatar = member.avatar_url || (defaultAvatar + encodeURIComponent(name));
 
-      document.getElementById('displayName').textContent = name;
-      document.getElementById('displayRole').textContent = roleLabel;
+      // رقم العضوية التسلسلي
+      const num = member.member_number ? String(member.member_number).padStart(3, '0') : '001';
+      const serialCode = `OFOQ-${num}`;
+
+      // إظهار بطاقة أفق ID إذا كان العضو مقبولاً
+      if (member.status === 'approved') {
+        document.getElementById('ofoqIdSection').style.display = 'block';
+        document.getElementById('guestHeaderBlock').style.display = 'none';
+
+        document.getElementById('idName').textContent = name;
+        document.getElementById('idRole').textContent = roleLabel;
+        document.getElementById('idSpecialty').textContent = specialty || 'عضو مبدع في نادي أفق';
+        document.getElementById('idAvatar').src = avatar;
+        document.getElementById('idNumber').textContent = serialCode;
+        document.getElementById('idJoinDate').textContent = `انضم في: ${formatJoinDate(member.created_at)}`;
+
+        // الوجه الخلفي + QR Code تلقائي لرابط ملف العضو
+        const profileUrl = `${window.location.origin}/profile.html?id=${encodeURIComponent(member.id)}`;
+        document.getElementById('idQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(profileUrl)}`;
+        document.getElementById('idHobby').textContent = skills || 'الاستكشاف والتحديات';
+        document.getElementById('idLove').textContent = loveOfoq || 'الأجواء الممتعة وبناء الصداقات';
+        document.getElementById('idQuote').textContent = bio;
+        document.getElementById('idBadges').textContent = badges;
+      } else {
+        document.getElementById('ofoqIdSection').style.display = 'none';
+        document.getElementById('guestHeaderBlock').style.display = 'block';
+        document.getElementById('displayName').textContent = name;
+        document.getElementById('displayRole').textContent = roleLabel;
+        document.getElementById('displayAvatar').src = avatar;
+      }
+
+      // تعبئة مربعات المعلومات أسفل البطاقة
       document.getElementById('displayBio').textContent = bio;
-      document.getElementById('displayAvatar').src = avatar;
+
+      if (specialty) {
+        document.getElementById('specialtyBox').style.display = 'block';
+        document.getElementById('displaySpecialty').textContent = specialty;
+      } else {
+        document.getElementById('specialtyBox').style.display = 'none';
+      }
 
       if (skills) {
         document.getElementById('skillsBox').style.display = 'block';
@@ -523,9 +979,19 @@
         document.getElementById('skillsBox').style.display = 'none';
       }
 
+      if (loveOfoq) {
+        document.getElementById('loveBox').style.display = 'block';
+        document.getElementById('displayLove').textContent = loveOfoq;
+      } else {
+        document.getElementById('loveBox').style.display = 'none';
+      }
+
+      // تعبئة حقول التعديل
       document.getElementById('inputName').value = name;
-      document.getElementById('inputBio').value = member.bio || '';
+      document.getElementById('inputSpecialty').value = specialty;
       document.getElementById('inputSkills').value = skills;
+      document.getElementById('inputLove').value = loveOfoq;
+      document.getElementById('inputBio').value = member.bio || '';
       document.getElementById('joinName').value = name;
       document.getElementById('joinReason').value = member.bio || '';
     }
@@ -533,6 +999,7 @@
     function setupPermissions(user, member) {
       const editSection = document.getElementById('editSection');
       const changePhotoBtn = document.getElementById('changePhotoBtn');
+      const idChangePhotoBtn = document.getElementById('idChangePhotoBtn');
       const viewBadge = document.getElementById('viewBadge');
       const logoutBtn = document.getElementById('logoutBtn');
       const myOwnProfileLink = document.getElementById('myOwnProfileLink');
@@ -544,6 +1011,7 @@
       if (isOwner) {
         editSection.style.display = 'block';
         changePhotoBtn.style.display = 'block';
+        idChangePhotoBtn.style.display = 'inline-block';
         logoutBtn.style.display = 'block';
         viewBadge.style.display = 'none';
         myOwnProfileLink.style.display = 'none';
@@ -561,8 +1029,9 @@
       } else {
         editSection.style.display = 'none';
         changePhotoBtn.style.display = 'none';
+        idChangePhotoBtn.style.display = 'none';
         logoutBtn.style.display = 'none';
-        viewBadge.style.display = 'inline-block';
+        viewBadge.style.display = 'block';
 
         if (user) {
           myOwnProfileLink.style.display = 'inline-block';
@@ -577,6 +1046,7 @@
       }
     }
 
+    // إرسال طلب الانضمام
     document.getElementById('joinRequestForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isOwner || !currentMember) return;
@@ -613,6 +1083,7 @@
       renderMemberData(data);
     });
 
+    // حفظ تعديلات البطاقة والملف الشخصي
     document.getElementById('editForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isOwner || !currentMember) return;
@@ -623,8 +1094,10 @@
 
       const updates = {
         full_name: document.getElementById('inputName').value.trim(),
-        bio: document.getElementById('inputBio').value.trim(),
-        skills: document.getElementById('inputSkills').value.trim()
+        specialty: document.getElementById('inputSpecialty').value.trim(),
+        skills: document.getElementById('inputSkills').value.trim(),
+        love_ofoq: document.getElementById('inputLove').value.trim(),
+        bio: document.getElementById('inputBio').value.trim()
       };
 
       const { data, error } = await supabaseClient
@@ -634,7 +1107,7 @@
         .select()
         .single();
 
-      saveBtn.textContent = 'حفظ التعديلات';
+      saveBtn.textContent = 'حفظ التعديلات على بطاقتي';
       saveBtn.disabled = false;
 
       if (error) {
@@ -650,10 +1123,7 @@
       setTimeout(() => { toast.style.display = 'none'; }, 3000);
     });
 
-    document.getElementById('changePhotoBtn').addEventListener('click', () => {
-      if (isOwner) document.getElementById('avatarInput').click();
-    });
-
+    // تغيير الصورة الشخصية
     document.getElementById('avatarInput').addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file || !isOwner || !currentMember) return;
@@ -683,6 +1153,7 @@
 
       if (!updateError) {
         document.getElementById('displayAvatar').src = newAvatarUrl;
+        document.getElementById('idAvatar').src = newAvatarUrl;
       }
     });
 
