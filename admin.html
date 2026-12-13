@@ -237,7 +237,8 @@
 
     .member-details p {
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
     }
 
     .badge-admin {
@@ -421,8 +422,8 @@
 
     function renderDashboard(searchTerm = '') {
       const pending = allMembers.filter(m => m.status === 'pending');
-      const approved = allMembers.filter(m => m.status !== 'pending');
-      const admins = allMembers.filter(m => m.is_admin === true);
+      const approved = allMembers.filter(m => m.status === 'approved');
+      const admins = approved.filter(m => m.is_admin === true);
 
       document.getElementById('pendingCount').textContent = pending.length;
       document.getElementById('approvedCount').textContent = approved.length;
@@ -436,7 +437,7 @@
         pending.forEach(req => {
           const name = req.full_name || req.name || 'متقدم جديد';
           const avatar = req.avatar_url || (defaultAvatar + encodeURIComponent(name));
-          const info = req.bio || req.department || 'يرغب في الانضمام إلى نادي أفق الطلابي';
+          const info = req.bio || 'يرغب في الانضمام إلى نادي أفق الطلابي';
 
           const card = document.createElement('div');
           card.className = 'item-card';
@@ -450,7 +451,7 @@
             </div>
             <div class="controls">
               <button class="btn btn-approve" onclick="approveMember('${req.id}')">✓ قبول العضو</button>
-              <button class="btn btn-reject" onclick="deleteMember('${req.id}', '${name}')">✕ رفض</button>
+              <button class="btn btn-reject" onclick="rejectMember('${req.id}', '${name}')">✕ رفض الطلب</button>
             </div>
           `;
           pendingContainer.appendChild(card);
@@ -495,7 +496,7 @@
                 <button class="btn btn-admin-toggle" onclick="toggleAdmin('${member.id}', ${isAdmin})">
                   ${isAdmin ? 'سحب الإدارة' : 'منح إدارة'}
                 </button>
-                <button class="btn btn-delete" onclick="deleteMember('${member.id}', '${name}')">حذف</button>
+                <button class="btn btn-delete" onclick="removeMember('${member.id}', '${name}')">طرد من النادي</button>
               ` : ''}
             </div>
           `;
@@ -504,6 +505,7 @@
       }
     }
 
+    // قبول طلب الانضمام
     async function approveMember(id) {
       const { error } = await supabaseClient
         .from('members')
@@ -514,6 +516,20 @@
       loadAllData();
     }
 
+    // رفض طلب الانضمام (يبقى حسابه عادياً ويُشعر بالرفض)
+    async function rejectMember(id, name) {
+      if (!confirm(`هل أنت متأكد من رفض طلب انضمام "${name}"؟`)) return;
+
+      const { error } = await supabaseClient
+        .from('members')
+        .update({ status: 'rejected', role: 'حساب زائر' })
+        .eq('id', id);
+
+      if (error) return alert('خطأ: ' + error.message);
+      loadAllData();
+    }
+
+    // تحديث رتبة العضو
     async function updateRole(id) {
       const newRole = document.getElementById(`role-${id}`).value.trim();
       if (!newRole) return alert('يرجى كتابة الرتبة أولاً');
@@ -528,6 +544,7 @@
       loadAllData();
     }
 
+    // منح أو سحب صلاحية الإدارة
     async function toggleAdmin(id, currentStatus) {
       const actionText = currentStatus ? 'سحب صلاحية الإدارة من' : 'منح صلاحية الإدارة لـ';
       if (!confirm(`هل أنت متأكد من ${actionText} هذا العضو؟`)) return;
@@ -541,12 +558,13 @@
       loadAllData();
     }
 
-    async function deleteMember(id, name) {
-      if (!confirm(`هل أنت متأكد من حذف/رفض "${name}"؟`)) return;
+    // إزالة عضو من النادي (إعادته كحساب زائر)
+    async function removeMember(id, name) {
+      if (!confirm(`هل أنت متأكد من إزالة "${name}" من قائمة أعضاء النادي؟`)) return;
 
       const { error } = await supabaseClient
         .from('members')
-        .delete()
+        .update({ status: 'guest', role: 'حساب زائر', is_admin: false })
         .eq('id', id);
 
       if (error) return alert('خطأ: ' + error.message);
