@@ -22,14 +22,7 @@
       --muted: #94a3b8;
       --border-gold: rgba(245, 185, 66, 0.35);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     body {
       background-color: var(--bg-navy);
       background-image:
@@ -39,7 +32,6 @@
       min-height: 100vh;
       padding-bottom: 60px;
     }
-
     header {
       display: flex;
       justify-content: space-between;
@@ -54,7 +46,6 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-
     .brand {
       text-decoration: none;
       color: var(--gold);
@@ -64,14 +55,7 @@
       align-items: center;
       gap: 8px;
     }
-
-    .nav-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .nav-btn {
       text-decoration: none;
       color: var(--cream);
@@ -84,37 +68,21 @@
       cursor: pointer;
       transition: 0.25s;
     }
-
-    .nav-btn:hover {
-      background: var(--gold);
-      color: var(--bg-navy);
-    }
-
+    .nav-btn:hover { background: var(--gold); color: var(--bg-navy); }
     .nav-btn.primary {
       background: linear-gradient(135deg, var(--gold), var(--gold-dark));
       color: var(--bg-navy);
       font-weight: 800;
       border: none;
     }
-
     .nav-btn.admin-link {
       display: none;
       background: rgba(245, 185, 66, 0.16);
       color: var(--gold-bright);
       border-color: var(--gold);
     }
-
-    .nav-btn.admin-link:hover {
-      background: var(--gold);
-      color: var(--bg-navy);
-    }
-
-    .container {
-      max-width: 680px;
-      margin: 28px auto;
-      padding: 0 18px;
-    }
-
+    .nav-btn.admin-link:hover { background: var(--gold); color: var(--bg-navy); }
+    .container { max-width: 680px; margin: 28px auto; padding: 0 18px; }
     .view-badge {
       display: none;
       text-align: center;
@@ -128,8 +96,6 @@
       font-size: 0.85rem;
       font-weight: 700;
     }
-
-    /* إشعارات حالة الانضمام */
     .status-banner {
       display: none;
       padding: 15px 18px;
@@ -139,19 +105,8 @@
       font-size: 0.95rem;
       text-align: center;
     }
-
-    .status-banner.pending {
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fcd34d;
-    }
-
-    .status-banner.rejected {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-    }
-
+    .status-banner.pending { background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d; }
+    .status-banner.rejected { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
     .join-banner {
       display: none;
       text-align: right;
@@ -162,43 +117,11 @@
       margin-bottom: 26px;
       box-shadow: 0 10px 28px rgba(0,0,0,0.4);
     }
-
-    .join-banner h3 {
-      color: var(--gold);
-      font-size: 1.18rem;
-      margin-bottom: 8px;
-    }
-
-    .join-banner p {
-      color: var(--cream);
-      font-size: 0.92rem;
-      margin-bottom: 14px;
-      line-height: 1.6;
-    }
-
-    /* ================= بطاقة أفق ID الرقمية القابلة للقلب ================= */
-    .id-section {
-      display: none; /* تظهر للأعضاء المقبولين approved فقط */
-      margin-bottom: 28px;
-    }
-
-    .id-hint {
-      text-align: center;
-      color: var(--gold-bright);
-      font-size: 0.86rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      opacity: 0.9;
-    }
-
-    .flip-scene {
-      perspective: 1200px;
-      width: 100%;
-      max-width: 440px;
-      margin: 0 auto;
-      cursor: pointer;
-    }
-
+    .join-banner h3 { color: var(--gold); font-size: 1.18rem; margin-bottom: 8px; }
+    .join-banner p { color: var(--cream); font-size: 0.92rem; margin-bottom: 14px; line-height: 1.6; }
+    .id-section { display: none; margin-bottom: 28px; }
+    .id-hint { text-align: center; color: var(--gold-bright); font-size: 0.86rem; font-weight: 700; margin-bottom: 12px; opacity: 0.9; }
+    .flip-scene { perspective: 1200px; width: 100%; max-width: 440px; margin: 0 auto; cursor: pointer; }
     .flip-card {
       position: relative;
       width: 100%;
@@ -206,11 +129,7 @@
       transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
       transform-style: preserve-3d;
     }
-
-    .flip-card.is-flipped {
-      transform: rotateY(180deg);
-    }
-
+    .flip-card.is-flipped { transform: rotateY(180deg); }
     .id-face {
       position: relative;
       width: 100%;
@@ -223,15 +142,12 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(245, 185, 66, 0.1);
       overflow: hidden;
     }
-
-    /* الوجه الأمامي لبطاقة أفق ID */
     .id-front {
       background: linear-gradient(135deg, #0b1736 0%, #070e22 60%, #1c1917 100%);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-
     .id-front::after {
       content: "";
       position: absolute;
@@ -243,7 +159,6 @@
       background: radial-gradient(circle, rgba(245, 185, 66, 0.18), transparent 70%);
       pointer-events: none;
     }
-
     .id-card-header {
       display: flex;
       justify-content: space-between;
@@ -251,26 +166,9 @@
       border-bottom: 1px solid rgba(245, 185, 66, 0.25);
       padding-bottom: 10px;
     }
-
-    .id-club-brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .id-club-brand img {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid var(--gold);
-    }
-
-    .id-club-brand span {
-      font-weight: 900;
-      font-size: 1rem;
-      color: var(--gold);
-    }
-
+    .id-club-brand { display: flex; align-items: center; gap: 8px; }
+    .id-club-brand img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--gold); }
+    .id-club-brand span { font-weight: 900; font-size: 1rem; color: var(--gold); }
     .id-tag {
       background: linear-gradient(135deg, var(--gold), var(--gold-dark));
       color: var(--bg-navy);
@@ -280,42 +178,11 @@
       border-radius: 8px;
       letter-spacing: 0.8px;
     }
-
-    .id-card-body {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin: 16px 0;
-    }
-
-    .id-avatar-box {
-      position: relative;
-      width: 86px;
-      height: 86px;
-      flex-shrink: 0;
-    }
-
-    .id-avatar-box img {
-      width: 100%;
-      height: 100%;
-      border-radius: 18px;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      background: #0f172a;
-    }
-
-    .id-main-info {
-      text-align: right;
-      flex: 1;
-    }
-
-    .id-main-info h2 {
-      font-size: 1.3rem;
-      font-weight: 900;
-      color: var(--cream);
-      margin-bottom: 4px;
-    }
-
+    .id-card-body { display: flex; align-items: center; gap: 16px; margin: 16px 0; }
+    .id-avatar-box { position: relative; width: 86px; height: 86px; flex-shrink: 0; }
+    .id-avatar-box img { width: 100%; height: 100%; border-radius: 18px; object-fit: cover; border: 2px solid var(--gold); background: #0f172a; }
+    .id-main-info { text-align: right; flex: 1; }
+    .id-main-info h2 { font-size: 1.3rem; font-weight: 900; color: var(--cream); margin-bottom: 4px; }
     .id-role-pill {
       display: inline-block;
       background: rgba(245, 185, 66, 0.16);
@@ -327,12 +194,7 @@
       font-weight: 700;
       margin-bottom: 6px;
     }
-
-    .id-specialty {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
+    .id-specialty { font-size: 0.84rem; color: var(--muted); }
     .id-card-footer {
       display: flex;
       justify-content: space-between;
@@ -341,20 +203,8 @@
       border-top: 1px dashed rgba(245, 185, 66, 0.3);
       font-size: 0.8rem;
     }
-
-    .id-serial {
-      font-family: monospace;
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--gold-bright);
-      letter-spacing: 1px;
-    }
-
-    .id-join-date {
-      color: var(--muted);
-    }
-
-    /* الوجه الخلفي لبطاقة أفق ID */
+    .id-serial { font-family: monospace; font-size: 0.95rem; font-weight: 800; color: var(--gold-bright); letter-spacing: 1px; }
+    .id-join-date { color: var(--muted); }
     .id-back {
       position: absolute;
       inset: 0;
@@ -364,14 +214,7 @@
       flex-direction: column;
       justify-content: space-between;
     }
-
-    .id-back-top {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      margin: auto 0;
-    }
-
+    .id-back-top { display: flex; gap: 16px; align-items: center; margin: auto 0; }
     .qr-box {
       background: #ffffff;
       padding: 6px;
@@ -384,46 +227,12 @@
       justify-content: center;
       border: 2px solid var(--gold);
     }
-
-    .qr-box img {
-      width: 100%;
-      height: 100%;
-    }
-
-    .id-back-details {
-      text-align: right;
-      flex: 1;
-      font-size: 0.88rem;
-    }
-
-    .id-back-details div {
-      margin-bottom: 8px;
-      color: var(--cream);
-      line-height: 1.45;
-    }
-
-    .id-back-details span {
-      color: var(--gold);
-      font-weight: 800;
-    }
-
-    .id-motto-footer {
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--gold);
-      font-weight: 800;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(245, 185, 66, 0.3);
-    }
-
-    .id-actions-bar {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-    }
-
+    .qr-box img { width: 100%; height: 100%; }
+    .id-back-details { text-align: right; flex: 1; font-size: 0.88rem; }
+    .id-back-details div { margin-bottom: 8px; color: var(--cream); line-height: 1.45; }
+    .id-back-details span { color: var(--gold); font-weight: 800; }
+    .id-motto-footer { text-align: center; font-size: 0.82rem; color: var(--gold); font-weight: 800; padding-top: 10px; border-top: 1px dashed rgba(245, 185, 66, 0.3); }
+    .id-actions-bar { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
     .action-chip {
       background: rgba(245, 185, 66, 0.14);
       border: 1px solid var(--gold);
@@ -435,13 +244,7 @@
       cursor: pointer;
       transition: 0.2s;
     }
-
-    .action-chip:hover {
-      background: var(--gold);
-      color: var(--bg-navy);
-    }
-
-    /* ================= بطاقة التفاصيل والتعديل ================= */
+    .action-chip:hover { background: var(--gold); color: var(--bg-navy); }
     .profile-card {
       background: var(--card-bg);
       border: 1px solid var(--border-gold);
@@ -450,23 +253,8 @@
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
       text-align: center;
     }
-
-    .guest-avatar-wrap {
-      position: relative;
-      width: 116px;
-      height: 116px;
-      margin: 0 auto 14px;
-    }
-
-    .guest-avatar-wrap img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--gold);
-      background: #0f172a;
-    }
-
+    .guest-avatar-wrap { position: relative; width: 116px; height: 116px; margin: 0 auto 14px; }
+    .guest-avatar-wrap img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); background: #0f172a; }
     .change-photo-btn {
       display: none;
       position: absolute;
@@ -483,14 +271,7 @@
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     }
-
-    .profile-name {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--cream);
-      margin-bottom: 6px;
-    }
-
+    .profile-name { font-size: 1.5rem; font-weight: 800; color: var(--cream); margin-bottom: 6px; }
     .profile-role {
       display: inline-block;
       background: rgba(245, 185, 66, 0.15);
@@ -502,64 +283,15 @@
       font-weight: 700;
       margin-bottom: 20px;
     }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      text-align: right;
-    }
-
-    .info-box {
-      background: rgba(6, 13, 31, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-
-    .info-label {
-      color: var(--gold);
-      font-size: 0.84rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-      display: block;
-    }
-
-    .info-value {
-      color: var(--cream);
-      font-size: 0.96rem;
-      line-height: 1.6;
-      white-space: pre-line;
-    }
-
-    .edit-section {
-      display: none;
-      text-align: right;
-      margin-top: 24px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border-gold);
-    }
-
-    .edit-section h3 {
-      color: var(--gold);
-      margin-bottom: 16px;
-      font-size: 1.15rem;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .form-group input,
-    .form-group textarea {
+    .info-grid { display: grid; grid-template-columns: 1fr; gap: 12px; text-align: right; }
+    .info-box { background: rgba(6, 13, 31, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 14px 16px; }
+    .info-label { color: var(--gold); font-size: 0.84rem; font-weight: 800; margin-bottom: 4px; display: block; }
+    .info-value { color: var(--cream); font-size: 0.96rem; line-height: 1.6; white-space: pre-line; }
+    .edit-section { display: none; text-align: right; margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--border-gold); }
+    .edit-section h3 { color: var(--gold); margin-bottom: 16px; font-size: 1.15rem; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+    .form-group input, .form-group textarea {
       width: 100%;
       padding: 11px 14px;
       border-radius: 12px;
@@ -569,12 +301,7 @@
       font-size: 0.95rem;
       outline: none;
     }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--gold);
-    }
-
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
     .save-btn {
       width: 100%;
       padding: 13px;
@@ -588,12 +315,7 @@
       transition: 0.25s;
       margin-top: 6px;
     }
-
-    .save-btn:hover {
-      opacity: 0.92;
-      transform: translateY(-2px);
-    }
-
+    .save-btn:hover { opacity: 0.92; transform: translateY(-2px); }
     .logout-btn {
       display: none;
       width: 100%;
@@ -606,25 +328,17 @@
       cursor: pointer;
       margin-top: 14px;
     }
-
-    .toast {
-      margin-top: 12px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #4ade80;
-      display: none;
-      text-align: center;
-    }
+    .toast { margin-top: 12px; font-size: 0.95rem; font-weight: 700; color: #4ade80; display: none; text-align: center; }
   </style>
 </head>
 <body>
-
   <header>
     <a href="index.html" class="brand">✨ نادي أفق</a>
     <div class="nav-actions">
       <a href="admin.html" class="nav-btn admin-link" id="adminNavBtn">🛡️ لوحة الإدارة</a>
       <a href="index.html" class="nav-btn">الرئيسية</a>
-      <a href="members.html" class="nav-btn">← الأعضاء</a>
+      <a href="members.html" class="nav-btn">الأعضاء</a>
+      <a href="suggestions.html" class="nav-btn">💡 الاقتراحات</a>
       <a href="profile.html#joinBanner" class="nav-btn primary" id="navJoinBtn" style="display:none;">🚀 طلب انضمام</a>
       <a href="profile.html" class="nav-btn" id="myOwnProfileLink" style="display:none;">ملفي الشخصي</a>
       <a href="login.html" class="nav-btn" id="loginNavBtn" style="display:none;">تسجيل الدخول</a>
@@ -634,7 +348,6 @@
   <main class="container">
     <div class="view-badge" id="viewBadge">وضع المشاهدة فقط — بطاقة عضو</div>
 
-    <!-- إشعارات حالة طلب الانضمام -->
     <div class="status-banner pending" id="pendingBanner">
       ⏳ طلب انضمامك إلى نادي أفق قيد المراجعة حالياً من قبل الإدارة.
     </div>
@@ -642,7 +355,6 @@
       ❌ نأسف، لم يتم قبول طلب انضمامك السابق. يمكنك تحديث بياناتك وإعادة إرسال الطلب أدناه.
     </div>
 
-    <!-- نموذج تقديم طلب الانضمام (للزوار المسجلين فقط) -->
     <div class="join-banner" id="joinBanner">
       <h3>🚀 انضم إلى عائلة نادي أفق</h3>
       <p>حسابك مسجل كزائر حالياً. أدخل اسمك الكامل وأحد حساباتك في وسائل التواصل الاجتماعي (إنستغرام، فيسبوك، تيليغرام...) لكي تتواصل معك الإدارة:</p>
@@ -659,13 +371,11 @@
       </form>
     </div>
 
-    <!-- ================= قسم بطاقة أفق ID (للأعضاء المقبولين) ================= -->
     <section class="id-section" id="ofoqIdSection">
       <div class="id-hint">👆 اضغط على بطاقة «أفق ID» لقلبها واستعراض رمز QR والبيانات</div>
 
       <div class="flip-scene" onclick="toggleFlipCard()">
         <div class="flip-card" id="ofoqFlipCard">
-          <!-- الوجه الأمامي -->
           <div class="id-face id-front" id="idCardFrontCapture">
             <div class="id-card-header">
               <div class="id-club-brand">
@@ -692,7 +402,6 @@
             </div>
           </div>
 
-          <!-- الوجه الخلفي -->
           <div class="id-face id-back">
             <div class="id-back-top">
               <div class="qr-box">
@@ -717,7 +426,6 @@
       </div>
     </section>
 
-    <!-- بطاقة المعلومات الكاملة والتعديل -->
     <div class="profile-card">
       <div id="guestHeaderBlock">
         <div class="guest-avatar-wrap">
@@ -752,7 +460,6 @@
         </div>
       </div>
 
-      <!-- قسم التعديل لصاحب الحساب فقط -->
       <div class="edit-section" id="editSection">
         <h3>تعديل بطاقتي وبياناتي</h3>
         <form id="editForm">
@@ -794,22 +501,13 @@
     let loggedInProfile = null;
     let isOwner = false;
 
-    function toggleFlipCard() {
-      document.getElementById('ofoqFlipCard').classList.toggle('is-flipped');
-    }
-
-    function triggerPhotoUpload() {
-      if (isOwner) document.getElementById('avatarInput').click();
-    }
+    function toggleFlipCard() { document.getElementById('ofoqFlipCard').classList.toggle('is-flipped'); }
+    function triggerPhotoUpload() { if (isOwner) document.getElementById('avatarInput').click(); }
 
     async function downloadIdCard() {
       const cardEl = document.getElementById('idCardFrontCapture');
       try {
-        const canvas = await html2canvas(cardEl, {
-          backgroundColor: '#060d1f',
-          scale: 2,
-          useCORS: true
-        });
+        const canvas = await html2canvas(cardEl, { backgroundColor: '#060d1f', scale: 2, useCORS: true });
         const link = document.createElement('a');
         const safeName = (currentMember?.full_name || 'member').replace(/\s+/g, '_');
         link.download = `Ofoq_ID_${safeName}.png`;
@@ -831,7 +529,6 @@
           .single();
 
         loggedInProfile = myData;
-
         if (myData && myData.is_admin === true) {
           document.getElementById('adminNavBtn').style.display = 'inline-block';
         }
@@ -843,10 +540,7 @@
       const requestedId = params.get('id');
       const targetId = requestedId || (user ? user.id : null);
 
-      if (!targetId) {
-        window.location.href = 'login.html';
-        return;
-      }
+      if (!targetId) { window.location.href = 'login.html'; return; }
 
       let { data: member, error } = await supabaseClient
         .from('members')
@@ -858,19 +552,11 @@
         const defaultName = user.user_metadata?.full_name || user.email?.split('@')[0] || 'عضو جديد';
         const { data: newMember, error: insertError } = await supabaseClient
           .from('members')
-          .insert({
-            id: user.id,
-            full_name: defaultName,
-            role: 'حساب زائر',
-            status: 'guest'
-          })
+          .insert({ id: user.id, full_name: defaultName, role: 'حساب زائر', status: 'guest' })
           .select()
           .single();
 
-        if (!insertError) {
-          member = newMember;
-          loggedInProfile = newMember;
-        }
+        if (!insertError) { member = newMember; loggedInProfile = newMember; }
       }
 
       if (!member) {
@@ -889,8 +575,7 @@
 
     function formatJoinDate(dateStr) {
       if (!dateStr) return '2026';
-      const d = new Date(dateStr);
-      return d.toLocaleDateString('ar-DZ', { year: 'numeric', month: 'long' });
+      return new Date(dateStr).toLocaleDateString('ar-DZ', { year: 'numeric', month: 'long' });
     }
 
     function renderMemberData(member) {
@@ -906,11 +591,9 @@
       const loveOfoq = member.love_ofoq || '';
       const avatar = member.avatar_url || (defaultAvatar + encodeURIComponent(name));
 
-      // رقم العضوية التسلسلي
       const num = member.member_number ? String(member.member_number).padStart(3, '0') : '001';
       const serialCode = `OFOQ-${num}`;
 
-      // إظهار بطاقة أفق ID إذا كان العضو مقبولاً
       if (member.status === 'approved') {
         document.getElementById('ofoqIdSection').style.display = 'block';
         document.getElementById('guestHeaderBlock').style.display = 'none';
@@ -922,7 +605,6 @@
         document.getElementById('idNumber').textContent = serialCode;
         document.getElementById('idJoinDate').textContent = `انضم في: ${formatJoinDate(member.created_at)}`;
 
-        // الوجه الخلفي + QR Code تلقائي لرابط ملف العضو
         const profileUrl = `${window.location.origin}/profile.html?id=${encodeURIComponent(member.id)}`;
         document.getElementById('idQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(profileUrl)}`;
         document.getElementById('idHobby').textContent = skills || 'الاستكشاف والتحديات';
@@ -936,31 +618,23 @@
         document.getElementById('displayAvatar').src = avatar;
       }
 
-      // تعبئة مربعات المعلومات أسفل البطاقة
       document.getElementById('displayBio').textContent = bio;
 
       if (specialty) {
         document.getElementById('specialtyBox').style.display = 'block';
         document.getElementById('displaySpecialty').textContent = specialty;
-      } else {
-        document.getElementById('specialtyBox').style.display = 'none';
-      }
+      } else { document.getElementById('specialtyBox').style.display = 'none'; }
 
       if (skills) {
         document.getElementById('skillsBox').style.display = 'block';
         document.getElementById('displaySkills').textContent = skills;
-      } else {
-        document.getElementById('skillsBox').style.display = 'none';
-      }
+      } else { document.getElementById('skillsBox').style.display = 'none'; }
 
       if (loveOfoq) {
         document.getElementById('loveBox').style.display = 'block';
         document.getElementById('displayLove').textContent = loveOfoq;
-      } else {
-        document.getElementById('loveBox').style.display = 'none';
-      }
+      } else { document.getElementById('loveBox').style.display = 'none'; }
 
-      // تعبئة حقول التعديل
       document.getElementById('inputName').value = name;
       document.getElementById('inputSpecialty').value = specialty;
       document.getElementById('inputSkills').value = skills;
@@ -992,14 +666,9 @@
         navJoinBtn.style.display = 'none';
 
         const status = member.status || 'guest';
-        if (status === 'guest') {
-          joinBanner.style.display = 'block';
-        } else if (status === 'pending') {
-          pendingBanner.style.display = 'block';
-        } else if (status === 'rejected') {
-          rejectedBanner.style.display = 'block';
-          joinBanner.style.display = 'block';
-        }
+        if (status === 'guest') joinBanner.style.display = 'block';
+        else if (status === 'pending') pendingBanner.style.display = 'block';
+        else if (status === 'rejected') { rejectedBanner.style.display = 'block'; joinBanner.style.display = 'block'; }
       } else {
         editSection.style.display = 'none';
         changePhotoBtn.style.display = 'none';
@@ -1012,19 +681,15 @@
           const myStatus = loggedInProfile ? loggedInProfile.status : 'guest';
           if (myStatus !== 'approved') {
             navJoinBtn.style.display = 'inline-block';
-            if (myStatus === 'pending') {
-              navJoinBtn.textContent = '⏳ طلبك قيد المراجعة';
-            }
+            if (myStatus === 'pending') navJoinBtn.textContent = '⏳ طلبك قيد المراجعة';
           }
         }
       }
     }
 
-    // إرسال طلب الانضمام
     document.getElementById('joinRequestForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isOwner || !currentMember) return;
-
       const btn = document.getElementById('submitJoinBtn');
       btn.textContent = 'جاري إرسال الطلب...';
       btn.disabled = true;
@@ -1035,21 +700,11 @@
         status: 'pending'
       };
 
-      const { data, error } = await supabaseClient
-        .from('members')
-        .update(updates)
-        .eq('id', currentMember.id)
-        .select()
-        .single();
-
+      const { data, error } = await supabaseClient.from('members').update(updates).eq('id', currentMember.id).select().single();
       btn.textContent = 'إرسال طلب الانضمام إلى النادي';
       btn.disabled = false;
 
-      if (error) {
-        alert('حدث خطأ أثناء إرسال الطلب: ' + error.message);
-        return;
-      }
-
+      if (error) { alert('حدث خطأ أثناء إرسال الطلب: ' + error.message); return; }
       currentMember = data;
       document.getElementById('joinBanner').style.display = 'none';
       document.getElementById('rejectedBanner').style.display = 'none';
@@ -1057,11 +712,9 @@
       renderMemberData(data);
     });
 
-    // حفظ تعديلات البطاقة والملف الشخصي
     document.getElementById('editForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!isOwner || !currentMember) return;
-
       const saveBtn = document.getElementById('saveBtn');
       saveBtn.textContent = 'جاري الحفظ...';
       saveBtn.disabled = true;
@@ -1074,21 +727,11 @@
         bio: document.getElementById('inputBio').value.trim()
       };
 
-      const { data, error } = await supabaseClient
-        .from('members')
-        .update(updates)
-        .eq('id', currentMember.id)
-        .select()
-        .single();
-
+      const { data, error } = await supabaseClient.from('members').update(updates).eq('id', currentMember.id).select().single();
       saveBtn.textContent = 'حفظ التعديلات على بطاقتي';
       saveBtn.disabled = false;
 
-      if (error) {
-        alert('تعذر حفظ التعديلات: ' + error.message);
-        return;
-      }
-
+      if (error) { alert('تعذر حفظ التعديلات: ' + error.message); return; }
       currentMember = data;
       renderMemberData(data);
 
@@ -1097,34 +740,19 @@
       setTimeout(() => { toast.style.display = 'none'; }, 3000);
     });
 
-    // تغيير الصورة الشخصية
     document.getElementById('avatarInput').addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file || !isOwner || !currentMember) return;
-
       const fileExt = file.name.split('.').pop();
       const filePath = `${currentMember.id}-${Date.now()}.${fileExt}`;
 
-      const { error: uploadError } = await supabaseClient.storage
-        .from('avatars')
-        .upload(filePath, file, { upsert: true });
+      const { error: uploadError } = await supabaseClient.storage.from('avatars').upload(filePath, file, { upsert: true });
+      if (uploadError) { alert('فشل رفع الصورة: ' + uploadError.message); return; }
 
-      if (uploadError) {
-        alert('فشل رفع الصورة: ' + uploadError.message);
-        return;
-      }
-
-      const { data: publicUrlData } = supabaseClient.storage
-        .from('avatars')
-        .getPublicUrl(filePath);
-
+      const { data: publicUrlData } = supabaseClient.storage.from('avatars').getPublicUrl(filePath);
       const newAvatarUrl = publicUrlData.publicUrl;
 
-      const { error: updateError } = await supabaseClient
-        .from('members')
-        .update({ avatar_url: newAvatarUrl })
-        .eq('id', currentMember.id);
-
+      const { error: updateError } = await supabaseClient.from('members').update({ avatar_url: newAvatarUrl }).eq('id', currentMember.id);
       if (!updateError) {
         document.getElementById('displayAvatar').src = newAvatarUrl;
         document.getElementById('idAvatar').src = newAvatarUrl;
