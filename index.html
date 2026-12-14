@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نادي أفق الطلابي | نتعلم • نلعب • نكتشف معاً</title>
+  <title>نادي أفق | نتعلم • نلعب • نكتشف معاً</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#060d1f" />
   <link rel="apple-touch-icon" href="icon-512.png" />
@@ -12,7 +12,8 @@
   <style>
     :root {
       --bg-navy: #060d1f;
-      --bg-card: rgba(12, 24, 52, 0.9);
+      --bg-deep: #0b1630;
+      --card-bg: rgba(12, 24, 52, 0.9);
       --gold: #f5b942;
       --gold-bright: #ffd97d;
       --gold-dark: #c98618;
@@ -20,17 +21,25 @@
       --muted: #94a3b8;
       --border-gold: rgba(245, 185, 66, 0.35);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
     body {
       background-color: var(--bg-navy);
       background-image:
-        radial-gradient(circle at 20% 15%, rgba(245, 185, 66, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(29, 78, 216, 0.24) 0%, transparent 50%);
+        radial-gradient(circle at 50% 8%, rgba(245, 185, 66, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(29, 78, 216, 0.22) 0%, transparent 50%);
       color: var(--cream);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
+
     header {
       display: flex;
       justify-content: space-between;
@@ -45,27 +54,31 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+
     .brand {
       text-decoration: none;
       color: var(--gold);
       font-weight: 900;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       display: flex;
       align-items: center;
       gap: 10px;
     }
+
     .brand img {
       width: 34px;
       height: 34px;
       border-radius: 50%;
       border: 1.5px solid var(--gold);
     }
+
     .nav-actions {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
       align-items: center;
     }
+
     .nav-btn {
       text-decoration: none;
       color: var(--cream);
@@ -77,63 +90,123 @@
       font-weight: 700;
       transition: 0.25s;
     }
+
     .nav-btn:hover {
       background: var(--gold);
       color: var(--bg-navy);
     }
+
     .nav-btn.primary {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
       color: var(--bg-navy);
       font-weight: 900;
       border: none;
     }
-    .hero {
-      max-width: 860px;
-      margin: 48px auto 32px;
-      padding: 0 20px;
-      text-align: center;
+
+    .nav-btn.admin-link {
+      display: none;
+      background: rgba(245, 185, 66, 0.16);
+      color: var(--gold-bright);
+      border-color: var(--gold);
     }
-    .logo-circle {
-      width: 120px;
-      height: 120px;
-      margin: 0 auto 20px;
+
+    .container {
+      max-width: 960px;
+      margin: 28px auto 60px;
+      padding: 0 18px;
+      width: 100%;
+    }
+
+    /* قسم البداية المقتبس من البوستر */
+    .poster-hero {
+      background: linear-gradient(160deg, #0b1736 0%, #060d1f 65%, #161412 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 28px;
+      padding: 36px 24px 32px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 32px rgba(245, 185, 66, 0.09);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 34px;
+    }
+
+    .poster-logo {
+      width: 148px;
+      height: 148px;
+      margin: 0 auto 18px;
       border-radius: 50%;
       padding: 4px;
       background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
-      box-shadow: 0 0 30px rgba(245, 185, 66, 0.35);
+      box-shadow: 0 0 35px rgba(245, 185, 66, 0.35);
     }
-    .logo-circle img {
+
+    .poster-logo img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      background: #0b1630;
+      background: #060d1f;
     }
-    .hero h1 {
+
+    .club-title {
       font-size: 2.3rem;
       font-weight: 900;
-      color: var(--gold);
-      margin-bottom: 12px;
+      color: var(--cream);
+      margin-bottom: 6px;
     }
-    .hero .motto {
-      font-size: 1.15rem;
+
+    .club-motto {
+      display: inline-block;
       color: var(--gold-bright);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+      padding: 4px 18px;
+      border-radius: 999px;
+      background: rgba(245, 185, 66, 0.12);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+    }
+
+    .hook-headline {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .hook-sub {
+      font-size: 1.2rem;
       font-weight: 700;
-      margin-bottom: 16px;
+      color: var(--cream);
+      margin-bottom: 18px;
     }
-    .hero p {
-      color: var(--muted);
-      font-size: 1.02rem;
-      line-height: 1.75;
-      max-width: 640px;
-      margin: 0 auto 28px;
-    }
-    .cta-group {
+
+    .pillars-bar {
       display: flex;
       justify-content: center;
-      gap: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .pillar-chip {
+      background: rgba(6, 13, 31, 0.8);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
       flex-wrap: wrap;
     }
+
     .cta-btn {
       text-decoration: none;
       padding: 13px 26px;
@@ -142,56 +215,149 @@
       font-weight: 900;
       transition: 0.25s;
     }
+
     .cta-gold {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
       color: var(--bg-navy);
       box-shadow: 0 8px 24px rgba(245, 185, 66, 0.3);
     }
+
     .cta-outline {
       background: rgba(255, 255, 255, 0.06);
       color: var(--cream);
       border: 1.5px solid var(--border-gold);
     }
+
     .cta-btn:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
-    .features {
-      max-width: 920px;
-      margin: 20px auto 50px;
-      padding: 0 20px;
+
+    /* قسم: واش نديروا في أفق؟ (01 إلى 06) */
+    .section-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .section-header h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold);
+      display: inline-block;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border-gold);
+    }
+
+    .activities-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-bottom: 34px;
     }
-    .feat-card {
-      background: var(--bg-card);
+
+    .act-card {
+      background: var(--card-bg);
       border: 1px solid var(--border-gold);
       border-radius: 20px;
-      padding: 24px 20px;
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      padding: 22px 20px;
+      text-align: right;
+      position: relative;
+      overflow: hidden;
+      transition: 0.25s;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
-    .feat-icon { font-size: 2.2rem; margin-bottom: 10px; }
-    .feat-card h3 { color: var(--gold-bright); margin-bottom: 8px; font-size: 1.15rem; }
-    .feat-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+
+    .act-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .act-num {
+      font-family: monospace;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--gold);
+      background: rgba(245, 185, 66, 0.14);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      display: inline-block;
+      padding: 2px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .act-card h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .act-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+
+    /* شريط الدعوة السفلي من البوستر */
+    .bottom-invite-card {
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.14), rgba(12, 24, 52, 0.95));
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .bottom-invite-card h3 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin-bottom: 14px;
+    }
+
+    .quick-links-grid {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .q-link {
+      text-decoration: none;
+      background: rgba(6, 13, 31, 0.85);
+      border: 1px solid var(--border-gold);
+      color: var(--cream);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .q-link:hover {
+      background: var(--gold);
+      color: var(--bg-navy);
+    }
+
     footer {
       margin-top: auto;
       text-align: center;
       padding: 20px;
       border-top: 1px solid rgba(245, 185, 66, 0.2);
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
   </style>
 </head>
 <body>
+
   <header>
     <a href="index.html" class="brand">
       <img src="icon-512.png" alt="أفق" onerror="this.style.display='none'" />
       <span>نادي أفق</span>
     </a>
     <div class="nav-actions">
-      <a href="admin.html" class="nav-btn" id="adminNavBtn" style="display:none; border-color:var(--gold); color:var(--gold-bright);">🛡️ لوحة الإدارة</a>
+      <a href="admin.html" class="nav-btn admin-link" id="adminNavBtn">🛡️ لوحة الإدارة</a>
       <a href="members.html" class="nav-btn">👥 الأعضاء</a>
       <a href="suggestions.html" class="nav-btn">💡 الاقتراحات</a>
       <a href="profile.html#joinBanner" class="nav-btn primary" id="navJoinBtn" style="display:none;">🚀 طلب انضمام</a>
@@ -200,53 +366,110 @@
     </div>
   </header>
 
-  <section class="hero">
-    <div class="logo-circle">
-      <img src="icon-512.png" alt="شعار نادي أفق" onerror="this.src='https://ui-avatars.com/api/?background=0b1630&color=f5b942&size=200&name=أفق'" />
-    </div>
-    <h1>مرحباً بك في نادي أفق الطلابي</h1>
-    <div class="motto">✨ نتعلّم بلا ملل • نستمتع بلا إضاعة وقت • نبني صداقات ✨</div>
-    <p>مساحة طلابية تجمع بين التعلّم التطبيقي، التحديات الذهنية، الأنشطة الميدانية، وروح الفريق لبناء جيل مبدع ومبادر.</p>
-    <div class="cta-group">
-      <a href="profile.html#joinBanner" class="cta-btn cta-gold" id="heroJoinBtn" style="display:none;">🚀 قدّم طلب انضمامك الآن</a>
-      <a href="login.html" class="cta-btn cta-gold" id="heroLoginBtn">🔐 تسجيل الدخول / إنشاء حساب</a>
-      <a href="suggestions.html" class="cta-btn cta-outline">💡 شاركنا اقتراحك</a>
-      <a href="members.html" class="cta-btn cta-outline">👥 تصفح الأعضاء</a>
-    </div>
-  </section>
+  <main class="container">
+    <!-- واجهة البوستر الرئيسية -->
+    <section class="poster-hero">
+      <div class="poster-logo">
+        <img src="icon-512.png" alt="شعار نادي أفق" onerror="this.src='https://ui-avatars.com/api/?background=060d1f&color=f5b942&size=240&name=أفق'" />
+      </div>
 
-  <section class="features">
-    <div class="feat-card">
-      <div class="feat-icon">🪪</div>
-      <h3>بطاقة أفق ID الرقمية</h3>
-      <p>احصل على بطاقة عضويتك التفاعلية برمز QR خاص ورقم تسلسلي بمجرد قبول انضمامك.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-icon">💡</div>
-      <h3>صوتك مسموع في النادي</h3>
-      <p>أرسل أفكارك واقتراحاتك للأنشطة والورش مباشرة إلى إدارة النادي وتابع الرد عليها.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-icon">🎯</div>
-      <h3>ورش وتحديات ممتعة</h3>
-      <p>مسابقات ذهنية، خرجات استكشافية، وتجارب تفاعلية بعيداً عن الروتين الدراسي.</p>
-    </div>
-  </section>
+      <h1 class="club-title">نادي أفق</h1>
+      <div class="club-motto">نتعلم • نلعب • نكتشف معاً</div>
 
-  <footer>✨ نادي أفق الطلابي © 2026 — جميع الحقوق محفوظة</footer>
+      <h2 class="hook-headline">مليت من جو القراية؟</h2>
+      <p class="hook-sub">جيب فضولك... والباقي علينا!</p>
+
+      <div class="pillars-bar">
+        <span class="pillar-chip">✨ نتعلم بلا ملل</span>
+        <span class="pillar-chip">⏳ نستمتع بلا إضاعة وقت</span>
+        <span class="pillar-chip">🤝 نبني صداقات</span>
+      </div>
+
+      <div class="hero-cta-row">
+        <a href="profile.html#joinBanner" class="cta-btn cta-gold" id="heroJoinBtn" style="display:none;">🚀 قدّم طلب انضمامك الآن</a>
+        <a href="login.html" class="cta-btn cta-gold" id="heroLoginBtn">🔐 سجّل دخولك / انضم إلينا</a>
+        <a href="profile.html" class="cta-btn cta-gold" id="heroProfileBtn" style="display:none;">🪪 بطاقتي الرقمية (أفق ID)</a>
+        <a href="suggestions.html" class="cta-btn cta-outline">💡 صندوق الاقتراحات</a>
+      </div>
+    </section>
+
+    <!-- قسم: واش نديروا في أفق؟ -->
+    <div class="section-header">
+      <h2>واش نديروا في أفق؟</h2>
+    </div>
+
+    <section class="activities-grid">
+      <div class="act-card">
+        <span class="act-num">01</span>
+        <h3>🏆 مسابقات المعرفة</h3>
+        <p>تاريخ، علوم، جغرافيا وفنون في أجواء تنافسية ممتعة.</p>
+      </div>
+
+      <div class="act-card">
+        <span class="act-num">02</span>
+        <h3>🧩 ألغاز وتحديات</h3>
+        <p>تفكير منطقي وذكاء جماعي في تحديات تجمع الفريق.</p>
+      </div>
+
+      <div class="act-card">
+        <span class="act-num">03</span>
+        <h3>🧪 ورشات وتجارب</h3>
+        <p>تجارب علمية آمنة ومهارات عملية وأعمال يدوية.</p>
+      </div>
+
+      <div class="act-card">
+        <span class="act-num">04</span>
+        <h3>💬 نقاشات حرّة</h3>
+        <p>مواضيع مثيرة وظواهر علمية وأسئلة فلسفية عن الحياة.</p>
+      </div>
+
+      <div class="act-card">
+        <span class="act-num">05</span>
+        <h3>🧭 مغامرات واكتشافات</h3>
+        <p>خرجات وزيارات ثقافية وألعاب البحث عن الكنز.</p>
+      </div>
+
+      <div class="act-card">
+        <span class="act-num">06</span>
+        <h3>🎭 ألعاب وتعارف</h3>
+        <p>تمثيل أدوار ومسابقات خفيفة تكسر الجليد بين الأعضاء.</p>
+      </div>
+    </section>
+
+    <!-- الدعوة الختامية -->
+    <section class="bottom-invite-card">
+      <h3>بلا خبرة بلا تعقيد... جيب فضولك وحماسك برك ✨</h3>
+      <p style="color:var(--muted); font-size:0.95rem;">تعرّف على أعضاء النادي، شاركنا أفكارك، أو احصل على بطاقتك الرقمية الخاصة.</p>
+      <div class="quick-links-grid">
+        <a href="members.html" class="q-link">👥 أعضاء نادي أفق (<span id="membersCountStat">...</span>)</a>
+        <a href="suggestions.html" class="q-link">💡 أرسل اقتراحاً للإدارة</a>
+        <a href="profile.html" class="q-link">🪪 بطاقة أفق ID</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>✨ نادي أفق — نتعلم • نلعب • نكتشف معاً © 2026</footer>
 
   <script>
     const SUPABASE_URL = 'https://sichzcohndhpqafwrili.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    async function checkAuth() {
+    async function initHome() {
+      const { count } = await supabaseClient
+        .from('members')
+        .select('*', { count: 'exact', head: true })
+        .eq('status', 'approved');
+
+      document.getElementById('membersCountStat').textContent = count !== null ? count : '✨';
+
       const { data: { user } } = await supabaseClient.auth.getUser();
       if (!user) return;
 
       document.getElementById('loginNavBtn').style.display = 'none';
       document.getElementById('heroLoginBtn').style.display = 'none';
       document.getElementById('profileNavBtn').style.display = 'inline-block';
+      document.getElementById('heroProfileBtn').style.display = 'inline-block';
 
       const { data: member } = await supabaseClient
         .from('members')
@@ -271,7 +494,8 @@
         document.getElementById('heroJoinBtn').style.display = 'inline-block';
       }
     }
-    checkAuth();
+
+    initHome();
   </script>
 </body>
 </html>
