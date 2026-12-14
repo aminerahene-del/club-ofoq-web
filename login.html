@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>نادي أفق - تسجيل الدخول</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#070d1f" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -228,7 +230,7 @@
 <body>
   <div class="auth-card">
     <div class="logo-wrap">
-      <img src="logo.png" alt="شعار نادي أفق" onerror="this.style.display='none'" />
+      <img src="icon-512.png" alt="شعار نادي أفق" onerror="this.src='https://ui-avatars.com/api/?background=091126&color=eab308&size=160&name=أفق'" />
     </div>
     <h1>نادي أفق</h1>
     <p class="subtitle">نتعلم • نلعب • نكتشف معاً</p>
@@ -259,7 +261,7 @@
         <div
           id="cf-turnstile"
           class="cf-turnstile"
-          data-sitekey="YOUR_CLOUDFLARE_TURNSTILE_SITE_KEY"
+          data-sitekey="0x4AAAAAAGtZ4p3r1pAvzxxo"
           data-theme="dark"
           data-callback="onTurnstileSuccess"
           data-expired-callback="onTurnstileExpired"
@@ -281,9 +283,8 @@
   </div>
 
   <script>
-    // إعدادات Supabase الخاصة بمشروع نادي أفق
-    const SUPABASE_URL = "https://sichzcehndhpyafwriii.supabase.co";
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const SUPABASE_URL = "https://sichzcohndhpqafwrili.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let currentMode = "login";
