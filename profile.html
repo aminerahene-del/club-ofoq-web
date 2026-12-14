@@ -283,6 +283,48 @@
       font-weight: 700;
       margin-bottom: 20px;
     }
+    .telegram-box {
+      display: none;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+      text-align: right;
+    }
+    .telegram-box h4 {
+      color: #7dd3fc;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .telegram-box p {
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .tg-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: #0284c7;
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      transition: 0.2s;
+    }
+    .tg-btn:hover { background: #0369a1; }
+    .tg-linked-badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
     .info-grid { display: grid; grid-template-columns: 1fr; gap: 12px; text-align: right; }
     .info-box { background: rgba(6, 13, 31, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 14px 16px; }
     .info-label { color: var(--gold); font-size: 0.84rem; font-weight: 800; margin-bottom: 4px; display: block; }
@@ -438,6 +480,12 @@
 
       <input type="file" id="avatarInput" accept="image/*" style="display:none;" />
 
+      <div class="telegram-box" id="telegramBox">
+        <h4>✈️ حماية الحساب واستعادة كلمة المرور عبر تيليغرام</h4>
+        <p>اربط حسابك ببوت نادي أفق الرسمي <b>@Ofoqclub_bot</b> لتتمكن من استعادة كلمة مرورك تلقائياً في حال نسيتها.</p>
+        <div id="tgActionArea"></div>
+      </div>
+
       <div class="info-grid">
         <div class="info-box">
           <span class="info-label">جملة تعبر عني / وسيلة التواصل</span>
@@ -494,6 +542,7 @@
   <script>
     const SUPABASE_URL = 'https://sichzcohndhpqafwrili.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au';
+    const BOT_USERNAME = 'Ofoqclub_bot';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const defaultAvatar = 'https://ui-avatars.com/api/?background=0b1630&color=f5b942&size=200&name=';
@@ -655,6 +704,8 @@
       const joinBanner = document.getElementById('joinBanner');
       const pendingBanner = document.getElementById('pendingBanner');
       const rejectedBanner = document.getElementById('rejectedBanner');
+      const telegramBox = document.getElementById('telegramBox');
+      const tgActionArea = document.getElementById('tgActionArea');
 
       if (isOwner) {
         editSection.style.display = 'block';
@@ -665,6 +716,19 @@
         myOwnProfileLink.style.display = 'none';
         navJoinBtn.style.display = 'none';
 
+        telegramBox.style.display = 'block';
+        const deepLink = `https://t.me/${BOT_USERNAME}?start=${member.id}`;
+        if (member.telegram_chat_id) {
+          tgActionArea.innerHTML = `
+            <span class="tg-linked-badge">✅ حسابك مربوط بتيليغرام بنجاح</span>
+            <a href="${deepLink}" target="_blank" style="color:#7dd3fc; font-size:0.84rem; margin-right:10px;">إعادة الربط</a>
+          `;
+        } else {
+          tgActionArea.innerHTML = `
+            <a href="${deepLink}" target="_blank" class="tg-btn">✈️ اضغط هنا لربط حسابك في تيليغرام (ثم اضغط Start)</a>
+          `;
+        }
+
         const status = member.status || 'guest';
         if (status === 'guest') joinBanner.style.display = 'block';
         else if (status === 'pending') pendingBanner.style.display = 'block';
@@ -674,6 +738,7 @@
         changePhotoBtn.style.display = 'none';
         idChangePhotoBtn.style.display = 'none';
         logoutBtn.style.display = 'none';
+        telegramBox.style.display = 'none';
         viewBadge.style.display = 'block';
 
         if (user) {
