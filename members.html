@@ -3,21 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أعضاء النادي - نادي أفق الطلابي</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#070d19" />
-  <link rel="apple-touch-icon" href="icon-512.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#f5f6f8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <title>نادي أفق - أعضاء النادي</title>
   <style>
     :root {
-      --bg-dark: #070d19;
-      --card-bg: rgba(15, 25, 45, 0.85);
-      --gold: #f5b942;
-      --gold-light: #ffd875;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-gold: rgba(245, 185, 66, 0.28);
+      --bg-page: #f5f6f8;
+      --bg-card: #ffffff;
+      --bg-soft: #f8f9fa;
+      --navy-dark: #1d2939;
+      --navy-btn: #253447;
+      --text-body: #475467;
+      --text-muted: #667085;
+      --gold: #d4a644;
+      --gold-light: #e2b857;
+      --border-subtle: #e4e7ec;
+      --shadow-sm: 0 2px 10px rgba(16, 24, 40, 0.04);
+      --shadow-md: 0 10px 25px rgba(16, 24, 40, 0.06);
     }
 
     * {
@@ -27,353 +33,528 @@
       font-family: 'Cairo', sans-serif;
     }
 
+    html { scroll-behavior: smooth; }
+
     body {
-      background-color: var(--bg-dark);
-      background-image:
-        radial-gradient(circle at 20% 20%, rgba(245, 185, 66, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 80% 80%, rgba(30, 58, 138, 0.25) 0%, transparent 50%);
-      color: var(--text-main);
+      background-color: var(--bg-page);
+      color: var(--navy-dark);
+      line-height: 1.6;
       min-height: 100vh;
-      padding-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
     }
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 24px;
-      background: rgba(7, 13, 25, 0.9);
+    main { flex: 1; }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 0;
       z-index: 100;
-      flex-wrap: wrap;
-      gap: 10px;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
-      color: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .brand-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #fff;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
       font-weight: 800;
-      font-size: 1.2rem;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--navy-dark);
+      font-weight: 700;
+      font-size: 0.93rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    .admin-nav-link {
+      background: rgba(212, 166, 68, 0.16);
+      color: #8c6211 !important;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 166, 68, 0.4);
+      font-weight: 800 !important;
     }
 
     .nav-actions {
       display: flex;
-      gap: 10px;
       align-items: center;
-      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .nav-btn {
+    .login-pill {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy-dark);
       text-decoration: none;
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-gold);
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: 0.25s;
-    }
-
-    .nav-btn:hover {
-      background: var(--gold);
-      color: #070d19;
-    }
-
-    .nav-btn.primary {
-      background: linear-gradient(135deg, var(--gold), #d97706);
-      color: #070d19;
       font-weight: 800;
-      border: none;
-    }
-
-    .nav-btn.admin-link {
-      display: none;
-      background: rgba(245, 185, 66, 0.16);
-      color: var(--gold-light);
-      border-color: var(--gold);
-    }
-
-    .nav-btn.admin-link:hover {
-      background: var(--gold);
-      color: #070d19;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 32px 20px;
-    }
-
-    .page-header {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-
-    .page-header h1 {
-      font-size: 2rem;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .page-header p {
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
-
-    .search-box {
-      max-width: 480px;
-      margin: 0 auto 32px;
-      position: relative;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 14px;
-      border: 1px solid var(--border-gold);
-      background: var(--card-bg);
-      color: var(--text-main);
-      font-size: 1rem;
-      outline: none;
-      transition: 0.25s;
-    }
-
-    .search-box input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 15px rgba(245, 185, 66, 0.2);
-    }
-
-    .members-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 22px;
-    }
-
-    .member-card {
-      display: flex;
-      flex-direction: column;
+      font-size: 0.88rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      display: inline-flex;
       align-items: center;
-      text-align: center;
-      background: var(--card-bg);
-      border: 1px solid var(--border-gold);
-      border-radius: 18px;
-      padding: 26px 20px;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(212, 166, 68, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
       cursor: pointer;
     }
 
-    .member-card:hover {
-      transform: translateY(-6px);
+    .login-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(212, 166, 68, 0.35);
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border-subtle);
+    }
+
+    .social-icons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: #fff;
+      color: var(--navy-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .social-circle:hover {
       border-color: var(--gold);
-      box-shadow: 0 10px 28px rgba(245, 185, 66, 0.18);
+      color: var(--gold);
+      transform: translateY(-2px);
     }
 
-    .avatar-wrapper {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, var(--gold), #b45309);
-      margin-bottom: 14px;
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--navy-dark);
     }
 
-    .avatar-wrapper img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #0f172a;
+    .footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border-subtle);
+      padding: 18px 0;
+      font-size: 0.88rem;
+      color: var(--text-body);
+      margin-top: 48px;
     }
 
-    .member-name {
-      font-size: 1.18rem;
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-weight: 700;
-      color: var(--text-main);
+      color: var(--navy-dark);
+    }
+
+    .footer-contacts {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--navy-dark);
+      font-weight: 700;
+    }
+
+    .footer-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: rgba(212, 166, 68, 0.16);
+      color: #b58524;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border-subtle);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .nav-links, .social-icons, .nav-divider { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 76px;
+        right: 0;
+        left: 0;
+        background: #ffffff;
+        padding: 20px;
+        border-bottom: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-md);
+      }
+      .mobile-menu-btn { display: inline-flex; }
+    }
+
+    @media (max-width: 580px) {
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-sep { display: none; }
+    }
+    .page-header {
+      text-align: center;
+      padding: 40px 20px 24px;
+    }
+    .page-header h1 {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--navy-dark);
       margin-bottom: 6px;
     }
-
-    .member-role {
+    .page-header p {
+      color: var(--text-body);
+      font-weight: 700;
+    }
+    .search-bar {
+      max-width: 440px;
+      margin: 18px auto 28px;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: #fff;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-sm);
+      outline: none;
+    }
+    .search-bar input:focus { border-color: var(--gold); }
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .member-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .member-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+    .member-avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--gold);
+      margin: 0 auto 12px;
+      background: #fff;
+    }
+    .member-card h3 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+    .role-pill {
       display: inline-block;
-      background: rgba(245, 185, 66, 0.14);
-      color: var(--gold-light);
-      border: 1px solid rgba(245, 185, 66, 0.3);
+      background: rgba(212, 166, 68, 0.16);
+      color: #9a6e17;
+      font-weight: 800;
+      font-size: 0.78rem;
       padding: 3px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-
     .member-bio {
+      font-size: 0.83rem;
       color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.5;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
-
-    .view-profile-tag {
-      margin-top: 14px;
-      font-size: 0.85rem;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .status-msg {
-      text-align: center;
-      color: var(--text-muted);
-      padding: 40px 0;
-      font-size: 1.1rem;
-      grid-column: 1 / -1;
-    }
+    @media (max-width: 960px) { .members-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 680px) { .members-grid { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="icon-512.png" alt="شعار نادي أفق" class="brand-logo" onerror="this.src='https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=128&name=أفق'" />
+        <div class="brand-text">
+          <span class="brand-title">نادي أفق</span>
+          <span class="brand-sub">HORIZON CLUB</span>
+        </div>
+      </a>
 
-  <header>
-    <a href="index.html" class="brand">✨ نادي أفق الطلابي</a>
-    <div class="nav-actions">
-      <a href="admin.html" class="nav-btn admin-link" id="adminNavBtn">🛡️ لوحة الإدارة</a>
-      <a href="index.html" class="nav-btn">الرئيسية</a>
-      <a href="profile.html#joinBanner" class="nav-btn primary" id="navJoinBtn" style="display:none;">🚀 طلب انضمام</a>
-      <a href="login.html" class="nav-btn" id="authBtn">تسجيل الدخول</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="index.html#about">عن النادي</a></li>
+        <li><a href="index.html#activities">الأنشطة</a></li>
+        <li><a href="members.html" class="active">الأعضاء</a></li>
+        <li><a href="admin.html" id="adminNavItem" class="admin-nav-link hidden">🛡️ الإدارة</a></li>
+        <li><a href="index.html#contact">تواصل معنا</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="login-pill" id="authNavBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+          <span id="authNavText">تسجيل الدخول</span>
+        </a>
+
+        <span class="nav-divider"></span>
+
+        <div class="social-icons">
+          <a href="members.html" class="social-circle" title="أعضاء النادي">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="social-circle" title="فيسبوك">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+          <a href="https://instagram.com/ofoq.club" target="_blank" rel="noopener" class="social-circle" title="إنستغرام">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+        </div>
+
+        <button class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="القائمة">☰</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
     <div class="page-header">
-      <h1>أعضاء نادي أفق</h1>
-      <p>اضغط على بطاقة أي عضو لاستعراض ملفه الشخصي ومهاراته</p>
-    </div>
-
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="ابحث بالاسم أو التخصص أو الدور..." />
+      <h1>عائلة نادي أفق</h1>
+      <p>تعرّف على الأعضاء المبدعين والمشاركين في أنشطة النادي</p>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="🔍 ابحث عن عضو بالاسم..." oninput="filterMembers()" />
+      </div>
     </div>
 
     <div class="members-grid" id="membersGrid">
-      <div class="status-msg">جاري تحميل قائمة الأعضاء...</div>
+      <p style="grid-column:1/-1;text-align:center;color:var(--text-muted);">جاري تحميل قائمة الأعضاء...</p>
     </div>
   </main>
 
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d2939" stroke-width="2">
+          <polyline points="3 17 9 11 13 15 21 7"/>
+          <polyline points="14 7 21 7 21 14"/>
+        </svg>
+        <span>جميع الحقوق محفوظة © نادي أفق 2027</span>
+      </div>
+
+      <div class="footer-contacts">
+        <a href="https://instagram.com/ofoq.club" target="_blank" rel="noopener" class="footer-item" dir="ltr">
+          <span class="footer-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+          </span>
+          <span>@ofoq.club</span>
+        </a>
+
+        <span class="footer-sep"></span>
+
+        <a href="mailto:contact@club-ofoq.vercel.app" class="footer-item" dir="ltr">
+          <span class="footer-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </span>
+          <span>contact@club-ofoq.vercel.app</span>
+        </a>
+
+        <span class="footer-sep"></span>
+
+        <span class="footer-item">
+          <span class="footer-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          </span>
+          <span>خميس مليانة</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    const SUPABASE_URL = 'https://sichzcohndhpqafwrili.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au';
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const SUPABASE_URL = "https://sichzcohndhpqafwrili.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    let allMembers = [];
-    const defaultAvatar = 'https://ui-avatars.com/api/?background=1e293b&color=f5b942&size=200&name=';
+    const ADMIN_EMAILS = ["aminerahene@gmail.com"];
 
-    async function checkUserHeader() {
-      const { data: { user } } = await supabaseClient.auth.getUser();
-      const authBtn = document.getElementById('authBtn');
-      const navJoinBtn = document.getElementById('navJoinBtn');
-
-      // إذا لم يكن لديه حساب، يبقى زر طلب الانضمام مخفياً
-      if (!user) {
-        navJoinBtn.style.display = 'none';
-        return;
-      }
-
-      authBtn.textContent = 'ملفي الشخصي';
-      authBtn.href = 'profile.html';
-
-      const { data: member } = await supabaseClient
-        .from('members')
-        .select('is_admin, status')
-        .eq('id', user.id)
-        .single();
-
-      if (member && member.is_admin === true) {
-        document.getElementById('adminNavBtn').style.display = 'inline-block';
-      }
-
-      const status = member ? member.status : 'guest';
-      if (status === 'approved') {
-        navJoinBtn.style.display = 'none';
-      } else if (status === 'pending') {
-        navJoinBtn.style.display = 'inline-block';
-        navJoinBtn.textContent = '⏳ طلبك قيد المراجعة';
-      } else {
-        navJoinBtn.style.display = 'inline-block';
-      }
+    function isUserAdmin(user, memberRecord) {
+      if (!user) return false;
+      if (ADMIN_EMAILS.includes((user.email || "").toLowerCase())) return true;
+      const role = (memberRecord?.role || "").toLowerCase();
+      return role === "admin" || role === "مدير" || role === "إدارة" || memberRecord?.is_admin === true;
     }
 
-    async function fetchMembers() {
-      const grid = document.getElementById('membersGrid');
+    async function syncNavAuth() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      const btn = document.getElementById("authNavBtn");
+      const txt = document.getElementById("authNavText");
+      const adminNav = document.getElementById("adminNavItem");
 
-      const { data, error } = await supabaseClient
-        .from('members')
-        .select('*')
-        .eq('status', 'approved')
-        .order('created_at', { ascending: true });
+      if (session?.user) {
+        if (btn && txt) {
+          btn.href = "profile.html";
+          txt.textContent = "حسابي";
+        }
+        const { data: member } = await supabaseClient
+          .from("members")
+          .select("*")
+          .eq("id", session.user.id)
+          .maybeSingle();
 
-      if (error) {
-        console.error(error);
-        grid.innerHTML = '<div class="status-msg">حدث خطأ أثناء جلب بيانات الأعضاء.</div>';
+        if (isUserAdmin(session.user, member) && adminNav) {
+          adminNav.classList.remove("hidden");
+        }
+        return { session, member };
+      }
+      return { session: null, member: null };
+    }
+    const navReady = syncNavAuth();
+
+    let allMembers = [];
+
+    function getAvatar(m) {
+      if (m.avatar_url) return m.avatar_url;
+      return `https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=180&name=${encodeURIComponent(m.full_name || "عضو")}`;
+    }
+
+    function renderMembers(list) {
+      const grid = document.getElementById("membersGrid");
+      if (!list.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-weight:700;">لا يوجد أعضاء مطابقون لبحثك حالياً.</p>`;
         return;
       }
+      grid.innerHTML = list.map(m => `
+        <article class="member-card">
+          <img class="member-avatar" src="${getAvatar(m)}" alt="${m.full_name || 'عضو'}" />
+          <h3>${m.full_name || "عضو نادي أفق"}</h3>
+          <span class="role-pill">${m.role || "عضو نشط"}</span>
+          <p class="member-bio">${m.bio || "عضو في نادي أفق - خميس مليانة"}</p>
+        </article>
+      `).join("");
+    }
 
-      allMembers = data || [];
+    function filterMembers() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = allMembers.filter(m => (m.full_name || "").toLowerCase().includes(q));
+      renderMembers(filtered);
+    }
+
+    async function loadMembers() {
+      const { data, error } = await supabaseClient
+        .from("members")
+        .select("id, full_name, role, avatar_url, bio")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        const fallback = await supabaseClient
+          .from("members")
+          .select("id, full_name, role");
+        allMembers = fallback.data || [];
+      } else {
+        allMembers = data || [];
+      }
       renderMembers(allMembers);
     }
 
-    function renderMembers(membersList) {
-      const grid = document.getElementById('membersGrid');
-
-      if (membersList.length === 0) {
-        grid.innerHTML = '<div class="status-msg">لا يوجد أعضاء مطابقون لبحثك حالياً.</div>';
-        return;
-      }
-
-      grid.innerHTML = '';
-      membersList.forEach(member => {
-        const name = member.full_name || member.name || 'عضو في نادي أفق';
-        const role = member.role || member.department || 'عضو نشط';
-        const bio = member.bio || 'عضو في عائلة نادي أفق الطلابي.';
-        const avatar = member.avatar_url || (defaultAvatar + encodeURIComponent(name));
-
-        const card = document.createElement('a');
-        card.href = `profile.html?id=${encodeURIComponent(member.id)}`;
-        card.className = 'member-card';
-
-        card.innerHTML = `
-          <div class="avatar-wrapper">
-            <img src="${avatar}" alt="${name}" loading="lazy" />
-          </div>
-          <div class="member-name">${name}</div>
-          <span class="member-role">${role}</span>
-          <p class="member-bio">${bio}</p>
-          <span class="view-profile-tag">عرض الملف الشخصي ←</span>
-        `;
-
-        grid.appendChild(card);
-      });
-    }
-
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      const term = e.target.value.trim().toLowerCase();
-      const filtered = allMembers.filter(m => {
-        const name = (m.full_name || m.name || '').toLowerCase();
-        const role = (m.role || m.department || '').toLowerCase();
-        const bio = (m.bio || '').toLowerCase();
-        return name.includes(term) || role.includes(term) || bio.includes(term);
-      });
-      renderMembers(filtered);
-    });
-
-    checkUserHeader();
-    fetchMembers();
+    loadMembers();
   </script>
 </body>
 </html>
