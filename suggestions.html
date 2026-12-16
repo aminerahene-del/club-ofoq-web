@@ -3,22 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>صندوق الاقتراحات والأفكار | نادي أفق</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#060d1f" />
-  <link rel="apple-touch-icon" href="icon-512.png" />
+  <meta name="theme-color" content="#f5f6f8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function() {
+      if (localStorage.getItem('ofoq_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <title>نادي أفق - صندوق الاقتراحات والأفكار</title>
   <style>
     :root {
-      --bg-navy: #060d1f;
-      --bg-card: rgba(12, 24, 52, 0.9);
-      --gold: #f5b942;
-      --gold-bright: #ffd97d;
-      --gold-dark: #c98618;
-      --cream: #f8fafc;
-      --muted: #94a3b8;
-      --border-gold: rgba(245, 185, 66, 0.35);
+      --bg-page: #f5f6f8;
+      --bg-card: #ffffff;
+      --bg-soft: #f8f9fa;
+      --nav-bg: rgba(255, 255, 255, 0.95);
+      --navy-dark: #1d2939;
+      --navy-btn: #253447;
+      --text-body: #475467;
+      --text-muted: #667085;
+      --gold: #d4a644;
+      --gold-light: #e2b857;
+      --border-subtle: #e4e7ec;
+      --shadow-sm: 0 2px 10px rgba(16, 24, 40, 0.04);
+      --shadow-md: 0 10px 25px rgba(16, 24, 40, 0.06);
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #b91c1c;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --success-text: #15803d;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #b45309;
+    }
+
+    html.dark {
+      --bg-page: #0b1120;
+      --bg-card: #131c31;
+      --bg-soft: #1b2640;
+      --nav-bg: rgba(19, 28, 49, 0.95);
+      --navy-dark: #f1f5f9;
+      --navy-btn: #263554;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --gold: #e2b857;
+      --gold-light: #f0cc75;
+      --border-subtle: #24324d;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+      --danger-bg: rgba(185, 28, 28, 0.16);
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --danger-text: #fca5a5;
+      --success-bg: rgba(21, 128, 61, 0.16);
+      --success-border: rgba(74, 222, 128, 0.35);
+      --success-text: #86efac;
+      --warn-bg: rgba(180, 83, 9, 0.18);
+      --warn-border: rgba(251, 191, 36, 0.35);
+      --warn-text: #fcd34d;
     }
 
     * {
@@ -28,441 +75,806 @@
       font-family: 'Cairo', sans-serif;
     }
 
+    html { scroll-behavior: smooth; }
+
     body {
-      background-color: var(--bg-navy);
-      background-image:
-        radial-gradient(circle at 20% 15%, rgba(245, 185, 66, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(29, 78, 216, 0.22) 0%, transparent 50%);
-      color: var(--cream);
+      background-color: var(--bg-page);
+      color: var(--navy-dark);
+      line-height: 1.6;
       min-height: 100vh;
-      padding-bottom: 60px;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 24px;
-      background: rgba(6, 13, 31, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-gold);
+    main { flex: 1; }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .navbar {
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 0;
       z-index: 100;
-      flex-wrap: wrap;
-      gap: 10px;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 14px;
     }
 
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       text-decoration: none;
-      color: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .brand-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #fff;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
       font-weight: 900;
-      font-size: 1.2rem;
+      color: var(--navy-dark);
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--navy-dark);
+      font-weight: 700;
+      font-size: 0.93rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    .admin-nav-link {
+      background: rgba(212, 166, 68, 0.16);
+      color: var(--gold) !important;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 166, 68, 0.4);
+      font-weight: 800 !important;
     }
 
     .nav-actions {
       display: flex;
+      align-items: center;
       gap: 10px;
+    }
+
+    .theme-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-soft);
+      color: var(--navy-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.2s;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .login-pill {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #1d2939;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(212, 166, 68, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .login-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(212, 166, 68, 0.35);
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border-subtle);
+    }
+
+    .social-icons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--navy-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .social-circle:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--navy-dark);
+    }
+
+    .footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-subtle);
+      padding: 18px 0;
+      font-size: 0.88rem;
+      color: var(--text-body);
+      margin-top: 48px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .footer-contacts {
+      display: flex;
+      align-items: center;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
-    .nav-btn {
+    .footer-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       text-decoration: none;
-      color: var(--cream);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-gold);
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
+      color: var(--navy-dark);
       font-weight: 700;
-      transition: 0.2s;
     }
 
-    .nav-btn:hover {
-      background: var(--gold);
-      color: var(--bg-navy);
-    }
-
-    .container {
-      max-width: 720px;
-      margin: 30px auto;
-      padding: 0 18px;
-    }
-
-    .hero-box {
-      text-align: center;
-      margin-bottom: 26px;
-    }
-
-    .hero-box h1 {
-      font-size: 1.85rem;
-      font-weight: 900;
+    .footer-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: rgba(212, 166, 68, 0.16);
       color: var(--gold);
-      margin-bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .hero-box p {
-      color: var(--muted);
-      font-size: 0.98rem;
-      line-height: 1.6;
+    .footer-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border-subtle);
     }
 
+    .hidden { display: none !important; }
+
+    @media (max-width: 1020px) {
+      .nav-links, .social-icons, .nav-divider { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 76px;
+        right: 0;
+        left: 0;
+        background: var(--bg-card);
+        padding: 20px;
+        border-bottom: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-md);
+      }
+      .mobile-menu-btn { display: inline-flex; }
+    }
+
+    @media (max-width: 580px) {
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-sep { display: none; }
+    }
+    .page-header {
+      text-align: center;
+      padding: 40px 20px 26px;
+    }
+    .page-header h1 {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+    .page-header p {
+      color: var(--text-body);
+      font-weight: 700;
+    }
+    .sug-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 26px;
+      align-items: start;
+    }
     .card {
       background: var(--bg-card);
-      border: 1.5px solid var(--border-gold);
-      border-radius: 22px;
-      padding: 26px 22px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-      margin-bottom: 26px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
     }
-
-    .form-group {
+    .card-top-gold { border-top: 4px solid var(--gold); }
+    .section-title {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--navy-dark);
       margin-bottom: 16px;
-      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-
-    .form-group label {
+    .form-group { margin-bottom: 15px; }
+    label {
       display: block;
-      margin-bottom: 7px;
-      color: var(--gold-bright);
-      font-size: 0.92rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--navy-dark);
     }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
+    input, select, textarea {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid var(--border-gold);
-      background: rgba(6, 13, 31, 0.88);
-      color: var(--cream);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-soft);
+      color: var(--navy-dark);
       font-size: 0.95rem;
       outline: none;
     }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      background: var(--bg-card);
+    }
+    textarea { min-height: 125px; resize: vertical; }
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #1d2939;
+      font-size: 1.02rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(212, 166, 68, 0.28);
+    }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .alert-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: none;
+    }
+    .alert-error { background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger-text); }
+    .alert-success { background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-text); }
 
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .filter-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-soft);
+      color: var(--text-body);
+      font-weight: 800;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--gold);
+      color: #1d2939;
       border-color: var(--gold);
     }
 
-    .checkbox-row {
+    .sug-list {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-      cursor: pointer;
-      font-size: 0.92rem;
-      color: var(--cream);
+      flex-direction: column;
+      gap: 16px;
     }
-
-    .checkbox-row input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--gold);
+    .sug-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
     }
-
-    .submit-btn {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
-      color: var(--bg-navy);
-      font-size: 1.05rem;
-      font-weight: 900;
-      cursor: pointer;
-      transition: 0.25s;
-    }
-
-    .submit-btn:hover {
-      transform: translateY(-2px);
-      opacity: 0.95;
-    }
-
-    .success-alert {
-      display: none;
-      background: rgba(34, 197, 94, 0.15);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      color: #86efac;
-      padding: 14px 16px;
-      border-radius: 14px;
-      margin-top: 16px;
-      text-align: center;
-      font-weight: 700;
-    }
-
-    /* قسم متابعة اقتراحاتي السابقة */
-    .my-suggestions-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 14px;
-    }
-
-    .sugg-item {
-      background: rgba(6, 13, 31, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .sugg-top {
+    .sug-item-head {
       display: flex;
+      align-items: flex-start;
       justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
     }
-
-    .sugg-cat {
-      background: rgba(245, 185, 66, 0.15);
-      color: var(--gold-bright);
-      border: 1px solid var(--border-gold);
-      padding: 2px 12px;
-      border-radius: 999px;
+    .sug-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+    }
+    .sug-meta {
       font-size: 0.8rem;
+      color: var(--text-muted);
       font-weight: 700;
     }
-
-    .sugg-status {
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 800;
-      padding: 3px 12px;
-      border-radius: 999px;
+      white-space: nowrap;
     }
-
-    .status-new { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
-    .status-reviewed { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
-    .status-approved { background: rgba(34, 197, 94, 0.16); color: #86efac; }
-
-    .sugg-title {
-      font-weight: 800;
-      font-size: 1.02rem;
-      margin-bottom: 6px;
+    .st-pending {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
     }
-
-    .sugg-desc {
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.6;
+    .st-accepted {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+    .st-rejected {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+    .sug-body {
+      color: var(--text-body);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin-bottom: 12px;
       white-space: pre-line;
     }
-
     .admin-reply-box {
-      margin-top: 10px;
-      padding: 10px 14px;
+      background: var(--bg-soft);
+      border-right: 3.5px solid var(--gold);
       border-radius: 12px;
-      background: rgba(245, 185, 66, 0.1);
-      border-right: 3px solid var(--gold);
-      font-size: 0.88rem;
-      color: var(--cream);
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .admin-reply-label {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .admin-reply-text {
+      font-size: 0.9rem;
+      color: var(--navy-dark);
+      font-weight: 700;
+    }
+    @media (max-width: 880px) {
+      .sug-layout { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="icon-512.png" alt="شعار نادي أفق" class="brand-logo" onerror="this.src='https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=128&name=أفق'" />
+        <div class="brand-text">
+          <span class="brand-title">نادي أفق</span>
+          <span class="brand-sub">HORIZON CLUB</span>
+        </div>
+      </a>
 
-  <header>
-    <a href="index.html" class="brand">✨ نادي أفق</a>
-    <div class="nav-actions">
-      <a href="admin.html" class="nav-btn" id="adminNavBtn" style="display:none; border-color:var(--gold); color:var(--gold-bright);">🛡️ لوحة الإدارة</a>
-      <a href="index.html" class="nav-btn">الرئيسية</a>
-      <a href="members.html" class="nav-btn">الأعضاء</a>
-      <a href="profile.html" class="nav-btn" id="profileNavBtn" style="display:none;">ملفي الشخصي</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="index.html#about">عن النادي</a></li>
+        <li><a href="index.html#activities">الأنشطة</a></li>
+        <li><a href="members.html">الأعضاء</a></li>
+        <li><a href="suggestions.html" class="active">💡 الاقتراحات</a></li>
+        <li><a href="admin.html" id="adminNavItem" class="admin-nav-link hidden">🛡️ الإدارة</a></li>
+        <li><a href="index.html#contact">تواصل معنا</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleDarkMode()" title="تبديل الوضع الليلي / النهاري">🌙</button>
+
+        <a href="login.html" class="login-pill" id="authNavBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+          <span id="authNavText">تسجيل الدخول</span>
+        </a>
+
+        <span class="nav-divider"></span>
+
+        <div class="social-icons">
+          <a href="members.html" class="social-circle" title="أعضاء النادي">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="social-circle" title="فيسبوك">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+          <a href="https://instagram.com/ofoq.club" target="_blank" rel="noopener" class="social-circle" title="إنستغرام">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+        </div>
+
+        <button class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="القائمة">☰</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="hero-box">
+    <div class="page-header">
       <h1>💡 صندوق الاقتراحات والأفكار</h1>
-      <p>عندك فكرة نشاط، ورشة، مسابقة، أو ملاحظة لتطوير نادي أفق؟ شاركها معنا وستصل مباشرة إلى إدارة النادي.</p>
+      <p>أفكارك تصنع الفرق في نادي أفق! اقترح نشاطاً أو ورشة وتابع رد الإدارة مباشرة</p>
     </div>
 
-    <div class="card">
-      <form id="suggestionForm">
-        <div class="form-group">
-          <label>نوع الاقتراح</label>
-          <select id="suggCategory" required>
-            <option value="نشاط أو رحلة">🎯 نشاط أو خرجة ترفيهية</option>
-            <option value="ورشة تكوينية">🎓 ورشة تكوينية أو علمية</option>
-            <option value="مسابقة وتحدي">🏆 مسابقة أو لعبة ذهنية</option>
-            <option value="تطوير النادي والموقع">✨ تطوير النادي أو الموقع</option>
-            <option value="أخرى">💬 اقتراح أو ملاحظة عامة</option>
-          </select>
-        </div>
+    <div class="sug-layout">
+      <div class="card card-top-gold">
+        <h2 class="section-title">✍️ أرسل اقتراحك للإدارة</h2>
+        <form id="sugForm" onsubmit="submitSuggestion(event)">
+          <div class="form-group">
+            <label for="senderName">اسمك (أو اللقب)</label>
+            <input type="text" id="senderName" required placeholder="أدخل اسمك" />
+          </div>
 
-        <div class="form-group">
-          <label>عنوان الاقتراح</label>
-          <input type="text" id="suggTitle" required placeholder="مثال: تنظيم بطولة شطرنج أسبوعية في النادي" />
-        </div>
+          <div class="form-group">
+            <label for="sugCategory">مجال الاقتراح</label>
+            <select id="sugCategory">
+              <option value="مسابقة أو تحدي">🏆 مسابقة أو تحدي</option>
+              <option value="خرجة أو مغامرة">⛰️ خرجة أو مغامرة</option>
+              <option value="ورشة أو تجربة علمية">🧪 ورشة أو تجربة علمية</option>
+              <option value="نقاش أو موضوع ثقافي">💬 نقاش أو موضوع ثقافي</option>
+              <option value="تطوير النادي والموقع">✨ تطوير النادي والموقع</option>
+            </select>
+          </div>
 
-        <div class="form-group">
-          <label>تفاصيل الفكرة</label>
-          <textarea id="suggDetails" rows="4" required placeholder="اشرح فكرتك بإيجاز وكيف يمكننا تطبيقها..."></textarea>
-        </div>
+          <div class="form-group">
+            <label for="sugTitle">عنوان الاقتراح</label>
+            <input type="text" id="sugTitle" required placeholder="مثال: تنظيم مسابقة شطرنج أسبوعية" />
+          </div>
 
-        <div class="form-group" id="guestNameGroup">
-          <label>اسمك (اختياري)</label>
-          <input type="text" id="suggSenderName" placeholder="اكتب اسمك أو اتركه فارغاً للإرسال كمجهول" />
-        </div>
+          <div class="form-group">
+            <label for="sugDetails">تفاصيل الفكرة</label>
+            <textarea id="sugDetails" required placeholder="اشرح فكرتك باختصار وكيف يمكننا تطبيقها في النادي..."></textarea>
+          </div>
 
-        <label class="checkbox-row" id="anonToggleRow" style="display:none;">
-          <input type="checkbox" id="sendAnonymous" />
-          <span>إرسال الاقتراح كمجهول (عدم إظهار اسمي للإدارة)</span>
-        </label>
-
-        <button type="submit" class="submit-btn" id="submitSuggBtn">🚀 إرسال الاقتراح إلى الإدارة</button>
-      </form>
-
-      <div class="success-alert" id="successAlert">
-        ✅ تم إرسال اقتراحك بنجاح إلى إدارة نادي أفق! شكراً لمساهمتك في تطوير النادي.
+          <button type="submit" class="submit-btn" id="sugSubmitBtn">🚀 إرسال الاقتراح إلى الإدارة</button>
+        </form>
+        <div id="sugAlert" class="alert-box"></div>
       </div>
-    </div>
 
-    <!-- قسم يظهر للمستخدم المسجل لمتابعة حالة اقتراحاته ورد الإدارة -->
-    <div class="card" id="mySuggestionsCard" style="display:none;">
-      <h2 class="my-suggestions-title">📬 اقتراحاتي السابقة وردود الإدارة</h2>
-      <div id="mySuggestionsList"></div>
+      <div>
+        <div class="filter-tabs">
+          <button type="button" class="filter-btn active" onclick="setFilter('all', this)">الكل</button>
+          <button type="button" class="filter-btn" onclick="setFilter('قيد الدراسة', this)">⏳ قيد الدراسة</button>
+          <button type="button" class="filter-btn" onclick="setFilter('مقبول', this)">✅ مقبولة</button>
+          <button type="button" class="filter-btn" onclick="setFilter('مرفوض', this)">❌ مرفوضة</button>
+        </div>
+
+        <div class="sug-list" id="suggestionsList">
+          <div class="card" style="text-align:center;color:var(--text-muted);font-weight:700;">
+            ⏳ جاري تحميل الاقتراحات وردود الإدارة...
+          </div>
+        </div>
+      </div>
     </div>
   </main>
 
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 17 9 11 13 15 21 7"/>
+          <polyline points="14 7 21 7 21 14"/>
+        </svg>
+        <span>جميع الحقوق محفوظة © نادي أفق 2027</span>
+      </div>
+
+      <div class="footer-contacts">
+        <a href="https://instagram.com/ofoq.club" target="_blank" rel="noopener" class="footer-item" dir="ltr">
+          <span class="footer-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+          </span>
+          <span>@ofoq.club</span>
+        </a>
+
+        <span class="footer-sep"></span>
+
+        <a href="mailto:contact@club-ofoq.vercel.app" class="footer-item" dir="ltr">
+          <span class="footer-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </span>
+          <span>contact@club-ofoq.vercel.app</span>
+        </a>
+
+        <span class="footer-sep"></span>
+
+        <span class="footer-item">
+          <span class="footer-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          </span>
+          <span>خميس مليانة</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    const SUPABASE_URL = 'https://sichzcohndhpqafwrili.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au';
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    let currentUser = null;
-    let currentMemberName = '';
-
-    async function initPage() {
-      const { data: { user } } = await supabaseClient.auth.getUser();
-      currentUser = user;
-
-      if (user) {
-        document.getElementById('profileNavBtn').style.display = 'inline-block';
-        document.getElementById('guestNameGroup').style.display = 'none';
-        document.getElementById('anonToggleRow').style.display = 'flex';
-
-        const { data: member } = await supabaseClient
-          .from('members')
-          .select('full_name, is_admin')
-          .eq('id', user.id)
-          .single();
-
-        if (member) {
-          currentMemberName = member.full_name || '';
-          if (member.is_admin === true) {
-            document.getElementById('adminNavBtn').style.display = 'inline-block';
-          }
-        }
-
-        loadMySuggestions();
+    function updateThemeBtnIcon() {
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) {
+        btn.textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
       }
     }
 
-    document.getElementById('suggestionForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('submitSuggBtn');
-      btn.textContent = 'جاري الإرسال...';
-      btn.disabled = true;
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("ofoq_theme", isDark ? "dark" : "light");
+      updateThemeBtnIcon();
+    }
+    updateThemeBtnIcon();
 
-      const isAnon = document.getElementById('sendAnonymous').checked;
-      let senderName = 'مجهول';
+    const SUPABASE_URL = "https://sichzcohndhpqafwrili.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-      if (currentUser) {
-        senderName = isAnon ? 'عضو مجهول' : (currentMemberName || currentUser.email);
-      } else {
-        const typedName = document.getElementById('suggSenderName').value.trim();
-        senderName = typedName || 'زائر مجهول';
+    const ADMIN_EMAILS = ["aminerahene@gmail.com"];
+
+    function isUserAdmin(user, memberRecord) {
+      if (!user) return false;
+      if (ADMIN_EMAILS.includes((user.email || "").toLowerCase())) return true;
+      const role = (memberRecord?.role || "").toLowerCase();
+      return role === "admin" || role === "مدير" || role === "إدارة" || memberRecord?.is_admin === true;
+    }
+
+    async function syncNavAuth() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      const btn = document.getElementById("authNavBtn");
+      const txt = document.getElementById("authNavText");
+      const adminNav = document.getElementById("adminNavItem");
+
+      if (session?.user) {
+        if (btn && txt) {
+          btn.href = "profile.html";
+          txt.textContent = "حسابي";
+        }
+        const { data: member } = await supabaseClient
+          .from("members")
+          .select("*")
+          .eq("id", session.user.id)
+          .maybeSingle();
+
+        if (isUserAdmin(session.user, member) && adminNav) {
+          adminNav.classList.remove("hidden");
+        }
+        return { session, member };
       }
+      return { session: null, member: null };
+    }
+    const navReady = syncNavAuth();
 
-      const payload = {
-        user_id: currentUser ? currentUser.id : null,
-        sender_name: senderName,
-        category: document.getElementById('suggCategory').value,
-        title: document.getElementById('suggTitle').value.trim(),
-        details: document.getElementById('suggDetails').value.trim(),
-        status: 'new'
-      };
+    let currentSessionUser = null;
+    let allSuggestions = [];
+    let activeFilter = "all";
 
-      const { error } = await supabaseClient
-        .from('suggestions')
-        .insert(payload);
+    function showSugAlert(msg, type) {
+      const box = document.getElementById("sugAlert");
+      box.textContent = msg;
+      box.className = "alert-box " + (type === "success" ? "alert-success" : "alert-error");
+      box.style.display = "block";
+    }
 
-      btn.textContent = '🚀 إرسال الاقتراح إلى الإدارة';
-      btn.disabled = false;
+    function getStatusBadge(status) {
+      const st = status || "قيد الدراسة";
+      if (st === "مقبول") return '<span class="status-badge st-accepted">✅ تم القبول</span>';
+      if (st === "مرفوض") return '<span class="status-badge st-rejected">❌ تم الرفض</span>';
+      return '<span class="status-badge st-pending">⏳ قيد الدراسة</span>';
+    }
 
-      if (error) {
-        alert('تعذر إرسال الاقتراح: ' + error.message);
+    function renderSuggestions() {
+      const container = document.getElementById("suggestionsList");
+      const list = activeFilter === "all"
+        ? allSuggestions
+        : allSuggestions.filter(s => (s.status || "قيد الدراسة") === activeFilter);
+
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center;color:var(--text-muted);font-weight:700;">
+            لا توجد اقتراحات في هذا القسم حالياً. كن أول من يشارك فكرته!
+          </div>`;
         return;
       }
 
-      document.getElementById('suggestionForm').reset();
-      const alertBox = document.getElementById('successAlert');
-      alertBox.style.display = 'block';
-      setTimeout(() => { alertBox.style.display = 'none'; }, 5000);
-
-      if (currentUser) {
-        loadMySuggestions();
-      }
-    });
-
-    async function loadMySuggestions() {
-      if (!currentUser) return;
-
-      const { data, error } = await supabaseClient
-        .from('suggestions')
-        .select('*')
-        .eq('user_id', currentUser.id)
-        .order('created_at', { ascending: false });
-
-      if (error || !data || data.length === 0) return;
-
-      document.getElementById('mySuggestionsCard').style.display = 'block';
-      const list = document.getElementById('mySuggestionsList');
-      list.innerHTML = '';
-
-      data.forEach(item => {
-        let statusText = '🆕 جديد (بانتظار المراجعة)';
-        let statusClass = 'status-new';
-        if (item.status === 'reviewed') {
-          statusText = '👀 قيد الدراسة';
-          statusClass = 'status-reviewed';
-        } else if (item.status === 'approved') {
-          statusText = '✅ تم اعتماد الفكرة';
-          statusClass = 'status-approved';
-        }
-
-        const replyHtml = item.admin_reply
-          ? `<div class="admin-reply-box"><b>🛡️ رد الإدارة:</b> ${escapeHtml(item.admin_reply)}</div>`
-          : '';
-
-        const div = document.createElement('div');
-        div.className = 'sugg-item';
-        div.innerHTML = `
-          <div class="sugg-top">
-            <span class="sugg-cat">${escapeHtml(item.category)}</span>
-            <span class="sugg-status ${statusClass}">${statusText}</span>
+      container.innerHTML = list.map(s => `
+        <article class="sug-item">
+          <div class="sug-item-head">
+            <div>
+              <h3 class="sug-title">${escapeHtml(s.title)}</h3>
+              <span class="sug-meta">بواسطة: ${escapeHtml(s.member_name || "عضو")} • ${escapeHtml(s.category || "عام")}</span>
+            </div>
+            ${getStatusBadge(s.status)}
           </div>
-          <div class="sugg-title">${escapeHtml(item.title)}</div>
-          <div class="sugg-desc">${escapeHtml(item.details)}</div>
-          ${replyHtml}
-        `;
-        list.appendChild(div);
-      });
+          <p class="sug-body">${escapeHtml(s.details)}</p>
+          ${s.admin_reply ? `
+            <div class="admin-reply-box">
+              <span class="admin-reply-label">🛡️ رد إدارة نادي أفق:</span>
+              <p class="admin-reply-text">${escapeHtml(s.admin_reply)}</p>
+            </div>
+          ` : ""}
+        </article>
+      `).join("");
     }
 
     function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str || '';
-      return div.innerHTML;
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    initPage();
+    function setFilter(status, btnEl) {
+      activeFilter = status;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderSuggestions();
+    }
+
+    async function loadSuggestions() {
+      const { data, error } = await supabaseClient
+        .from("suggestions")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        document.getElementById("suggestionsList").innerHTML = `
+          <div class="card" style="color:var(--danger-text);font-weight:700;">
+            ⚠️ يرجى إنشاء جدول <code>suggestions</code> في Supabase لتفعيل الاقتراحات.
+          </div>`;
+        return;
+      }
+
+      allSuggestions = data || [];
+      renderSuggestions();
+    }
+
+    async function submitSuggestion(e) {
+      e.preventDefault();
+      const btn = document.getElementById("sugSubmitBtn");
+      const name = document.getElementById("senderName").value.trim();
+      const category = document.getElementById("sugCategory").value;
+      const title = document.getElementById("sugTitle").value.trim();
+      const details = document.getElementById("sugDetails").value.trim();
+
+      btn.disabled = true;
+      btn.textContent = "⏳ جاري إرسال الاقتراح...";
+
+      try {
+        const payload = {
+          member_name: name,
+          category: category,
+          title: title,
+          details: details,
+          status: "قيد الدراسة"
+        };
+        if (currentSessionUser) {
+          payload.user_id = currentSessionUser.id;
+          payload.member_email = currentSessionUser.email;
+        }
+
+        const { error } = await supabaseClient.from("suggestions").insert(payload);
+        if (error) throw error;
+
+        document.getElementById("sugTitle").value = "";
+        document.getElementById("sugDetails").value = "";
+        showSugAlert("✅ تم إرسال اقتراحك بنجاح! سيظهر للإدارة ويمكنك متابعة حالته وردهم هنا.", "success");
+        await loadSuggestions();
+      } catch (err) {
+        showSugAlert("❌ تعذر إرسال الاقتراح: " + (err.message || "تأكد من إعداد جدول suggestions"), "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 إرسال الاقتراح إلى الإدارة";
+      }
+    }
+
+    (async function init() {
+      const { session, member } = await navReady;
+      if (session?.user) {
+        currentSessionUser = session.user;
+        const nameInput = document.getElementById("senderName");
+        if (nameInput && !nameInput.value) {
+          nameInput.value = member?.full_name || session.user.user_metadata?.full_name || "";
+        }
+      }
+      loadSuggestions();
+    })();
   </script>
 </body>
 </html>
