@@ -9,12 +9,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function() {
+      if (localStorage.getItem('ofoq_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
   <title>نادي أفق - لوحة الإدارة</title>
   <style>
     :root {
       --bg-page: #f5f6f8;
       --bg-card: #ffffff;
       --bg-soft: #f8f9fa;
+      --nav-bg: rgba(255, 255, 255, 0.95);
       --navy-dark: #1d2939;
       --navy-btn: #253447;
       --text-body: #475467;
@@ -24,6 +32,40 @@
       --border-subtle: #e4e7ec;
       --shadow-sm: 0 2px 10px rgba(16, 24, 40, 0.04);
       --shadow-md: 0 10px 25px rgba(16, 24, 40, 0.06);
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #b91c1c;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --success-text: #15803d;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #b45309;
+    }
+
+    html.dark {
+      --bg-page: #0b1120;
+      --bg-card: #131c31;
+      --bg-soft: #1b2640;
+      --nav-bg: rgba(19, 28, 49, 0.95);
+      --navy-dark: #f1f5f9;
+      --navy-btn: #263554;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --gold: #e2b857;
+      --gold-light: #f0cc75;
+      --border-subtle: #24324d;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+      --danger-bg: rgba(185, 28, 28, 0.16);
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --danger-text: #fca5a5;
+      --success-bg: rgba(21, 128, 61, 0.16);
+      --success-border: rgba(74, 222, 128, 0.35);
+      --success-text: #86efac;
+      --warn-bg: rgba(180, 83, 9, 0.18);
+      --warn-border: rgba(251, 191, 36, 0.35);
+      --warn-text: #fcd34d;
     }
 
     * {
@@ -43,6 +85,7 @@
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     main { flex: 1; }
@@ -54,7 +97,7 @@
     }
 
     .navbar {
-      background: rgba(255, 255, 255, 0.95);
+      background: var(--nav-bg);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-subtle);
       position: sticky;
@@ -67,7 +110,7 @@
       align-items: center;
       justify-content: space-between;
       height: 76px;
-      gap: 16px;
+      gap: 14px;
     }
 
     .brand {
@@ -109,7 +152,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       list-style: none;
     }
 
@@ -131,7 +174,7 @@
 
     .admin-nav-link {
       background: rgba(212, 166, 68, 0.16);
-      color: #8c6211 !important;
+      color: var(--gold) !important;
       padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid rgba(212, 166, 68, 0.4);
@@ -141,12 +184,32 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .theme-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-soft);
+      color: var(--navy-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.2s;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
     }
 
     .login-pill {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: var(--navy-dark);
+      color: #1d2939;
       text-decoration: none;
       font-weight: 800;
       font-size: 0.88rem;
@@ -183,7 +246,7 @@
       height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border-subtle);
-      background: #fff;
+      background: var(--bg-card);
       color: var(--navy-dark);
       display: inline-flex;
       align-items: center;
@@ -200,17 +263,17 @@
 
     .mobile-menu-btn {
       display: none;
-      background: none;
+      background: var(--bg-soft);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 7px 12px;
       font-size: 1.2rem;
       cursor: pointer;
       color: var(--navy-dark);
     }
 
     .footer {
-      background: #ffffff;
+      background: var(--bg-card);
       border-top: 1px solid var(--border-subtle);
       padding: 18px 0;
       font-size: 0.88rem;
@@ -255,7 +318,7 @@
       height: 28px;
       border-radius: 7px;
       background: rgba(212, 166, 68, 0.16);
-      color: #b58524;
+      color: var(--gold);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -269,7 +332,7 @@
 
     .hidden { display: none !important; }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1020px) {
       .nav-links, .social-icons, .nav-divider { display: none; }
       .nav-links.open {
         display: flex;
@@ -278,7 +341,7 @@
         top: 76px;
         right: 0;
         left: 0;
-        background: #ffffff;
+        background: var(--bg-card);
         padding: 20px;
         border-bottom: 1px solid var(--border-subtle);
         box-shadow: var(--shadow-md);
@@ -292,7 +355,7 @@
     }
     .admin-wrap {
       padding: 34px 20px;
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
     }
     .admin-header {
@@ -310,8 +373,8 @@
     }
     .stats-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
       margin-bottom: 26px;
     }
     .stat-card {
@@ -319,11 +382,34 @@
       border: 1px solid var(--border-subtle);
       border-right: 4px solid var(--gold);
       border-radius: 16px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow-sm);
     }
-    .stat-label { font-size: 0.88rem; color: var(--text-muted); font-weight: 700; }
-    .stat-num { font-size: 1.8rem; font-weight: 900; color: var(--navy-dark); }
+    .stat-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; }
+    .stat-num { font-size: 1.75rem; font-weight: 900; color: var(--navy-dark); }
+
+    .admin-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .admin-tab-btn {
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .admin-tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #1d2939;
+      border-color: var(--gold);
+    }
+
     .table-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -364,35 +450,90 @@
       object-fit: cover;
       border: 1.5px solid var(--gold);
     }
-    select.role-select {
-      padding: 6px 10px;
-      border-radius: 8px;
+    select.role-select, select.status-select {
+      padding: 7px 12px;
+      border-radius: 9px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-soft);
-      font-weight: 700;
+      color: var(--navy-dark);
+      font-weight: 800;
     }
-    .tg-linked { color: #15803d; font-weight: 800; }
+    .tg-linked { color: var(--success-text); font-weight: 800; }
     .tg-unlinked { color: var(--text-muted); font-size: 0.84rem; }
     .del-btn {
-      background: #fef2f2;
-      color: #b91c1c;
-      border: 1px solid #fecaca;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
       border-radius: 8px;
       padding: 5px 12px;
       font-weight: 800;
       cursor: pointer;
     }
+
+    /* Suggestions Admin Cards */
+    .admin-sug-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .admin-sug-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .admin-sug-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .admin-sug-controls {
+      display: grid;
+      grid-template-columns: 200px 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+    .reply-input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-soft);
+      color: var(--navy-dark);
+      font-size: 0.9rem;
+    }
+    .reply-input:focus { border-color: var(--gold); outline: none; }
+    .save-sug-btn {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #1d2939;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
     .denied-box {
       max-width: 480px;
       margin: 70px auto;
-      background: #fff;
-      border: 1px solid #fecaca;
+      background: var(--bg-card);
+      border: 1px solid var(--danger-border);
       border-radius: 20px;
       padding: 32px;
       text-align: center;
       box-shadow: var(--shadow-md);
     }
-    @media (max-width: 720px) { .stats-row { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .admin-sug-controls { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -411,11 +552,14 @@
         <li><a href="index.html#about">عن النادي</a></li>
         <li><a href="index.html#activities">الأنشطة</a></li>
         <li><a href="members.html">الأعضاء</a></li>
+        <li><a href="suggestions.html">💡 الاقتراحات</a></li>
         <li><a href="admin.html" id="adminNavItem" class="active admin-nav-link hidden">🛡️ الإدارة</a></li>
         <li><a href="index.html#contact">تواصل معنا</a></li>
       </ul>
 
       <div class="nav-actions">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleDarkMode()" title="تبديل الوضع الليلي / النهاري">🌙</button>
+
         <a href="login.html" class="login-pill" id="authNavBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
           <span id="authNavText">تسجيل الدخول</span>
@@ -446,7 +590,7 @@
     </div>
 
     <div id="deniedState" class="denied-box hidden">
-      <h2 style="color:#b91c1c;margin-bottom:10px;">⛔ وصول مرفوض</h2>
+      <h2 style="color:var(--danger-text);margin-bottom:10px;">⛔ وصول مرفوض</h2>
       <p style="color:var(--text-body);margin-bottom:20px;">هذه الصفحة مخصصة لإدارة نادي أفق فقط.</p>
       <a href="index.html" class="login-pill">العودة إلى الرئيسية</a>
     </div>
@@ -455,14 +599,14 @@
       <div class="admin-header">
         <div>
           <h1>🛡️ لوحة تحكم إدارة نادي أفق</h1>
-          <p style="color:var(--text-body);font-weight:700;">إدارة الأعضاء، الصلاحيات، وحالة الربط بتيليغرام</p>
+          <p style="color:var(--text-body);font-weight:700;">إدارة الأعضاء، الصلاحيات، ومراجعة اقتراحات الأعضاء والرد عليها</p>
         </div>
         <a href="profile.html" class="login-pill">العودة إلى ملفي الشخصي</a>
       </div>
 
       <div class="stats-row">
         <div class="stat-card">
-          <span class="stat-label">إجمالي الأعضاء المسجلين</span>
+          <span class="stat-label">إجمالي الأعضاء</span>
           <div class="stat-num" id="statTotal">0</div>
         </div>
         <div class="stat-card">
@@ -470,12 +614,29 @@
           <div class="stat-num" id="statTg">0</div>
         </div>
         <div class="stat-card">
-          <span class="stat-label">فريق الإدارة</span>
-          <div class="stat-num" id="statAdmins">0</div>
+          <span class="stat-label">إجمالي الاقتراحات</span>
+          <div class="stat-num" id="statSugTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">اقتراحات قيد الدراسة</span>
+          <div class="stat-num" id="statSugPending">0</div>
         </div>
       </div>
 
-      <div class="table-card">
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn active" id="tabBtnSug" onclick="switchAdminTab('suggestions')">💡 إدارة الاقتراحات والردود</button>
+        <button type="button" class="admin-tab-btn" id="tabBtnMem" onclick="switchAdminTab('members')">👥 إدارة الأعضاء والصلاحيات</button>
+      </div>
+
+      <!-- Tab 1: Suggestions Management -->
+      <div id="panelSuggestions" class="admin-sug-grid">
+        <div class="table-card" style="text-align:center;color:var(--text-muted);font-weight:700;">
+          ⏳ جاري تحميل الاقتراحات...
+        </div>
+      </div>
+
+      <!-- Tab 2: Members Management -->
+      <div id="panelMembers" class="table-card hidden">
         <table>
           <thead>
             <tr>
@@ -495,7 +656,7 @@
   <footer class="footer" id="contact">
     <div class="container footer-inner">
       <div class="footer-copy">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d2939" stroke-width="2">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <polyline points="3 17 9 11 13 15 21 7"/>
           <polyline points="14 7 21 7 21 14"/>
         </svg>
@@ -532,6 +693,20 @@
   </footer>
 
   <script>
+    function updateThemeBtnIcon() {
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) {
+        btn.textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
+      }
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("ofoq_theme", isDark ? "dark" : "light");
+      updateThemeBtnIcon();
+    }
+    updateThemeBtnIcon();
+
     const SUPABASE_URL = "https://sichzcohndhpqafwrili.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -571,6 +746,33 @@
     }
     const navReady = syncNavAuth();
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function switchAdminTab(tab) {
+      const tabSug = document.getElementById("tabBtnSug");
+      const tabMem = document.getElementById("tabBtnMem");
+      const panelSug = document.getElementById("panelSuggestions");
+      const panelMem = document.getElementById("panelMembers");
+
+      if (tab === "suggestions") {
+        tabSug.classList.add("active");
+        tabMem.classList.remove("active");
+        panelSug.classList.remove("hidden");
+        panelMem.classList.add("hidden");
+      } else {
+        tabMem.classList.add("active");
+        tabSug.classList.remove("active");
+        panelMem.classList.remove("hidden");
+        panelSug.classList.add("hidden");
+      }
+    }
+
     async function initAdmin() {
       const { session, member } = await navReady;
       const loadingEl = document.getElementById("loadingState");
@@ -585,6 +787,89 @@
       loadingEl.classList.add("hidden");
       document.getElementById("adminContent").classList.remove("hidden");
       loadAdminMembers();
+      loadAdminSuggestions();
+    }
+
+    async function loadAdminSuggestions() {
+      const container = document.getElementById("panelSuggestions");
+      const { data, error } = await supabaseClient
+        .from("suggestions")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        container.innerHTML = `<div class="table-card" style="color:var(--danger-text);font-weight:700;">⚠️ تعذر تحميل الاقتراحات: ${escapeHtml(error.message)}</div>`;
+        return;
+      }
+
+      const list = data || [];
+      document.getElementById("statSugTotal").textContent = list.length;
+      document.getElementById("statSugPending").textContent = list.filter(s => (s.status || "قيد الدراسة") === "قيد الدراسة").length;
+
+      if (!list.length) {
+        container.innerHTML = `<div class="table-card" style="text-align:center;color:var(--text-muted);font-weight:700;">لا توجد اقتراحات مرسلة حتى الآن.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(s => {
+        const st = s.status || "قيد الدراسة";
+        return `
+          <div class="admin-sug-card">
+            <div class="admin-sug-top">
+              <div>
+                <h3 style="font-size:1.12rem;font-weight:900;color:var(--navy-dark);">${escapeHtml(s.title)}</h3>
+                <small style="color:var(--text-muted);font-weight:700;">
+                  المرسل: <b>${escapeHtml(s.member_name || "غير محدد")}</b>
+                  ${s.member_email ? `(${escapeHtml(s.member_email)})` : ""}
+                  • المجال: ${escapeHtml(s.category || "عام")}
+                </small>
+              </div>
+              <span style="font-size:0.82rem;font-weight:800;color:var(--gold);">الحالة الحالية: ${escapeHtml(st)}</span>
+            </div>
+
+            <p style="color:var(--text-body);font-size:0.95rem;line-height:1.65;white-space:pre-line;">${escapeHtml(s.details)}</p>
+
+            <div class="admin-sug-controls">
+              <select id="status-${s.id}" class="status-select">
+                <option value="قيد الدراسة" ${st === "قيد الدراسة" ? "selected" : ""}>⏳ قيد الدراسة</option>
+                <option value="مقبول" ${st === "مقبول" ? "selected" : ""}>✅ مقبول</option>
+                <option value="مرفوض" ${st === "مرفوض" ? "selected" : ""}>❌ مرفوض</option>
+              </select>
+
+              <input type="text" id="reply-${s.id}" class="reply-input" value="${escapeHtml(s.admin_reply || "")}" placeholder="اكتب رد الإدارة للعضو هنا..." />
+
+              <button type="button" class="save-sug-btn" onclick="saveSuggestionDecision('${s.id}')">💾 حفظ القرار والرد</button>
+              <button type="button" class="del-btn" onclick="deleteSuggestion('${s.id}')">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function saveSuggestionDecision(sugId) {
+      const newStatus = document.getElementById(`status-${sugId}`).value;
+      const adminReply = document.getElementById(`reply-${sugId}`).value.trim();
+
+      const { error } = await supabaseClient
+        .from("suggestions")
+        .update({
+          status: newStatus,
+          admin_reply: adminReply
+        })
+        .eq("id", sugId);
+
+      if (error) {
+        alert("❌ تعذر حفظ القرار: " + error.message);
+        return;
+      }
+      alert("✅ تم تحديث حالة الاقتراح وحفظ رد الإدارة بنجاح!");
+      loadAdminSuggestions();
+    }
+
+    async function deleteSuggestion(sugId) {
+      if (!confirm("هل أنت متأكد من حذف هذا الاقتراح نهائياً؟")) return;
+      await supabaseClient.from("suggestions").delete().eq("id", sugId);
+      loadAdminSuggestions();
     }
 
     async function loadAdminMembers() {
@@ -596,9 +881,6 @@
       const list = members || [];
       document.getElementById("statTotal").textContent = list.length;
       document.getElementById("statTg").textContent = list.filter(m => m.telegram_chat_id).length;
-      document.getElementById("statAdmins").textContent = list.filter(m =>
-        ADMIN_EMAILS.includes((m.email || "").toLowerCase()) || m.role === "إدارة" || m.role === "مدير"
-      ).length;
 
       const tbody = document.getElementById("membersTableBody");
       tbody.innerHTML = list.map(m => {
@@ -609,10 +891,10 @@
             <td>
               <div class="row-user">
                 <img src="${avatar}" alt="" />
-                <strong>${m.full_name || "بدون اسم"}</strong>
+                <strong>${escapeHtml(m.full_name || "بدون اسم")}</strong>
               </div>
             </td>
-            <td dir="ltr">${m.email || "—"}</td>
+            <td dir="ltr">${escapeHtml(m.email || "—")}</td>
             <td>${m.telegram_chat_id ? '<span class="tg-linked">✅ مربوط</span>' : '<span class="tg-unlinked">غير مربوط</span>'}</td>
             <td>
               <select class="role-select" onchange="changeRole('${m.id}', this.value)">
@@ -622,7 +904,7 @@
               </select>
             </td>
             <td>
-              <button class="del-btn" onclick="deleteMember('${m.id}', '${(m.full_name || "").replace(/'/g, "")}')">حذف</button>
+              <button class="del-btn" onclick="deleteMember('${m.id}', '${escapeHtml(m.full_name || "").replace(/'/g, "")}')">حذف</button>
             </td>
           </tr>
         `;
