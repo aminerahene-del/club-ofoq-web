@@ -3,833 +3,843 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أفق ID - الملف الشخصي | نادي أفق</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#060d1f" />
-  <link rel="apple-touch-icon" href="icon-512.png" />
+  <meta name="theme-color" content="#f5f6f8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <title>نادي أفق - الملف الشخصي للعضو</title>
   <style>
     :root {
-      --bg-navy: #060d1f;
-      --bg-deep: #0b1630;
-      --card-bg: rgba(12, 24, 52, 0.9);
-      --gold: #f5b942;
-      --gold-bright: #ffd97d;
-      --gold-dark: #c98618;
-      --cream: #f8fafc;
-      --muted: #94a3b8;
-      --border-gold: rgba(245, 185, 66, 0.35);
+      --bg-page: #f5f6f8;
+      --bg-card: #ffffff;
+      --bg-soft: #f8f9fa;
+      --navy-dark: #1d2939;
+      --navy-btn: #253447;
+      --text-body: #475467;
+      --text-muted: #667085;
+      --gold: #d4a644;
+      --gold-light: #e2b857;
+      --border-subtle: #e4e7ec;
+      --shadow-sm: 0 2px 10px rgba(16, 24, 40, 0.04);
+      --shadow-md: 0 10px 25px rgba(16, 24, 40, 0.06);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      background-color: var(--bg-navy);
-      background-image:
-        radial-gradient(circle at 20% 15%, rgba(245, 185, 66, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(29, 78, 216, 0.22) 0%, transparent 50%);
-      color: var(--cream);
+      background-color: var(--bg-page);
+      color: var(--navy-dark);
+      line-height: 1.6;
       min-height: 100vh;
-      padding-bottom: 60px;
-    }
-    header {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 24px;
-      background: rgba(6, 13, 31, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-gold);
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    main { flex: 1; }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 0;
       z-index: 100;
-      flex-wrap: wrap;
-      gap: 10px;
     }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       text-decoration: none;
-      color: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .brand-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #fff;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
       font-weight: 900;
-      font-size: 1.2rem;
+      color: var(--navy-dark);
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--navy-dark);
+      font-weight: 700;
+      font-size: 0.93rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    .admin-nav-link {
+      background: rgba(212, 166, 68, 0.16);
+      color: #8c6211 !important;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 166, 68, 0.4);
+      font-weight: 800 !important;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .login-pill {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy-dark);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(212, 166, 68, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .login-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(212, 166, 68, 0.35);
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border-subtle);
+    }
+
+    .social-icons {
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .nav-btn {
-      text-decoration: none;
-      color: var(--cream);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-gold);
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.25s;
-    }
-    .nav-btn:hover { background: var(--gold); color: var(--bg-navy); }
-    .nav-btn.primary {
-      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: var(--bg-navy);
-      font-weight: 800;
-      border: none;
-    }
-    .nav-btn.admin-link {
-      display: none;
-      background: rgba(245, 185, 66, 0.16);
-      color: var(--gold-bright);
-      border-color: var(--gold);
-    }
-    .nav-btn.admin-link:hover { background: var(--gold); color: var(--bg-navy); }
-    .container { max-width: 680px; margin: 28px auto; padding: 0 18px; }
-    .view-badge {
-      display: none;
-      text-align: center;
-      width: fit-content;
-      margin: 0 auto 18px;
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 5px 16px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-    .status-banner {
-      display: none;
-      padding: 15px 18px;
-      border-radius: 16px;
-      margin-bottom: 22px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-align: center;
-    }
-    .status-banner.pending { background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d; }
-    .status-banner.rejected { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
-    .join-banner {
-      display: none;
-      text-align: right;
-      background: linear-gradient(135deg, rgba(245, 185, 66, 0.15), rgba(15, 29, 64, 0.92));
-      border: 1px solid var(--gold);
-      border-radius: 20px;
-      padding: 22px;
-      margin-bottom: 26px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.4);
-    }
-    .join-banner h3 { color: var(--gold); font-size: 1.18rem; margin-bottom: 8px; }
-    .join-banner p { color: var(--cream); font-size: 0.92rem; margin-bottom: 14px; line-height: 1.6; }
-    .id-section { display: none; margin-bottom: 28px; }
-    .id-hint { text-align: center; color: var(--gold-bright); font-size: 0.86rem; font-weight: 700; margin-bottom: 12px; opacity: 0.9; }
-    .flip-scene { perspective: 1200px; width: 100%; max-width: 440px; margin: 0 auto; cursor: pointer; }
-    .flip-card {
-      position: relative;
-      width: 100%;
-      min-height: 265px;
-      transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
-      transform-style: preserve-3d;
-    }
-    .flip-card.is-flipped { transform: rotateY(180deg); }
-    .id-face {
-      position: relative;
-      width: 100%;
-      min-height: 265px;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 22px;
-      border: 1.5px solid var(--gold);
-      padding: 22px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(245, 185, 66, 0.1);
-      overflow: hidden;
-    }
-    .id-front {
-      background: linear-gradient(135deg, #0b1736 0%, #070e22 60%, #1c1917 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .id-front::after {
-      content: "";
-      position: absolute;
-      top: -40px;
-      left: -40px;
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(245, 185, 66, 0.18), transparent 70%);
-      pointer-events: none;
-    }
-    .id-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(245, 185, 66, 0.25);
-      padding-bottom: 10px;
-    }
-    .id-club-brand { display: flex; align-items: center; gap: 8px; }
-    .id-club-brand img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--gold); }
-    .id-club-brand span { font-weight: 900; font-size: 1rem; color: var(--gold); }
-    .id-tag {
-      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: var(--bg-navy);
-      font-weight: 900;
-      font-size: 0.78rem;
-      padding: 3px 10px;
-      border-radius: 8px;
-      letter-spacing: 0.8px;
-    }
-    .id-card-body { display: flex; align-items: center; gap: 16px; margin: 16px 0; }
-    .id-avatar-box { position: relative; width: 86px; height: 86px; flex-shrink: 0; }
-    .id-avatar-box img { width: 100%; height: 100%; border-radius: 18px; object-fit: cover; border: 2px solid var(--gold); background: #0f172a; }
-    .id-main-info { text-align: right; flex: 1; }
-    .id-main-info h2 { font-size: 1.3rem; font-weight: 900; color: var(--cream); margin-bottom: 4px; }
-    .id-role-pill {
-      display: inline-block;
-      background: rgba(245, 185, 66, 0.16);
-      color: var(--gold-bright);
-      border: 1px solid rgba(245, 185, 66, 0.35);
-      padding: 2px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .id-specialty { font-size: 0.84rem; color: var(--muted); }
-    .id-card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(245, 185, 66, 0.3);
-      font-size: 0.8rem;
-    }
-    .id-serial { font-family: monospace; font-size: 0.95rem; font-weight: 800; color: var(--gold-bright); letter-spacing: 1px; }
-    .id-join-date { color: var(--muted); }
-    .id-back {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, #101d3d 0%, #060d1f 100%);
-      transform: rotateY(180deg);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .id-back-top { display: flex; gap: 16px; align-items: center; margin: auto 0; }
-    .qr-box {
-      background: #ffffff;
-      padding: 6px;
-      border-radius: 12px;
-      width: 92px;
-      height: 92px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid var(--gold);
-    }
-    .qr-box img { width: 100%; height: 100%; }
-    .id-back-details { text-align: right; flex: 1; font-size: 0.88rem; }
-    .id-back-details div { margin-bottom: 8px; color: var(--cream); line-height: 1.45; }
-    .id-back-details span { color: var(--gold); font-weight: 800; }
-    .id-motto-footer { text-align: center; font-size: 0.82rem; color: var(--gold); font-weight: 800; padding-top: 10px; border-top: 1px dashed rgba(245, 185, 66, 0.3); }
-    .id-actions-bar { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-    .action-chip {
-      background: rgba(245, 185, 66, 0.14);
-      border: 1px solid var(--gold);
-      color: var(--gold-bright);
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .action-chip:hover { background: var(--gold); color: var(--bg-navy); }
-    .profile-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-gold);
-      border-radius: 22px;
-      padding: 28px 24px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
-      text-align: center;
-    }
-    .guest-avatar-wrap { position: relative; width: 116px; height: 116px; margin: 0 auto 14px; }
-    .guest-avatar-wrap img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); background: #0f172a; }
-    .change-photo-btn {
-      display: none;
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      background: var(--gold);
-      color: var(--bg-navy);
-      border: none;
+
+    .social-circle {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      border: 1px solid var(--border-subtle);
+      background: #fff;
+      color: var(--navy-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.2s;
     }
-    .profile-name { font-size: 1.5rem; font-weight: 800; color: var(--cream); margin-bottom: 6px; }
-    .profile-role {
-      display: inline-block;
-      background: rgba(245, 185, 66, 0.15);
-      color: var(--gold-bright);
-      border: 1px solid rgba(245, 185, 66, 0.35);
-      padding: 4px 16px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 20px;
+
+    .social-circle:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
     }
-    .telegram-box {
+
+    .mobile-menu-btn {
       display: none;
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 20px;
+      background: none;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--navy-dark);
+    }
+
+    .footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border-subtle);
+      padding: 18px 0;
+      font-size: 0.88rem;
+      color: var(--text-body);
+      margin-top: 48px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .footer-contacts {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--navy-dark);
+      font-weight: 700;
+    }
+
+    .footer-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: rgba(212, 166, 68, 0.16);
+      color: #b58524;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border-subtle);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .nav-links, .social-icons, .nav-divider { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 76px;
+        right: 0;
+        left: 0;
+        background: #ffffff;
+        padding: 20px;
+        border-bottom: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-md);
+      }
+      .mobile-menu-btn { display: inline-flex; }
+    }
+
+    @media (max-width: 580px) {
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-sep { display: none; }
+    }
+    .profile-wrap {
+      padding: 36px 20px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .member-pass {
+      background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .member-pass-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--border-subtle);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
       text-align: right;
     }
-    .telegram-box h4 {
-      color: #7dd3fc;
-      font-size: 1rem;
-      margin-bottom: 6px;
+    .member-pass-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .telegram-box p {
-      color: var(--muted);
-      font-size: 0.86rem;
-      line-height: 1.55;
+    .member-pass-brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+    }
+    .badge-role {
+      background: rgba(212, 166, 68, 0.18);
+      color: #9a6e17;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .avatar-box {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+    }
+    .avatar-img {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .avatar-edit-btn {
+      position: absolute;
+      bottom: 2px;
+      left: 2px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--navy-dark);
+      color: #fff;
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .avatar-edit-btn:hover { background: var(--gold); color: var(--navy-dark); }
+    .member-name {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      margin-bottom: 2px;
+    }
+    .member-email {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .member-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--bg-soft);
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+    .meta-label { color: var(--text-muted); display: block; }
+    .meta-val { font-weight: 800; color: var(--navy-dark); }
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--navy-dark);
       margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tg-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+    .tg-status-ok {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #15803d;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
     }
     .tg-btn {
-      display: inline-block;
-      text-decoration: none;
-      background: #0284c7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: #0088cc;
       color: #ffffff;
-      padding: 9px 18px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 11px 16px;
       border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      transition: 0.2s;
+      margin-top: 10px;
     }
-    .tg-btn:hover { background: #0369a1; }
-    .tg-linked-badge {
-      display: inline-block;
-      background: rgba(34, 197, 94, 0.18);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      padding: 6px 14px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 800;
-    }
-    .info-grid { display: grid; grid-template-columns: 1fr; gap: 12px; text-align: right; }
-    .info-box { background: rgba(6, 13, 31, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 14px 16px; }
-    .info-label { color: var(--gold); font-size: 0.84rem; font-weight: 800; margin-bottom: 4px; display: block; }
-    .info-value { color: var(--cream); font-size: 0.96rem; line-height: 1.6; white-space: pre-line; }
-    .edit-section { display: none; text-align: right; margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--border-gold); }
-    .edit-section h3 { color: var(--gold); margin-bottom: 16px; font-size: 1.15rem; }
     .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 0.88rem; font-weight: 600; }
-    .form-group input, .form-group textarea {
+    label { display: block; font-size: 0.88rem; font-weight: 800; margin-bottom: 5px; }
+    input[type="text"], input[type="tel"], textarea {
       width: 100%;
       padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-gold);
-      background: rgba(6, 13, 31, 0.85);
-      color: var(--cream);
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-soft);
       font-size: 0.95rem;
       outline: none;
     }
-    .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
-    .save-btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
+    input:focus, textarea:focus { border-color: var(--gold); background: #fff; }
+    .photo-upload-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-soft);
+      border: 1px dashed var(--gold);
+      padding: 10px 14px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
-      color: var(--bg-navy);
-      font-size: 1.02rem;
+      margin-bottom: 14px;
+    }
+    .choose-photo-btn {
+      background: var(--navy-btn);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .save-btn {
+      flex: 1;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
       font-weight: 900;
       cursor: pointer;
-      transition: 0.25s;
-      margin-top: 6px;
     }
-    .save-btn:hover { opacity: 0.92; transform: translateY(-2px); }
     .logout-btn {
-      display: none;
-      width: 100%;
-      padding: 11px;
-      border-radius: 12px;
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      background: rgba(239, 68, 68, 0.12);
-      color: #fca5a5;
-      font-weight: 700;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-weight: 800;
       cursor: pointer;
-      margin-top: 14px;
     }
-    .toast { margin-top: 12px; font-size: 0.95rem; font-weight: 700; color: #4ade80; display: none; text-align: center; }
+    .msg { margin-top: 12px; font-size: 0.88rem; font-weight: 800; }
+    @media (max-width: 780px) { .profile-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <header>
-    <a href="index.html" class="brand">✨ نادي أفق</a>
-    <div class="nav-actions">
-      <a href="admin.html" class="nav-btn admin-link" id="adminNavBtn">🛡️ لوحة الإدارة</a>
-      <a href="index.html" class="nav-btn">الرئيسية</a>
-      <a href="members.html" class="nav-btn">الأعضاء</a>
-      <a href="suggestions.html" class="nav-btn">💡 الاقتراحات</a>
-      <a href="profile.html#joinBanner" class="nav-btn primary" id="navJoinBtn" style="display:none;">🚀 طلب انضمام</a>
-      <a href="profile.html" class="nav-btn" id="myOwnProfileLink" style="display:none;">ملفي الشخصي</a>
-      <a href="login.html" class="nav-btn" id="loginNavBtn" style="display:none;">تسجيل الدخول</a>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="icon-512.png" alt="شعار نادي أفق" class="brand-logo" onerror="this.src='https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=128&name=أفق'" />
+        <div class="brand-text">
+          <span class="brand-title">نادي أفق</span>
+          <span class="brand-sub">HORIZON CLUB</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="index.html#about">عن النادي</a></li>
+        <li><a href="index.html#activities">الأنشطة</a></li>
+        <li><a href="members.html">الأعضاء</a></li>
+        <li><a href="admin.html" id="adminNavItem" class="admin-nav-link hidden">🛡️ الإدارة</a></li>
+        <li><a href="index.html#contact">تواصل معنا</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="login-pill" id="authNavBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+          <span id="authNavText">تسجيل الدخول</span>
+        </a>
+
+        <span class="nav-divider"></span>
+
+        <div class="social-icons">
+          <a href="members.html" class="social-circle" title="أعضاء النادي">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="social-circle" title="فيسبوك">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+          <a href="https://instagram.com/ofoq.club" target="_blank" rel="noopener" class="social-circle" title="إنستغرام">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+        </div>
+
+        <button class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="القائمة">☰</button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <div class="view-badge" id="viewBadge">وضع المشاهدة فقط — بطاقة عضو</div>
-
-    <div class="status-banner pending" id="pendingBanner">
-      ⏳ طلب انضمامك إلى نادي أفق قيد المراجعة حالياً من قبل الإدارة.
-    </div>
-    <div class="status-banner rejected" id="rejectedBanner">
-      ❌ نأسف، لم يتم قبول طلب انضمامك السابق. يمكنك تحديث بياناتك وإعادة إرسال الطلب أدناه.
-    </div>
-
-    <div class="join-banner" id="joinBanner">
-      <h3>🚀 انضم إلى عائلة نادي أفق</h3>
-      <p>حسابك مسجل كزائر حالياً. أدخل اسمك الكامل وأحد حساباتك في وسائل التواصل الاجتماعي (إنستغرام، فيسبوك، تيليغرام...) لكي تتواصل معك الإدارة:</p>
-      <form id="joinRequestForm">
-        <div class="form-group">
-          <label>الاسم الكامل</label>
-          <input type="text" id="joinName" required placeholder="أدخل اسمك الكامل" />
-        </div>
-        <div class="form-group">
-          <label>أحد حساباتك في وسائل التواصل الاجتماعي للتواصل معك</label>
-          <input type="text" id="joinReason" required placeholder="مثال: Instagram: @username أو رابط حسابك على فيسبوك / تيليغرام" />
-        </div>
-        <button type="submit" class="save-btn" id="submitJoinBtn">إرسال طلب الانضمام إلى النادي</button>
-      </form>
-    </div>
-
-    <section class="id-section" id="ofoqIdSection">
-      <div class="id-hint">👆 اضغط على بطاقة «أفق ID» لقلبها واستعراض رمز QR والبيانات</div>
-
-      <div class="flip-scene" onclick="toggleFlipCard()">
-        <div class="flip-card" id="ofoqFlipCard">
-          <div class="id-face id-front" id="idCardFrontCapture">
-            <div class="id-card-header">
-              <div class="id-club-brand">
-                <img src="icon-512.png" alt="شعار أفق" onerror="this.style.display='none'" />
-                <span>نادي أفق</span>
-              </div>
-              <span class="id-tag">OFOQ ID</span>
-            </div>
-
-            <div class="id-card-body">
-              <div class="id-avatar-box">
-                <img id="idAvatar" src="https://ui-avatars.com/api/?background=0b1630&color=f5b942&size=200&name=Ofoq" alt="صورة العضو" crossorigin="anonymous" />
-              </div>
-              <div class="id-main-info">
-                <h2 id="idName">...</h2>
-                <div class="id-role-pill" id="idRole">عضو في نادي أفق</div>
-                <div class="id-specialty" id="idSpecialty">تخصصي / سنتي الدراسية</div>
-              </div>
-            </div>
-
-            <div class="id-card-footer">
-              <span class="id-serial" id="idNumber">OFOQ-001</span>
-              <span class="id-join-date" id="idJoinDate">انضم في: 2026</span>
+  <main class="profile-wrap">
+    <div class="profile-grid">
+      <div class="member-pass">
+        <div class="member-pass-header">
+          <div class="member-pass-brand">
+            <img src="icon-512.png" alt="شعار أفق" onerror="this.src='https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=120&name=أفق'" />
+            <div>
+              <strong style="display:block;font-size:1.02rem;">بطاقة عضوية أفق</strong>
+              <small style="color:var(--text-muted);font-weight:700;">HORIZON CLUB PASS</small>
             </div>
           </div>
+          <span class="badge-role" id="memberRole">عضو</span>
+        </div>
 
-          <div class="id-face id-back">
-            <div class="id-back-top">
-              <div class="qr-box">
-                <img id="idQrImg" src="" alt="QR Code" />
-              </div>
-              <div class="id-back-details">
-                <div><span>هوايتي:</span> <b id="idHobby">الاستكشاف والتعلم</b></div>
-                <div><span>أحب في أفق:</span> <b id="idLove">روح الفريق والتحديات</b></div>
-                <div><span>جملة تعبر عني:</span> <b id="idQuote">نتعلم • نلعب • نكتشف معاً</b></div>
-              </div>
-            </div>
+        <div class="avatar-box">
+          <img id="avatarPreview" class="avatar-img" src="icon-512.png" alt="الصورة الشخصية" />
+          <button type="button" class="avatar-edit-btn" title="تغيير الصورة الشخصية" onclick="document.getElementById('avatarInput').click()">📷</button>
+        </div>
 
-            <div class="id-motto-footer">نتعلم • نلعب • نكتشف معاً</div>
+        <h2 class="member-name" id="cardName">جاري التحميل...</h2>
+        <p class="member-email" id="cardEmail" dir="ltr">...</p>
+
+        <div class="member-meta">
+          <div>
+            <span class="meta-label">رقم العضوية</span>
+            <span class="meta-val" id="cardId" dir="ltr">#OFOQ-000</span>
           </div>
+          <div>
+            <span class="meta-label">المدينة</span>
+            <span class="meta-val">خميس مليانة</span>
+          </div>
+        </div>
+
+        <div id="adminQuickPanel" class="hidden" style="margin-top:16px;">
+          <a href="admin.html" class="login-pill" style="width:100%;justify-content:center;">🛡️ الدخول إلى لوحة الإدارة</a>
         </div>
       </div>
 
-      <div class="id-actions-bar">
-        <button type="button" class="action-chip" onclick="toggleFlipCard()">🔄 قلب البطاقة</button>
-        <button type="button" class="action-chip" onclick="downloadIdCard()">📥 حفظ البطاقة كصورة</button>
-        <button type="button" class="action-chip" id="idChangePhotoBtn" style="display:none;" onclick="triggerPhotoUpload()">📷 تغيير صورتي</button>
-      </div>
-    </section>
-
-    <div class="profile-card">
-      <div id="guestHeaderBlock">
-        <div class="guest-avatar-wrap">
-          <img id="displayAvatar" src="https://ui-avatars.com/api/?background=0b1630&color=f5b942&size=200&name=Ofoq" alt="صورة المستخدم" />
-          <button type="button" class="change-photo-btn" id="changePhotoBtn" title="تغيير الصورة" onclick="triggerPhotoUpload()">📷</button>
-        </div>
-        <h1 class="profile-name" id="displayName">جاري التحميل...</h1>
-        <span class="profile-role" id="displayRole">...</span>
-      </div>
-
-      <input type="file" id="avatarInput" accept="image/*" style="display:none;" />
-
-      <div class="telegram-box" id="telegramBox">
-        <h4>✈️ حماية الحساب واستعادة كلمة المرور عبر تيليغرام</h4>
-        <p>اربط حسابك ببوت نادي أفق الرسمي <b>@Ofoqclub_bot</b> لتتمكن من استعادة كلمة مرورك تلقائياً في حال نسيتها.</p>
-        <div id="tgActionArea"></div>
-      </div>
-
-      <div class="info-grid">
-        <div class="info-box">
-          <span class="info-label">جملة تعبر عني / وسيلة التواصل</span>
-          <p class="info-value" id="displayBio">...</p>
+      <div class="card">
+        <h3 class="section-title">✈️ ربط الحساب بتيليغرام</h3>
+        <div id="tgContainer" class="tg-box">
+          <p style="font-size:0.9rem;color:var(--text-body);">جاري التحقق من حالة الربط...</p>
         </div>
 
-        <div class="info-box" id="specialtyBox" style="display:none;">
-          <span class="info-label">🎓 تخصصي / سنتي</span>
-          <p class="info-value" id="displaySpecialty"></p>
-        </div>
+        <h3 class="section-title">👤 تعديل الصورة والبيانات الشخصية</h3>
+        <form onsubmit="updateProfile(event)">
+          <div class="photo-upload-bar">
+            <input type="file" id="avatarInput" accept="image/*" class="hidden" onchange="handleAvatarSelect(event)" />
+            <button type="button" class="choose-photo-btn" onclick="document.getElementById('avatarInput').click()">📷 اختيار صورة جديدة</button>
+            <span id="photoFileName" style="font-size:0.83rem;color:var(--text-muted);font-weight:700;">اختر صورة من جهازك (JPG / PNG)</span>
+          </div>
 
-        <div class="info-box" id="skillsBox" style="display:none;">
-          <span class="info-label">🎯 هوايتي ومهاراتي</span>
-          <p class="info-value" id="displaySkills"></p>
-        </div>
+          <div class="form-group">
+            <label for="inputName">الاسم الكامل</label>
+            <input type="text" id="inputName" required placeholder="اكتب اسمك الكامل" />
+          </div>
 
-        <div class="info-box" id="loveBox" style="display:none;">
-          <span class="info-label">💛 شيء أحبه في أفق</span>
-          <p class="info-value" id="displayLove"></p>
-        </div>
-      </div>
+          <div class="form-group">
+            <label for="inputBio">نبذة قصيرة أو تخصصك (اختياري)</label>
+            <input type="text" id="inputBio" placeholder="مثال: مهتم بالعلوم والألغاز والشطرنج" />
+          </div>
 
-      <div class="edit-section" id="editSection">
-        <h3>تعديل بطاقتي وبياناتي</h3>
-        <form id="editForm">
           <div class="form-group">
-            <label>الاسم الكامل</label>
-            <input type="text" id="inputName" required />
+            <label for="inputPhone">رقم الهاتف (اختياري)</label>
+            <input type="tel" id="inputPhone" placeholder="05 / 06 / 07 ..." dir="ltr" />
           </div>
-          <div class="form-group">
-            <label>تخصصي / سنتي الدراسية</label>
-            <input type="text" id="inputSpecialty" placeholder="مثال: إعلام آلي - سنة ثانية ليسانس" />
+
+          <div class="btn-row">
+            <button type="submit" class="save-btn" id="saveBtn">حفظ التعديلات</button>
+            <button type="button" class="logout-btn" onclick="logoutUser()">تسجيل الخروج</button>
           </div>
-          <div class="form-group">
-            <label>هوايتي ومهاراتي</label>
-            <input type="text" id="inputSkills" placeholder="مثال: الشطرنج، التصميم، التصوير، الألغاز..." />
-          </div>
-          <div class="form-group">
-            <label>شيء أحبه في أفق</label>
-            <input type="text" id="inputLove" placeholder="مثال: التحديات الجماعية والأجواء العائلية" />
-          </div>
-          <div class="form-group">
-            <label>جملة تعبر عني</label>
-            <textarea id="inputBio" rows="2" placeholder="اكتب جملة قصيرة تعبر عنك..."></textarea>
-          </div>
-          <button type="submit" class="save-btn" id="saveBtn">حفظ التعديلات على بطاقتي</button>
+          <p id="statusMsg" class="msg"></p>
         </form>
-        <div class="toast" id="toastMsg">تم تحديث بطاقة أفق ID بنجاح! ✨</div>
-        <button type="button" class="logout-btn" id="logoutBtn">تسجيل الخروج</button>
       </div>
     </div>
   </main>
 
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d2939" stroke-width="2">
+          <polyline points="3 17 9 11 13 15 21 7"/>
+          <polyline points="14 7 21 7 21 14"/>
+        </svg>
+        <span>جميع الحقوق محفوظة © نادي أفق 2027</span>
+      </div>
+
+      <div class="footer-contacts">
+        <a href="https://instagram.com/ofoq.club" target="_blank" rel="noopener" class="footer-item" dir="ltr">
+          <span class="footer-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+          </span>
+          <span>@ofoq.club</span>
+        </a>
+
+        <span class="footer-sep"></span>
+
+        <a href="mailto:contact@club-ofoq.vercel.app" class="footer-item" dir="ltr">
+          <span class="footer-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </span>
+          <span>contact@club-ofoq.vercel.app</span>
+        </a>
+
+        <span class="footer-sep"></span>
+
+        <span class="footer-item">
+          <span class="footer-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          </span>
+          <span>خميس مليانة</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    const SUPABASE_URL = 'https://sichzcohndhpqafwrili.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au';
-    const BOT_USERNAME = 'Ofoqclub_bot';
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const SUPABASE_URL = "https://sichzcohndhpqafwrili.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    const defaultAvatar = 'https://ui-avatars.com/api/?background=0b1630&color=f5b942&size=200&name=';
-    let currentMember = null;
-    let loggedInProfile = null;
-    let isOwner = false;
+    const ADMIN_EMAILS = ["aminerahene@gmail.com"];
 
-    function toggleFlipCard() { document.getElementById('ofoqFlipCard').classList.toggle('is-flipped'); }
-    function triggerPhotoUpload() { if (isOwner) document.getElementById('avatarInput').click(); }
-
-    async function downloadIdCard() {
-      const cardEl = document.getElementById('idCardFrontCapture');
-      try {
-        const canvas = await html2canvas(cardEl, { backgroundColor: '#060d1f', scale: 2, useCORS: true });
-        const link = document.createElement('a');
-        const safeName = (currentMember?.full_name || 'member').replace(/\s+/g, '_');
-        link.download = `Ofoq_ID_${safeName}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-      } catch (err) {
-        alert('تعذر حفظ الصورة، جرب أخذ لقطة شاشة للبطاقة.');
-      }
+    function isUserAdmin(user, memberRecord) {
+      if (!user) return false;
+      if (ADMIN_EMAILS.includes((user.email || "").toLowerCase())) return true;
+      const role = (memberRecord?.role || "").toLowerCase();
+      return role === "admin" || role === "مدير" || role === "إدارة" || memberRecord?.is_admin === true;
     }
 
-    async function initProfile() {
-      const { data: { user } } = await supabaseClient.auth.getUser();
+    async function syncNavAuth() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      const btn = document.getElementById("authNavBtn");
+      const txt = document.getElementById("authNavText");
+      const adminNav = document.getElementById("adminNavItem");
 
-      if (user) {
-        const { data: myData } = await supabaseClient
-          .from('members')
-          .select('is_admin, status')
-          .eq('id', user.id)
-          .single();
-
-        loggedInProfile = myData;
-        if (myData && myData.is_admin === true) {
-          document.getElementById('adminNavBtn').style.display = 'inline-block';
+      if (session?.user) {
+        if (btn && txt) {
+          btn.href = "profile.html";
+          txt.textContent = "حسابي";
         }
-      } else {
-        document.getElementById('loginNavBtn').style.display = 'inline-block';
+        const { data: member } = await supabaseClient
+          .from("members")
+          .select("*")
+          .eq("id", session.user.id)
+          .maybeSingle();
+
+        if (isUserAdmin(session.user, member) && adminNav) {
+          adminNav.classList.remove("hidden");
+        }
+        return { session, member };
       }
+      return { session: null, member: null };
+    }
+    const navReady = syncNavAuth();
 
-      const params = new URLSearchParams(window.location.search);
-      const requestedId = params.get('id');
-      const targetId = requestedId || (user ? user.id : null);
+    let currentUser = null;
+    let currentAvatarUrl = "";
 
-      if (!targetId) { window.location.href = 'login.html'; return; }
+    function getDefaultAvatar(name) {
+      return `https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=200&name=${encodeURIComponent(name || "أفق")}`;
+    }
 
-      let { data: member, error } = await supabaseClient
-        .from('members')
-        .select('*')
-        .eq('id', targetId)
-        .single();
+    function handleAvatarSelect(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      document.getElementById("photoFileName").textContent = file.name;
 
-      if ((error || !member) && user && targetId === user.id) {
-        const defaultName = user.user_metadata?.full_name || user.email?.split('@')[0] || 'عضو جديد';
-        const { data: newMember, error: insertError } = await supabaseClient
-          .from('members')
-          .insert({ id: user.id, full_name: defaultName, role: 'حساب زائر', status: 'guest' })
-          .select()
-          .single();
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const maxDim = 320;
+          let w = img.width;
+          let h = img.height;
+          if (w > h) {
+            if (w > maxDim) { h = Math.round((h * maxDim) / w); w = maxDim; }
+          } else {
+            if (h > maxDim) { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          currentAvatarUrl = canvas.toDataURL("image/jpeg", 0.85);
+          document.getElementById("avatarPreview").src = currentAvatarUrl;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
-        if (!insertError) { member = newMember; loggedInProfile = newMember; }
-      }
-
-      if (!member) {
-        document.getElementById('displayName').textContent = 'لم يتم العثور على العضو';
-        document.getElementById('displayRole').style.display = 'none';
-        document.getElementById('displayBio').textContent = 'تأكد من صحة الرابط أو ارجع إلى قائمة الأعضاء.';
+    async function loadProfile() {
+      const { session, member } = await navReady;
+      if (!session) {
+        window.location.href = "login.html";
         return;
       }
 
-      currentMember = member;
-      isOwner = Boolean(user && (user.id === member.id || user.id === member.user_id));
+      currentUser = session.user;
+      document.getElementById("cardEmail").textContent = currentUser.email;
+      document.getElementById("cardId").textContent = "#OFOQ-" + currentUser.id.slice(0, 6).toUpperCase();
 
-      renderMemberData(member);
-      setupPermissions(user, member);
-    }
+      const fullName = member?.full_name || currentUser.user_metadata?.full_name || "عضو نادي أفق";
+      currentAvatarUrl = member?.avatar_url || currentUser.user_metadata?.avatar_url || "";
 
-    function formatJoinDate(dateStr) {
-      if (!dateStr) return '2026';
-      return new Date(dateStr).toLocaleDateString('ar-DZ', { year: 'numeric', month: 'long' });
-    }
+      document.getElementById("cardName").textContent = fullName;
+      document.getElementById("inputName").value = fullName;
+      document.getElementById("inputBio").value = member?.bio || currentUser.user_metadata?.bio || "";
+      document.getElementById("inputPhone").value = member?.phone || "";
+      document.getElementById("avatarPreview").src = currentAvatarUrl || getDefaultAvatar(fullName);
 
-    function renderMemberData(member) {
-      const name = member.full_name || member.name || 'عضو في نادي أفق';
-      let roleLabel = member.role || 'عضو في نادي أفق';
-      if (member.status === 'guest') roleLabel = 'حساب زائر (غير منضم للنادي بعد)';
-      if (member.status === 'pending') roleLabel = 'بانتظار موافقة الإدارة';
-      if (member.status === 'rejected') roleLabel = 'حساب زائر';
-
-      const bio = member.bio || 'نتعلم • نلعب • نكتشف معاً';
-      const skills = member.skills || '';
-      const specialty = member.specialty || '';
-      const loveOfoq = member.love_ofoq || '';
-      const avatar = member.avatar_url || (defaultAvatar + encodeURIComponent(name));
-
-      const num = member.member_number ? String(member.member_number).padStart(3, '0') : '001';
-      const serialCode = `OFOQ-${num}`;
-
-      if (member.status === 'approved') {
-        document.getElementById('ofoqIdSection').style.display = 'block';
-        document.getElementById('guestHeaderBlock').style.display = 'none';
-
-        document.getElementById('idName').textContent = name;
-        document.getElementById('idRole').textContent = roleLabel;
-        document.getElementById('idSpecialty').textContent = specialty || 'عضو مبدع في نادي أفق';
-        document.getElementById('idAvatar').src = avatar;
-        document.getElementById('idNumber').textContent = serialCode;
-        document.getElementById('idJoinDate').textContent = `انضم في: ${formatJoinDate(member.created_at)}`;
-
-        const profileUrl = `${window.location.origin}/profile.html?id=${encodeURIComponent(member.id)}`;
-        document.getElementById('idQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(profileUrl)}`;
-        document.getElementById('idHobby').textContent = skills || 'الاستكشاف والتحديات';
-        document.getElementById('idLove').textContent = loveOfoq || 'الأجواء الممتعة وبناء الصداقات';
-        document.getElementById('idQuote').textContent = bio;
-      } else {
-        document.getElementById('ofoqIdSection').style.display = 'none';
-        document.getElementById('guestHeaderBlock').style.display = 'block';
-        document.getElementById('displayName').textContent = name;
-        document.getElementById('displayRole').textContent = roleLabel;
-        document.getElementById('displayAvatar').src = avatar;
+      if (isUserAdmin(currentUser, member)) {
+        document.getElementById("memberRole").textContent = "🛡️ الإدارة";
+        document.getElementById("adminQuickPanel").classList.remove("hidden");
+      } else if (member?.role) {
+        document.getElementById("memberRole").textContent = member.role;
       }
 
-      document.getElementById('displayBio').textContent = bio;
-
-      if (specialty) {
-        document.getElementById('specialtyBox').style.display = 'block';
-        document.getElementById('displaySpecialty').textContent = specialty;
-      } else { document.getElementById('specialtyBox').style.display = 'none'; }
-
-      if (skills) {
-        document.getElementById('skillsBox').style.display = 'block';
-        document.getElementById('displaySkills').textContent = skills;
-      } else { document.getElementById('skillsBox').style.display = 'none'; }
-
-      if (loveOfoq) {
-        document.getElementById('loveBox').style.display = 'block';
-        document.getElementById('displayLove').textContent = loveOfoq;
-      } else { document.getElementById('loveBox').style.display = 'none'; }
-
-      document.getElementById('inputName').value = name;
-      document.getElementById('inputSpecialty').value = specialty;
-      document.getElementById('inputSkills').value = skills;
-      document.getElementById('inputLove').value = loveOfoq;
-      document.getElementById('inputBio').value = member.bio || '';
-      document.getElementById('joinName').value = name;
-      document.getElementById('joinReason').value = member.bio || '';
-    }
-
-    function setupPermissions(user, member) {
-      const editSection = document.getElementById('editSection');
-      const changePhotoBtn = document.getElementById('changePhotoBtn');
-      const idChangePhotoBtn = document.getElementById('idChangePhotoBtn');
-      const viewBadge = document.getElementById('viewBadge');
-      const logoutBtn = document.getElementById('logoutBtn');
-      const myOwnProfileLink = document.getElementById('myOwnProfileLink');
-      const navJoinBtn = document.getElementById('navJoinBtn');
-      const joinBanner = document.getElementById('joinBanner');
-      const pendingBanner = document.getElementById('pendingBanner');
-      const rejectedBanner = document.getElementById('rejectedBanner');
-      const telegramBox = document.getElementById('telegramBox');
-      const tgActionArea = document.getElementById('tgActionArea');
-
-      if (isOwner) {
-        editSection.style.display = 'block';
-        changePhotoBtn.style.display = 'block';
-        idChangePhotoBtn.style.display = 'inline-block';
-        logoutBtn.style.display = 'block';
-        viewBadge.style.display = 'none';
-        myOwnProfileLink.style.display = 'none';
-        navJoinBtn.style.display = 'none';
-
-        telegramBox.style.display = 'block';
-        const deepLink = `https://t.me/${BOT_USERNAME}?start=${member.id}`;
-        if (member.telegram_chat_id) {
-          tgActionArea.innerHTML = `
-            <span class="tg-linked-badge">✅ حسابك مربوط بتيليغرام بنجاح</span>
-            <a href="${deepLink}" target="_blank" style="color:#7dd3fc; font-size:0.84rem; margin-right:10px;">إعادة الربط</a>
-          `;
-        } else {
-          tgActionArea.innerHTML = `
-            <a href="${deepLink}" target="_blank" class="tg-btn">✈️ اضغط هنا لربط حسابك في تيليغرام (ثم اضغط Start)</a>
-          `;
-        }
-
-        const status = member.status || 'guest';
-        if (status === 'guest') joinBanner.style.display = 'block';
-        else if (status === 'pending') pendingBanner.style.display = 'block';
-        else if (status === 'rejected') { rejectedBanner.style.display = 'block'; joinBanner.style.display = 'block'; }
+      const tgContainer = document.getElementById("tgContainer");
+      if (member?.telegram_chat_id) {
+        tgContainer.className = "tg-status-ok";
+        tgContainer.innerHTML = "✅ حسابك مربوط بتيليغرام بنجاح (<b>@Ofoqclub_bot</b>). يمكنك استعادة كلمة المرور في أي وقت.";
       } else {
-        editSection.style.display = 'none';
-        changePhotoBtn.style.display = 'none';
-        idChangePhotoBtn.style.display = 'none';
-        logoutBtn.style.display = 'none';
-        telegramBox.style.display = 'none';
-        viewBadge.style.display = 'block';
-
-        if (user) {
-          myOwnProfileLink.style.display = 'inline-block';
-          const myStatus = loggedInProfile ? loggedInProfile.status : 'guest';
-          if (myStatus !== 'approved') {
-            navJoinBtn.style.display = 'inline-block';
-            if (myStatus === 'pending') navJoinBtn.textContent = '⏳ طلبك قيد المراجعة';
-          }
-        }
+        const botLink = `https://t.me/Ofoqclub_bot?start=${currentUser.id}`;
+        tgContainer.innerHTML = `
+          <p style="font-size:0.88rem;color:var(--text-body);line-height:1.6;">
+            اربط حسابك ببوت النادي لتتمكن من استعادة كلمة المرور واستلام تنبيهات الفعاليات مباشرة.
+          </p>
+          <a href="${botLink}" target="_blank" rel="noopener" class="tg-btn">
+            ✈️ اضغط هنا لربط حسابك في تيليغرام
+          </a>
+        `;
       }
     }
 
-    document.getElementById('joinRequestForm').addEventListener('submit', async (e) => {
+    async function updateProfile(e) {
       e.preventDefault();
-      if (!isOwner || !currentMember) return;
-      const btn = document.getElementById('submitJoinBtn');
-      btn.textContent = 'جاري إرسال الطلب...';
-      btn.disabled = true;
+      const saveBtn = document.getElementById("saveBtn");
+      const statusMsg = document.getElementById("statusMsg");
+      const fullName = document.getElementById("inputName").value.trim();
+      const bio = document.getElementById("inputBio").value.trim();
+      const phone = document.getElementById("inputPhone").value.trim();
 
-      const updates = {
-        full_name: document.getElementById('joinName').value.trim(),
-        bio: document.getElementById('joinReason').value.trim(),
-        status: 'pending'
-      };
-
-      const { data, error } = await supabaseClient.from('members').update(updates).eq('id', currentMember.id).select().single();
-      btn.textContent = 'إرسال طلب الانضمام إلى النادي';
-      btn.disabled = false;
-
-      if (error) { alert('حدث خطأ أثناء إرسال الطلب: ' + error.message); return; }
-      currentMember = data;
-      document.getElementById('joinBanner').style.display = 'none';
-      document.getElementById('rejectedBanner').style.display = 'none';
-      document.getElementById('pendingBanner').style.display = 'block';
-      renderMemberData(data);
-    });
-
-    document.getElementById('editForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!isOwner || !currentMember) return;
-      const saveBtn = document.getElementById('saveBtn');
-      saveBtn.textContent = 'جاري الحفظ...';
       saveBtn.disabled = true;
+      saveBtn.textContent = "جاري الحفظ...";
+      statusMsg.textContent = "";
 
-      const updates = {
-        full_name: document.getElementById('inputName').value.trim(),
-        specialty: document.getElementById('inputSpecialty').value.trim(),
-        skills: document.getElementById('inputSkills').value.trim(),
-        love_ofoq: document.getElementById('inputLove').value.trim(),
-        bio: document.getElementById('inputBio').value.trim()
-      };
+      try {
+        await supabaseClient.auth.updateUser({
+          data: {
+            full_name: fullName,
+            avatar_url: currentAvatarUrl,
+            bio: bio,
+          },
+        });
 
-      const { data, error } = await supabaseClient.from('members').update(updates).eq('id', currentMember.id).select().single();
-      saveBtn.textContent = 'حفظ التعديلات على بطاقتي';
-      saveBtn.disabled = false;
+        const payload = {
+          id: currentUser.id,
+          full_name: fullName,
+          phone: phone,
+          email: currentUser.email,
+        };
+        if (currentAvatarUrl) payload.avatar_url = currentAvatarUrl;
+        if (bio) payload.bio = bio;
 
-      if (error) { alert('تعذر حفظ التعديلات: ' + error.message); return; }
-      currentMember = data;
-      renderMemberData(data);
+        let { error } = await supabaseClient.from("members").upsert(payload);
+        if (error) {
+          const fallback = await supabaseClient.from("members").upsert({
+            id: currentUser.id,
+            full_name: fullName,
+            phone: phone,
+            email: currentUser.email,
+          });
+          if (fallback.error) throw fallback.error;
+        }
 
-      const toast = document.getElementById('toastMsg');
-      toast.style.display = 'block';
-      setTimeout(() => { toast.style.display = 'none'; }, 3000);
-    });
-
-    document.getElementById('avatarInput').addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file || !isOwner || !currentMember) return;
-      const fileExt = file.name.split('.').pop();
-      const filePath = `${currentMember.id}-${Date.now()}.${fileExt}`;
-
-      const { error: uploadError } = await supabaseClient.storage.from('avatars').upload(filePath, file, { upsert: true });
-      if (uploadError) { alert('فشل رفع الصورة: ' + uploadError.message); return; }
-
-      const { data: publicUrlData } = supabaseClient.storage.from('avatars').getPublicUrl(filePath);
-      const newAvatarUrl = publicUrlData.publicUrl;
-
-      const { error: updateError } = await supabaseClient.from('members').update({ avatar_url: newAvatarUrl }).eq('id', currentMember.id);
-      if (!updateError) {
-        document.getElementById('displayAvatar').src = newAvatarUrl;
-        document.getElementById('idAvatar').src = newAvatarUrl;
+        document.getElementById("cardName").textContent = fullName;
+        if (!currentAvatarUrl) {
+          document.getElementById("avatarPreview").src = getDefaultAvatar(fullName);
+        }
+        statusMsg.style.color = "#15803d";
+        statusMsg.textContent = "✅ تم تحديث صورتك وبياناتك بنجاح!";
+      } catch (err) {
+        statusMsg.style.color = "#b91c1c";
+        statusMsg.textContent = "❌ تعذر الحفظ: " + (err.message || "حدث خطأ");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "حفظ التعديلات";
       }
-    });
+    }
 
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
+    async function logoutUser() {
       await supabaseClient.auth.signOut();
-      window.location.href = 'index.html';
-    });
+      window.location.href = "login.html";
+    }
 
-    initProfile();
+    loadProfile();
   </script>
 </body>
 </html>
