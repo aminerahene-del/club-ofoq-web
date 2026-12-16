@@ -3,23 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نادي أفق | نتعلم • نلعب • نكتشف معاً</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#060d1f" />
-  <link rel="apple-touch-icon" href="icon-512.png" />
+  <meta name="theme-color" content="#f5f6f8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <title>نادي أفق - HORIZON CLUB</title>
   <style>
     :root {
-      --bg-navy: #060d1f;
-      --bg-deep: #0b1630;
-      --card-bg: rgba(12, 24, 52, 0.9);
-      --gold: #f5b942;
-      --gold-bright: #ffd97d;
-      --gold-dark: #c98618;
-      --cream: #f8fafc;
-      --muted: #94a3b8;
-      --border-gold: rgba(245, 185, 66, 0.35);
+      --bg-page: #f5f6f8;
+      --bg-card: #ffffff;
+      --bg-soft: #f8f9fa;
+      --navy-dark: #1d2939;
+      --navy-btn: #253447;
+      --text-body: #475467;
+      --text-muted: #667085;
+      --gold: #d4a644;
+      --gold-light: #e2b857;
+      --border-subtle: #e4e7ec;
+      --shadow-sm: 0 2px 10px rgba(16, 24, 40, 0.04);
+      --shadow-md: 0 10px 25px rgba(16, 24, 40, 0.06);
     }
 
     * {
@@ -29,473 +33,757 @@
       font-family: 'Cairo', sans-serif;
     }
 
+    html { scroll-behavior: smooth; }
+
     body {
-      background-color: var(--bg-navy);
-      background-image:
-        radial-gradient(circle at 50% 8%, rgba(245, 185, 66, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(29, 78, 216, 0.22) 0%, transparent 50%);
-      color: var(--cream);
+      background-color: var(--bg-page);
+      color: var(--navy-dark);
+      line-height: 1.6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 24px;
-      background: rgba(6, 13, 31, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-gold);
+    main { flex: 1; }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 0;
       z-index: 100;
-      flex-wrap: wrap;
-      gap: 10px;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
     }
 
     .brand {
-      text-decoration: none;
-      color: var(--gold);
-      font-weight: 900;
-      font-size: 1.2rem;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy-dark);
     }
 
-    .brand img {
-      width: 34px;
-      height: 34px;
+    .brand-logo {
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      border: 1.5px solid var(--gold);
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #fff;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--navy-dark);
+      font-weight: 700;
+      font-size: 0.93rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    .admin-nav-link {
+      background: rgba(212, 166, 68, 0.16);
+      color: #8c6211 !important;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 166, 68, 0.4);
+      font-weight: 800 !important;
     }
 
     .nav-actions {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
       align-items: center;
+      gap: 12px;
     }
 
-    .nav-btn {
+    .login-pill {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy-dark);
       text-decoration: none;
-      color: var(--cream);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-gold);
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      transition: 0.25s;
-    }
-
-    .nav-btn:hover {
-      background: var(--gold);
-      color: var(--bg-navy);
-    }
-
-    .nav-btn.primary {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
-      color: var(--bg-navy);
-      font-weight: 900;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(212, 166, 68, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
       border: none;
+      cursor: pointer;
     }
 
-    .nav-btn.admin-link {
-      display: none;
-      background: rgba(245, 185, 66, 0.16);
-      color: var(--gold-bright);
-      border-color: var(--gold);
+    .login-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(212, 166, 68, 0.35);
     }
 
-    .container {
-      max-width: 960px;
-      margin: 28px auto 60px;
-      padding: 0 18px;
-      width: 100%;
+    .nav-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border-subtle);
     }
 
-    /* قسم البداية المقتبس من البوستر */
-    .poster-hero {
-      background: linear-gradient(160deg, #0b1736 0%, #060d1f 65%, #161412 100%);
-      border: 1.5px solid var(--gold);
-      border-radius: 28px;
-      padding: 36px 24px 32px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 32px rgba(245, 185, 66, 0.09);
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 34px;
+    .social-icons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .poster-logo {
-      width: 148px;
-      height: 148px;
-      margin: 0 auto 18px;
+    .social-circle {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
-      box-shadow: 0 0 35px rgba(245, 185, 66, 0.35);
+      border: 1px solid var(--border-subtle);
+      background: #fff;
+      color: var(--navy-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.2s;
     }
 
-    .poster-logo img {
+    .social-circle:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--navy-dark);
+    }
+
+    .footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border-subtle);
+      padding: 18px 0;
+      font-size: 0.88rem;
+      color: var(--text-body);
+      margin-top: 48px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .footer-contacts {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--navy-dark);
+      font-weight: 700;
+    }
+
+    .footer-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: rgba(212, 166, 68, 0.16);
+      color: #b58524;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border-subtle);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .nav-links, .social-icons, .nav-divider { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 76px;
+        right: 0;
+        left: 0;
+        background: #ffffff;
+        padding: 20px;
+        border-bottom: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-md);
+      }
+      .mobile-menu-btn { display: inline-flex; }
+    }
+
+    @media (max-width: 580px) {
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-sep { display: none; }
+    }
+    .hero {
+      padding: 46px 0 36px;
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(212, 166, 68, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(37, 52, 71, 0.05) 0%, transparent 45%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 32px;
+    }
+    .hero-content { text-align: center; }
+    .hero-title {
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--navy-dark);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .hero-tagline {
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .hero-desc {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 26px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy-dark);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 11px 28px 11px 14px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(212, 166, 68, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(212, 166, 68, 0.4);
+    }
+    .cta-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--navy-dark);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+    .hero-emblem-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .hero-emblem-ring {
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      padding: 10px;
+      background: #fff;
+      border: 3px solid var(--gold);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-emblem-ring img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      background: #060d1f;
     }
-
-    .club-title {
-      font-size: 2.3rem;
-      font-weight: 900;
-      color: var(--cream);
-      margin-bottom: 6px;
+    .sparkle {
+      position: absolute;
+      color: var(--gold);
+      font-size: 1.2rem;
+      opacity: 0.7;
+      user-select: none;
     }
-
-    .club-motto {
-      display: inline-block;
-      color: var(--gold-bright);
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      margin-bottom: 20px;
-      padding: 4px 18px;
-      border-radius: 999px;
-      background: rgba(245, 185, 66, 0.12);
-      border: 1px solid rgba(245, 185, 66, 0.35);
+    .section-divider-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 10px 0 28px;
     }
-
-    .hook-headline {
+    .section-divider-title::before,
+    .section-divider-title::after {
+      content: "";
+      height: 1.5px;
+      width: 90px;
+      background: #cfd5df;
+    }
+    .section-divider-title h2 {
       font-size: 1.65rem;
       font-weight: 900;
-      color: var(--gold);
-      margin-bottom: 6px;
+      color: var(--navy-dark);
     }
-
-    .hook-sub {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--cream);
-      margin-bottom: 18px;
-    }
-
-    .pillars-bar {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 26px;
-    }
-
-    .pillar-chip {
-      background: rgba(6, 13, 31, 0.8);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-bright);
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .cta-btn {
-      text-decoration: none;
-      padding: 13px 26px;
-      border-radius: 14px;
-      font-size: 1rem;
-      font-weight: 900;
-      transition: 0.25s;
-    }
-
-    .cta-gold {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
-      color: var(--bg-navy);
-      box-shadow: 0 8px 24px rgba(245, 185, 66, 0.3);
-    }
-
-    .cta-outline {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--cream);
-      border: 1.5px solid var(--border-gold);
-    }
-
-    .cta-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    /* قسم: واش نديروا في أفق؟ (01 إلى 06) */
-    .section-header {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .section-header h2 {
-      font-size: 1.8rem;
-      font-weight: 900;
-      color: var(--gold);
-      display: inline-block;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--border-gold);
-    }
-
     .activities-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(6, 1fr);
       gap: 16px;
       margin-bottom: 34px;
     }
-
-    .act-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-gold);
-      border-radius: 20px;
-      padding: 22px 20px;
-      text-align: right;
-      position: relative;
-      overflow: hidden;
-      transition: 0.25s;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    .activity-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 22px 14px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-
-    .act-card:hover {
+    .activity-card:hover {
       transform: translateY(-4px);
       border-color: var(--gold);
+      box-shadow: var(--shadow-md);
     }
-
-    .act-num {
-      font-family: monospace;
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: var(--gold);
-      background: rgba(245, 185, 66, 0.14);
-      border: 1px solid rgba(245, 185, 66, 0.35);
-      display: inline-block;
-      padding: 2px 12px;
-      border-radius: 10px;
-      margin-bottom: 12px;
+    .activity-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-
-    .act-card h3 {
-      font-size: 1.18rem;
+    .activity-card h3 {
+      font-size: 1.02rem;
       font-weight: 800;
-      color: var(--cream);
+      color: var(--navy-dark);
       margin-bottom: 8px;
     }
-
-    .act-card p {
-      color: var(--muted);
-      font-size: 0.93rem;
-      line-height: 1.65;
+    .activity-card p {
+      font-size: 0.82rem;
+      color: var(--text-body);
+      line-height: 1.55;
     }
-
-    /* شريط الدعوة السفلي من البوستر */
-    .bottom-invite-card {
-      background: linear-gradient(135deg, rgba(245, 185, 66, 0.14), rgba(12, 24, 52, 0.95));
-      border: 1.5px solid var(--gold);
+    .about-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
       border-radius: 22px;
-      padding: 26px 22px;
-      text-align: center;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      padding: 28px 34px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.1fr auto 1fr;
+      align-items: center;
+      gap: 32px;
     }
-
-    .bottom-invite-card h3 {
+    .about-text h2 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      margin-bottom: 10px;
+    }
+    .about-text p {
+      font-size: 0.96rem;
+      color: var(--text-body);
+      line-height: 1.75;
+    }
+    .banner-emblem {
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      padding: 6px;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .banner-emblem img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .quote-box {
+      text-align: center;
+      padding: 10px 16px;
+    }
+    .quote-mark {
+      color: var(--gold);
+      font-size: 2.4rem;
+      font-weight: 900;
+      line-height: 1;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    .quote-title {
       font-size: 1.35rem;
       font-weight: 900;
-      color: var(--gold-bright);
-      margin-bottom: 14px;
+      color: var(--navy-dark);
+      margin-bottom: 18px;
+      line-height: 1.5;
     }
-
-    .quick-links-grid {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-
-    .q-link {
+    .contact-dark-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--navy-btn);
+      color: #ffffff;
       text-decoration: none;
-      background: rgba(6, 13, 31, 0.85);
-      border: 1px solid var(--border-gold);
-      color: var(--cream);
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 0.92rem;
       font-weight: 700;
-      transition: 0.2s;
+      font-size: 0.95rem;
+      padding: 11px 28px;
+      border-radius: 999px;
+      transition: background 0.2s, transform 0.2s;
     }
-
-    .q-link:hover {
-      background: var(--gold);
-      color: var(--bg-navy);
+    .contact-dark-btn:hover {
+      background: var(--navy-dark);
+      transform: translateY(-2px);
     }
-
-    footer {
-      margin-top: auto;
-      text-align: center;
-      padding: 20px;
-      border-top: 1px solid rgba(245, 185, 66, 0.2);
-      color: var(--muted);
-      font-size: 0.86rem;
+    @media (max-width: 1100px) {
+      .activities-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-emblem-ring { width: 210px; height: 210px; }
+      .about-banner { grid-template-columns: 1fr; text-align: center; padding: 24px 20px; }
+      .banner-emblem { margin: 0 auto; }
+    }
+    @media (max-width: 580px) {
+      .activities-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="icon-512.png" alt="شعار نادي أفق" class="brand-logo" onerror="this.src='https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=128&name=أفق'" />
+        <div class="brand-text">
+          <span class="brand-title">نادي أفق</span>
+          <span class="brand-sub">HORIZON CLUB</span>
+        </div>
+      </a>
 
-  <header>
-    <a href="index.html" class="brand">
-      <img src="icon-512.png" alt="أفق" onerror="this.style.display='none'" />
-      <span>نادي أفق</span>
-    </a>
-    <div class="nav-actions">
-      <a href="admin.html" class="nav-btn admin-link" id="adminNavBtn">🛡️ لوحة الإدارة</a>
-      <a href="members.html" class="nav-btn">👥 الأعضاء</a>
-      <a href="suggestions.html" class="nav-btn">💡 الاقتراحات</a>
-      <a href="profile.html#joinBanner" class="nav-btn primary" id="navJoinBtn" style="display:none;">🚀 طلب انضمام</a>
-      <a href="profile.html" class="nav-btn" id="profileNavBtn" style="display:none;">🪪 بطاقتي (أفق ID)</a>
-      <a href="login.html" class="nav-btn primary" id="loginNavBtn">تسجيل الدخول</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">الرئيسية</a></li>
+        <li><a href="index.html#about">عن النادي</a></li>
+        <li><a href="index.html#activities">الأنشطة</a></li>
+        <li><a href="members.html">الأعضاء</a></li>
+        <li><a href="admin.html" id="adminNavItem" class="admin-nav-link hidden">🛡️ الإدارة</a></li>
+        <li><a href="index.html#contact">تواصل معنا</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="login-pill" id="authNavBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+          <span id="authNavText">تسجيل الدخول</span>
+        </a>
+
+        <span class="nav-divider"></span>
+
+        <div class="social-icons">
+          <a href="members.html" class="social-circle" title="أعضاء النادي">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="social-circle" title="فيسبوك">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+          <a href="https://instagram.com/ofoq.club" target="_blank" rel="noopener" class="social-circle" title="إنستغرام">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+        </div>
+
+        <button class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="القائمة">☰</button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- واجهة البوستر الرئيسية -->
-    <section class="poster-hero">
-      <div class="poster-logo">
-        <img src="icon-512.png" alt="شعار نادي أفق" onerror="this.src='https://ui-avatars.com/api/?background=060d1f&color=f5b942&size=240&name=أفق'" />
-      </div>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">نادي أفق</h1>
+          <p class="hero-tagline">نتعلم .. نلعب .. نكتشف معاً</p>
+          <p class="hero-desc">نادي ترفيهي يجمع بين المعرفة والمرح، لنصنع معاً تجربة استثنائية!</p>
+          <a href="login.html" class="cta-btn">
+            <span>انضم إلينا</span>
+            <span class="cta-arrow">←</span>
+          </a>
+        </div>
 
-      <h1 class="club-title">نادي أفق</h1>
-      <div class="club-motto">نتعلم • نلعب • نكتشف معاً</div>
-
-      <h2 class="hook-headline">مليت من جو القراية؟</h2>
-      <p class="hook-sub">جيب فضولك... والباقي علينا!</p>
-
-      <div class="pillars-bar">
-        <span class="pillar-chip">✨ نتعلم بلا ملل</span>
-        <span class="pillar-chip">⏳ نستمتع بلا إضاعة وقت</span>
-        <span class="pillar-chip">🤝 نبني صداقات</span>
-      </div>
-
-      <div class="hero-cta-row">
-        <a href="profile.html#joinBanner" class="cta-btn cta-gold" id="heroJoinBtn" style="display:none;">🚀 قدّم طلب انضمامك الآن</a>
-        <a href="login.html" class="cta-btn cta-gold" id="heroLoginBtn">🔐 سجّل دخولك / انضم إلينا</a>
-        <a href="profile.html" class="cta-btn cta-gold" id="heroProfileBtn" style="display:none;">🪪 بطاقتي الرقمية (أفق ID)</a>
-        <a href="suggestions.html" class="cta-btn cta-outline">💡 صندوق الاقتراحات</a>
+        <div class="hero-emblem-wrap">
+          <span class="sparkle" style="top: 10px; right: 18%;">✦</span>
+          <span class="sparkle" style="bottom: 18px; right: 14%;">✦</span>
+          <span class="sparkle" style="top: 22px; left: 16%;">✧</span>
+          <div class="hero-emblem-ring">
+            <img src="icon-512.png" alt="شعار نادي أفق HORIZON CLUB" onerror="this.src='https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=300&name=HORIZON+CLUB'" />
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- قسم: واش نديروا في أفق؟ -->
-    <div class="section-header">
-      <h2>واش نديروا في أفق؟</h2>
-    </div>
-
-    <section class="activities-grid">
-      <div class="act-card">
-        <span class="act-num">01</span>
-        <h3>🏆 مسابقات المعرفة</h3>
-        <p>تاريخ، علوم، جغرافيا وفنون في أجواء تنافسية ممتعة.</p>
+    <section class="container" id="activities">
+      <div class="section-divider-title">
+        <h2>ماذا نقدم في أفق؟</h2>
       </div>
 
-      <div class="act-card">
-        <span class="act-num">02</span>
-        <h3>🧩 ألغاز وتحديات</h3>
-        <p>تفكير منطقي وذكاء جماعي في تحديات تجمع الفريق.</p>
-      </div>
+      <div class="activities-grid">
+        <article class="activity-card">
+          <div class="activity-icon">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1d2939" stroke-width="1.8">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" />
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="#f3e5c0" />
+              <polygon points="12 5 12.9 6.8 14.9 7.1 13.45 8.5 13.8 10.5 12 9.5 10.2 10.5 10.55 8.5 9.1 7.1 11.1 6.8 12 5" fill="#d4a644" stroke="none"/>
+            </svg>
+          </div>
+          <h3>مسابقات المعرفة</h3>
+          <p>تاريخ، علوم، جغرافيا وفنون في أجواء تنافسية ممتعة.</p>
+        </article>
 
-      <div class="act-card">
-        <span class="act-num">03</span>
-        <h3>🧪 ورشات وتجارب</h3>
-        <p>تجارب علمية آمنة ومهارات عملية وأعمال يدوية.</p>
-      </div>
+        <article class="activity-card">
+          <div class="activity-icon">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="#1d2939"/>
+              <circle cx="9.5" cy="11.5" r="1.2" fill="#fff"/><circle cx="12.5" cy="11.5" r="1.2" fill="#fff"/><circle cx="15.5" cy="11.5" r="1.2" fill="#fff"/>
+            </svg>
+          </div>
+          <h3>نقاشات حرة</h3>
+          <p>مواضيع مثيرة وظواهر علمية وأسئلة فلسفية من الحياة.</p>
+        </article>
 
-      <div class="act-card">
-        <span class="act-num">04</span>
-        <h3>💬 نقاشات حرّة</h3>
-        <p>مواضيع مثيرة وظواهر علمية وأسئلة فلسفية عن الحياة.</p>
-      </div>
+        <article class="activity-card">
+          <div class="activity-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+              <polygon points="10 6 3 19 17 19" fill="#1d2939"/><polygon points="10 6 7.5 11 10 10 12.5 11" fill="#ffffff"/>
+              <polygon points="16 10 11 19 21 19" fill="#d4a644"/>
+              <polygon points="19 4 19.6 5.4 21 6 19.6 6.6 19 8 18.4 6.6 17 6 18.4 5.4" fill="#d4a644"/>
+            </svg>
+          </div>
+          <h3>مغامرات واكتشافات</h3>
+          <p>خرجات وزيارات ثقافية وألعاب البحث عن الكنز.</p>
+        </article>
 
-      <div class="act-card">
-        <span class="act-num">05</span>
-        <h3>🧭 مغامرات واكتشافات</h3>
-        <p>خرجات وزيارات ثقافية وألعاب البحث عن الكنز.</p>
-      </div>
+        <article class="activity-card">
+          <div class="activity-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="7" width="20" height="11" rx="5.5" fill="#1d2939"/>
+              <path d="M8 10.5v4M6 12.5h4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="15.5" cy="11.5" r="1.1" fill="#d4a644"/><circle cx="17.5" cy="13.5" r="1.1" fill="#ffffff"/>
+            </svg>
+          </div>
+          <h3>ألعاب وتعارف</h3>
+          <p>تمثيل أدوار ومسابقات خفيفة تكسر الجليد بين الأعضاء.</p>
+        </article>
 
-      <div class="act-card">
-        <span class="act-num">06</span>
-        <h3>🎭 ألعاب وتعارف</h3>
-        <p>تمثيل أدوار ومسابقات خفيفة تكسر الجليد بين الأعضاء.</p>
+        <article class="activity-card">
+          <div class="activity-icon">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1d2939" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6"/><path d="M10 3v5.5L5.2 17.6A2 2 0 0 0 7 20.5h10a2 2 0 0 0 1.8-2.9L14 8.5V3"/>
+              <path d="M7.5 15h9" stroke="#d4a644" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>ورشات وتجارب</h3>
+          <p>تجارب علمية آمنة ومهارات عملية وأعمال يدوية.</p>
+        </article>
+
+        <article class="activity-card">
+          <div class="activity-icon">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="#d4a644">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <h3>ألغاز وتحديات</h3>
+          <p>تفكير منطقي وذكاء جماعي في تحديات تجمع الفريق.</p>
+        </article>
       </div>
     </section>
 
-    <!-- الدعوة الختامية -->
-    <section class="bottom-invite-card">
-      <h3>بلا خبرة بلا تعقيد... جيب فضولك وحماسك برك ✨</h3>
-      <p style="color:var(--muted); font-size:0.95rem;">تعرّف على أعضاء النادي، شاركنا أفكارك، أو احصل على بطاقتك الرقمية الخاصة.</p>
-      <div class="quick-links-grid">
-        <a href="members.html" class="q-link">👥 أعضاء نادي أفق (<span id="membersCountStat">...</span>)</a>
-        <a href="suggestions.html" class="q-link">💡 أرسل اقتراحاً للإدارة</a>
-        <a href="profile.html" class="q-link">🪪 بطاقة أفق ID</a>
+    <section class="container" id="about">
+      <div class="about-banner">
+        <div class="about-text">
+          <h2>عن النادي</h2>
+          <p>
+            نادي أفق هو فضاء شبابي يجمع بين التسلية والتعلم، حيث نكتشف مهارات جديدة، نكوّن صداقات، ونستمتع بوقتنا في أجواء ملهمة وتفاعلية.
+          </p>
+        </div>
+
+        <div class="banner-emblem">
+          <img src="icon-512.png" alt="شعار نادي أفق" onerror="this.src='https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=200&name=أفق'" />
+        </div>
+
+        <div class="quote-box">
+          <p class="quote-title">
+            <span class="quote-mark">”</span>
+            بلا خبرة، بلا تعقيد...<br />
+            جيب فضولك وحماسك برك!
+          </p>
+          <a href="#contact" class="contact-dark-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            تواصل معنا
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>✨ نادي أفق — نتعلم • نلعب • نكتشف معاً © 2026</footer>
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d2939" stroke-width="2">
+          <polyline points="3 17 9 11 13 15 21 7"/>
+          <polyline points="14 7 21 7 21 14"/>
+        </svg>
+        <span>جميع الحقوق محفوظة © نادي أفق 2027</span>
+      </div>
+
+      <div class="footer-contacts">
+        <a href="https://instagram.com/ofoq.club" target="_blank" rel="noopener" class="footer-item" dir="ltr">
+          <span class="footer-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+          </span>
+          <span>@ofoq.club</span>
+        </a>
+
+        <span class="footer-sep"></span>
+
+        <a href="mailto:contact@club-ofoq.vercel.app" class="footer-item" dir="ltr">
+          <span class="footer-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </span>
+          <span>contact@club-ofoq.vercel.app</span>
+        </a>
+
+        <span class="footer-sep"></span>
+
+        <span class="footer-item">
+          <span class="footer-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          </span>
+          <span>خميس مليانة</span>
+        </span>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const SUPABASE_URL = 'https://sichzcohndhpqafwrili.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au';
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const SUPABASE_URL = "https://sichzcohndhpqafwrili.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    async function initHome() {
-      const { count } = await supabaseClient
-        .from('members')
-        .select('*', { count: 'exact', head: true })
-        .eq('status', 'approved');
+    const ADMIN_EMAILS = ["aminerahene@gmail.com"];
 
-      document.getElementById('membersCountStat').textContent = count !== null ? count : '✨';
-
-      const { data: { user } } = await supabaseClient.auth.getUser();
-      if (!user) return;
-
-      document.getElementById('loginNavBtn').style.display = 'none';
-      document.getElementById('heroLoginBtn').style.display = 'none';
-      document.getElementById('profileNavBtn').style.display = 'inline-block';
-      document.getElementById('heroProfileBtn').style.display = 'inline-block';
-
-      const { data: member } = await supabaseClient
-        .from('members')
-        .select('is_admin, status')
-        .eq('id', user.id)
-        .single();
-
-      if (member) {
-        if (member.is_admin === true) {
-          document.getElementById('adminNavBtn').style.display = 'inline-block';
-        }
-        if (member.status !== 'approved') {
-          document.getElementById('navJoinBtn').style.display = 'inline-block';
-          document.getElementById('heroJoinBtn').style.display = 'inline-block';
-          if (member.status === 'pending') {
-            document.getElementById('navJoinBtn').textContent = '⏳ طلبك قيد المراجعة';
-            document.getElementById('heroJoinBtn').textContent = '⏳ طلب انضمامك قيد المراجعة';
-          }
-        }
-      } else {
-        document.getElementById('navJoinBtn').style.display = 'inline-block';
-        document.getElementById('heroJoinBtn').style.display = 'inline-block';
-      }
+    function isUserAdmin(user, memberRecord) {
+      if (!user) return false;
+      if (ADMIN_EMAILS.includes((user.email || "").toLowerCase())) return true;
+      const role = (memberRecord?.role || "").toLowerCase();
+      return role === "admin" || role === "مدير" || role === "إدارة" || memberRecord?.is_admin === true;
     }
 
-    initHome();
+    async function syncNavAuth() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      const btn = document.getElementById("authNavBtn");
+      const txt = document.getElementById("authNavText");
+      const adminNav = document.getElementById("adminNavItem");
+
+      if (session?.user) {
+        if (btn && txt) {
+          btn.href = "profile.html";
+          txt.textContent = "حسابي";
+        }
+        const { data: member } = await supabaseClient
+          .from("members")
+          .select("*")
+          .eq("id", session.user.id)
+          .maybeSingle();
+
+        if (isUserAdmin(session.user, member) && adminNav) {
+          adminNav.classList.remove("hidden");
+        }
+        return { session, member };
+      }
+      return { session: null, member: null };
+    }
+    const navReady = syncNavAuth();
   </script>
 </body>
 </html>
