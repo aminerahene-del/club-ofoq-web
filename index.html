@@ -9,12 +9,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function() {
+      if (localStorage.getItem('ofoq_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
   <title>نادي أفق - HORIZON CLUB</title>
   <style>
     :root {
       --bg-page: #f5f6f8;
       --bg-card: #ffffff;
       --bg-soft: #f8f9fa;
+      --nav-bg: rgba(255, 255, 255, 0.95);
       --navy-dark: #1d2939;
       --navy-btn: #253447;
       --text-body: #475467;
@@ -24,6 +32,40 @@
       --border-subtle: #e4e7ec;
       --shadow-sm: 0 2px 10px rgba(16, 24, 40, 0.04);
       --shadow-md: 0 10px 25px rgba(16, 24, 40, 0.06);
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #b91c1c;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --success-text: #15803d;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #b45309;
+    }
+
+    html.dark {
+      --bg-page: #0b1120;
+      --bg-card: #131c31;
+      --bg-soft: #1b2640;
+      --nav-bg: rgba(19, 28, 49, 0.95);
+      --navy-dark: #f1f5f9;
+      --navy-btn: #263554;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --gold: #e2b857;
+      --gold-light: #f0cc75;
+      --border-subtle: #24324d;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+      --danger-bg: rgba(185, 28, 28, 0.16);
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --danger-text: #fca5a5;
+      --success-bg: rgba(21, 128, 61, 0.16);
+      --success-border: rgba(74, 222, 128, 0.35);
+      --success-text: #86efac;
+      --warn-bg: rgba(180, 83, 9, 0.18);
+      --warn-border: rgba(251, 191, 36, 0.35);
+      --warn-text: #fcd34d;
     }
 
     * {
@@ -43,6 +85,7 @@
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     main { flex: 1; }
@@ -54,7 +97,7 @@
     }
 
     .navbar {
-      background: rgba(255, 255, 255, 0.95);
+      background: var(--nav-bg);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-subtle);
       position: sticky;
@@ -67,7 +110,7 @@
       align-items: center;
       justify-content: space-between;
       height: 76px;
-      gap: 16px;
+      gap: 14px;
     }
 
     .brand {
@@ -109,7 +152,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       list-style: none;
     }
 
@@ -131,7 +174,7 @@
 
     .admin-nav-link {
       background: rgba(212, 166, 68, 0.16);
-      color: #8c6211 !important;
+      color: var(--gold) !important;
       padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid rgba(212, 166, 68, 0.4);
@@ -141,12 +184,32 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .theme-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-soft);
+      color: var(--navy-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.2s;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
     }
 
     .login-pill {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: var(--navy-dark);
+      color: #1d2939;
       text-decoration: none;
       font-weight: 800;
       font-size: 0.88rem;
@@ -183,7 +246,7 @@
       height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border-subtle);
-      background: #fff;
+      background: var(--bg-card);
       color: var(--navy-dark);
       display: inline-flex;
       align-items: center;
@@ -200,17 +263,17 @@
 
     .mobile-menu-btn {
       display: none;
-      background: none;
+      background: var(--bg-soft);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 7px 12px;
       font-size: 1.2rem;
       cursor: pointer;
       color: var(--navy-dark);
     }
 
     .footer {
-      background: #ffffff;
+      background: var(--bg-card);
       border-top: 1px solid var(--border-subtle);
       padding: 18px 0;
       font-size: 0.88rem;
@@ -255,7 +318,7 @@
       height: 28px;
       border-radius: 7px;
       background: rgba(212, 166, 68, 0.16);
-      color: #b58524;
+      color: var(--gold);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -269,7 +332,7 @@
 
     .hidden { display: none !important; }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1020px) {
       .nav-links, .social-icons, .nav-divider { display: none; }
       .nav-links.open {
         display: flex;
@@ -278,7 +341,7 @@
         top: 76px;
         right: 0;
         left: 0;
-        background: #ffffff;
+        background: var(--bg-card);
         padding: 20px;
         border-bottom: 1px solid var(--border-subtle);
         box-shadow: var(--shadow-md);
@@ -295,7 +358,7 @@
       position: relative;
       background:
         radial-gradient(circle at 20% 30%, rgba(212, 166, 68, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 80% 70%, rgba(37, 52, 71, 0.05) 0%, transparent 45%);
+        radial-gradient(circle at 80% 70%, rgba(37, 52, 71, 0.08) 0%, transparent 45%);
     }
     .hero-grid {
       display: grid;
@@ -323,12 +386,18 @@
       color: var(--navy-dark);
       margin-bottom: 26px;
     }
+    .hero-cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
     .cta-btn {
       display: inline-flex;
       align-items: center;
       gap: 12px;
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: var(--navy-dark);
+      color: #1d2939;
       text-decoration: none;
       font-weight: 800;
       font-size: 1.05rem;
@@ -341,11 +410,30 @@
       transform: translateY(-2px);
       box-shadow: 0 12px 24px rgba(212, 166, 68, 0.4);
     }
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      color: var(--navy-dark);
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 11px 24px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .cta-secondary:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
     .cta-arrow {
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: var(--navy-dark);
+      background: #1d2939;
       color: #fff;
       display: inline-flex;
       align-items: center;
@@ -363,7 +451,7 @@
       height: 270px;
       border-radius: 50%;
       padding: 10px;
-      background: #fff;
+      background: var(--bg-card);
       border: 3px solid var(--gold);
       box-shadow: var(--shadow-md);
       display: flex;
@@ -395,7 +483,7 @@
       content: "";
       height: 1.5px;
       width: 90px;
-      background: #cfd5df;
+      background: var(--border-subtle);
     }
     .section-divider-title h2 {
       font-size: 1.65rem;
@@ -429,6 +517,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      color: var(--navy-dark);
     }
     .activity-card h3 {
       font-size: 1.02rem;
@@ -469,7 +558,7 @@
       border-radius: 50%;
       border: 3px solid var(--gold);
       padding: 6px;
-      background: #fff;
+      background: var(--bg-card);
       box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
@@ -514,7 +603,7 @@
       transition: background 0.2s, transform 0.2s;
     }
     .contact-dark-btn:hover {
-      background: var(--navy-dark);
+      opacity: 0.92;
       transform: translateY(-2px);
     }
     @media (max-width: 1100px) {
@@ -547,11 +636,14 @@
         <li><a href="index.html#about">عن النادي</a></li>
         <li><a href="index.html#activities">الأنشطة</a></li>
         <li><a href="members.html">الأعضاء</a></li>
+        <li><a href="suggestions.html">💡 الاقتراحات</a></li>
         <li><a href="admin.html" id="adminNavItem" class="admin-nav-link hidden">🛡️ الإدارة</a></li>
         <li><a href="index.html#contact">تواصل معنا</a></li>
       </ul>
 
       <div class="nav-actions">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleDarkMode()" title="تبديل الوضع الليلي / النهاري">🌙</button>
+
         <a href="login.html" class="login-pill" id="authNavBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
           <span id="authNavText">تسجيل الدخول</span>
@@ -583,10 +675,15 @@
           <h1 class="hero-title">نادي أفق</h1>
           <p class="hero-tagline">نتعلم .. نلعب .. نكتشف معاً</p>
           <p class="hero-desc">نادي ترفيهي يجمع بين المعرفة والمرح، لنصنع معاً تجربة استثنائية!</p>
-          <a href="login.html" class="cta-btn">
-            <span>انضم إلينا</span>
-            <span class="cta-arrow">←</span>
-          </a>
+          <div class="hero-cta-row">
+            <a href="login.html" class="cta-btn">
+              <span>انضم إلينا</span>
+              <span class="cta-arrow">←</span>
+            </a>
+            <a href="suggestions.html" class="cta-secondary">
+              <span>💡 شاركنا اقتراحك</span>
+            </a>
+          </div>
         </div>
 
         <div class="hero-emblem-wrap">
@@ -608,11 +705,11 @@
       <div class="activities-grid">
         <article class="activity-card">
           <div class="activity-icon">
-            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1d2939" stroke-width="1.8">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" />
               <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
               <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
-              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="#f3e5c0" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="rgba(212,166,68,0.22)" />
               <polygon points="12 5 12.9 6.8 14.9 7.1 13.45 8.5 13.8 10.5 12 9.5 10.2 10.5 10.55 8.5 9.1 7.1 11.1 6.8 12 5" fill="#d4a644" stroke="none"/>
             </svg>
           </div>
@@ -623,8 +720,8 @@
         <article class="activity-card">
           <div class="activity-icon">
             <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="#1d2939"/>
-              <circle cx="9.5" cy="11.5" r="1.2" fill="#fff"/><circle cx="12.5" cy="11.5" r="1.2" fill="#fff"/><circle cx="15.5" cy="11.5" r="1.2" fill="#fff"/>
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="currentColor"/>
+              <circle cx="9.5" cy="11.5" r="1.2" fill="#d4a644"/><circle cx="12.5" cy="11.5" r="1.2" fill="#d4a644"/><circle cx="15.5" cy="11.5" r="1.2" fill="#d4a644"/>
             </svg>
           </div>
           <h3>نقاشات حرة</h3>
@@ -634,7 +731,7 @@
         <article class="activity-card">
           <div class="activity-icon">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-              <polygon points="10 6 3 19 17 19" fill="#1d2939"/><polygon points="10 6 7.5 11 10 10 12.5 11" fill="#ffffff"/>
+              <polygon points="10 6 3 19 17 19" fill="currentColor"/><polygon points="10 6 7.5 11 10 10 12.5 11" fill="#94a3b8"/>
               <polygon points="16 10 11 19 21 19" fill="#d4a644"/>
               <polygon points="19 4 19.6 5.4 21 6 19.6 6.6 19 8 18.4 6.6 17 6 18.4 5.4" fill="#d4a644"/>
             </svg>
@@ -646,9 +743,9 @@
         <article class="activity-card">
           <div class="activity-icon">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-              <rect x="2" y="7" width="20" height="11" rx="5.5" fill="#1d2939"/>
-              <path d="M8 10.5v4M6 12.5h4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
-              <circle cx="15.5" cy="11.5" r="1.1" fill="#d4a644"/><circle cx="17.5" cy="13.5" r="1.1" fill="#ffffff"/>
+              <rect x="2" y="7" width="20" height="11" rx="5.5" fill="currentColor"/>
+              <path d="M8 10.5v4M6 12.5h4" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="15.5" cy="11.5" r="1.1" fill="#d4a644"/><circle cx="17.5" cy="13.5" r="1.1" fill="#94a3b8"/>
             </svg>
           </div>
           <h3>ألعاب وتعارف</h3>
@@ -657,7 +754,7 @@
 
         <article class="activity-card">
           <div class="activity-icon">
-            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1d2939" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 3h6"/><path d="M10 3v5.5L5.2 17.6A2 2 0 0 0 7 20.5h10a2 2 0 0 0 1.8-2.9L14 8.5V3"/>
               <path d="M7.5 15h9" stroke="#d4a644" stroke-width="2"/>
             </svg>
@@ -709,7 +806,7 @@
   <footer class="footer" id="contact">
     <div class="container footer-inner">
       <div class="footer-copy">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d2939" stroke-width="2">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <polyline points="3 17 9 11 13 15 21 7"/>
           <polyline points="14 7 21 7 21 14"/>
         </svg>
@@ -746,6 +843,20 @@
   </footer>
 
   <script>
+    function updateThemeBtnIcon() {
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) {
+        btn.textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
+      }
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("ofoq_theme", isDark ? "dark" : "light");
+      updateThemeBtnIcon();
+    }
+    updateThemeBtnIcon();
+
     const SUPABASE_URL = "https://sichzcohndhpqafwrili.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
