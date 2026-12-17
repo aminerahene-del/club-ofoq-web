@@ -108,6 +108,8 @@
     .admin-wrap { padding: 34px 20px; max-width: 1180px; margin: 0 auto; }
     .admin-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
     .admin-header h1 { font-size: 1.85rem; font-weight: 900; color: var(--navy-dark); }
+    .founder-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(124, 58, 237, 0.14); color: var(--purple); border: 1px solid rgba(124, 58, 237, 0.35); padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 900; margin-right: 8px; }
+    .readonly-note { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); border-radius: 12px; padding: 10px 16px; font-size: 0.88rem; font-weight: 800; margin-bottom: 14px; }
     .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 26px; }
     .stat-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-right: 4px solid var(--gold); border-radius: 16px; padding: 18px; box-shadow: var(--shadow-sm); }
     .stat-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; }
@@ -138,6 +140,16 @@
       font-size: 0.86rem;
     }
     .role-input:focus { border-color: var(--gold); outline: none; }
+    .role-pill-text {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-subtle);
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--navy-dark);
+    }
     .admin-star {
       color: #f59e0b;
       font-size: 1rem;
@@ -234,7 +246,7 @@
     <div id="adminContent" class="admin-wrap hidden">
       <div class="admin-header">
         <div>
-          <h1>🛡️ لوحة تحكم إدارة نادي أفق</h1>
+          <h1>🛡️ لوحة تحكم إدارة نادي أفق <span id="founderBadge" class="founder-badge hidden">👑 مؤسس</span></h1>
           <p style="color:var(--text-body);font-weight:700;">إدارة الأعضاء، ترقية الأدمنز، تعديل أسماء الرتب، ومراجعة الاقتراحات</p>
         </div>
         <a href="profile.html" class="login-pill">العودة إلى ملفي الشخصي</a>
@@ -257,6 +269,7 @@
       </div>
 
       <div id="panelMembers" class="table-card hidden">
+        <div id="founderOnlyNotice" class="readonly-note hidden">🔒 عرض فقط: تعديل أسماء الرتب ومنح أو سحب صلاحية الأدمن متاح للمؤسس (<code>is_founder</code>) فقط.</div>
         <table>
           <thead>
             <tr>
@@ -307,8 +320,11 @@
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const ADMIN_EMAILS = ["aminerahene@gmail.com"];
+    let currentUserIsFounder = false;
+
     function isUserAdmin(user, memberRecord) {
       if (!user) return false;
+      if (memberRecord?.is_founder === true) return true;
       if (ADMIN_EMAILS.includes((user.email || "").toLowerCase())) return true;
       const role = (memberRecord?.role || "").toLowerCase();
       return role === "admin" || role === "مدير" || role === "إدارة" || memberRecord?.is_admin === true;
@@ -354,6 +370,14 @@
         setTimeout(() => { window.location.href = "index.html"; }, 1800);
         return;
       }
+
+      currentUserIsFounder = member?.is_founder === true;
+      if (currentUserIsFounder) {
+        document.getElementById("founderBadge").classList.remove("hidden");
+      } else {
+        document.getElementById("founderOnlyNotice").classList.remove("hidden");
+      }
+
       loadingEl.classList.add("hidden");
       document.getElementById("adminContent").classList.remove("hidden");
       loadAdminMembers();
@@ -424,8 +448,24 @@
       tbody.innerHTML = list.map(m => {
         const avatar = m.avatar_url || `https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=100&name=${encodeURIComponent(m.full_name || "عضو")}`;
         const currentRole = m.role || "عضو";
-        const isAdm = m.is_admin === true || ADMIN_EMAILS.includes((m.email || "").toLowerCase()) || currentRole === "إدارة" || currentRole === "مدير" || currentRole.toLowerCase() === "admin";
+        const isAdm = m.is_admin === true || m.is_founder === true || ADMIN_EMAILS.includes((m.email || "").toLowerCase()) || currentRole === "إدارة" || currentRole === "مدير" || currentRole.toLowerCase() === "admin";
         const nameClass = isLeaderRole(currentRole) ? "name-leader" : "";
+
+        const roleCell = currentUserIsFounder
+          ? `<input type="text" id="role-${m.id}" class="role-input" value="${escapeHtml(currentRole)}" placeholder="مثال: رئيس النادي" />`
+          : `<span class="role-pill-text ${nameClass}">${escapeHtml(currentRole)}</span>`;
+
+        const adminCell = currentUserIsFounder
+          ? `<label class="admin-check-label">
+               <input type="checkbox" id="adm-${m.id}" ${isAdm ? "checked" : ""} />
+               <span>${isAdm ? "⭐ أدمن" : "عادي"}</span>
+             </label>`
+          : `<span style="font-weight:800;font-size:0.86rem;">${isAdm ? "⭐ أدمن" : "عادي"}</span>`;
+
+        const saveBtn = currentUserIsFounder
+          ? `<button class="save-row-btn" onclick="saveMemberRole('${m.id}')">💾 حفظ</button>`
+          : ``;
+
         return `
           <tr>
             <td>
@@ -436,17 +476,10 @@
             </td>
             <td dir="ltr">${escapeHtml(m.email || "—")}</td>
             <td>${m.telegram_chat_id ? '<span class="tg-linked">✅ مربوط</span>' : '<span class="tg-unlinked">غير مربوط</span>'}</td>
+            <td>${roleCell}</td>
+            <td>${adminCell}</td>
             <td>
-              <input type="text" id="role-${m.id}" class="role-input" value="${escapeHtml(currentRole)}" placeholder="مثال: رئيس النادي" />
-            </td>
-            <td>
-              <label class="admin-check-label">
-                <input type="checkbox" id="adm-${m.id}" ${isAdm ? "checked" : ""} />
-                <span>${isAdm ? "⭐ أدمن" : "عادي"}</span>
-              </label>
-            </td>
-            <td>
-              <button class="save-row-btn" onclick="saveMemberRole('${m.id}')">💾 حفظ</button>
+              ${saveBtn}
               <button class="del-btn" onclick="deleteMember('${m.id}', '${escapeHtml(m.full_name || "").replace(/'/g, "")}')">حذف</button>
             </td>
           </tr>`;
@@ -454,6 +487,10 @@
     }
 
     async function saveMemberRole(memberId) {
+      if (!currentUserIsFounder) {
+        alert("⛔ هذه الصلاحية مخصصة للمؤسس فقط.");
+        return;
+      }
       const newRole = document.getElementById(`role-${memberId}`).value.trim() || "عضو";
       const isAdm = document.getElementById(`adm-${memberId}`).checked;
       const { error } = await supabaseClient
