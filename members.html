@@ -16,7 +16,7 @@
       }
     })();
   </script>
-  <title>نادي أفق - أعضاء النادي</title>
+  <title>نادي أفق - قائمة الأعضاء</title>
   <style>
     :root {
       --bg-page: #f5f6f8;
@@ -29,20 +29,11 @@
       --text-muted: #667085;
       --gold: #d4a644;
       --gold-light: #e2b857;
+      --purple: #7c3aed;
       --border-subtle: #e4e7ec;
       --shadow-sm: 0 2px 10px rgba(16, 24, 40, 0.04);
       --shadow-md: 0 10px 25px rgba(16, 24, 40, 0.06);
-      --danger-bg: #fef2f2;
-      --danger-border: #fecaca;
-      --danger-text: #b91c1c;
-      --success-bg: #f0fdf4;
-      --success-border: #bbf7d0;
-      --success-text: #15803d;
-      --warn-bg: #fffbeb;
-      --warn-border: #fde68a;
-      --warn-text: #b45309;
     }
-
     html.dark {
       --bg-page: #0b1120;
       --bg-card: #131c31;
@@ -54,324 +45,54 @@
       --text-muted: #94a3b8;
       --gold: #e2b857;
       --gold-light: #f0cc75;
+      --purple: #a78bfa;
       --border-subtle: #24324d;
       --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
       --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
-      --danger-bg: rgba(185, 28, 28, 0.16);
-      --danger-border: rgba(248, 113, 113, 0.35);
-      --danger-text: #fca5a5;
-      --success-bg: rgba(21, 128, 61, 0.16);
-      --success-border: rgba(74, 222, 128, 0.35);
-      --success-text: #86efac;
-      --warn-bg: rgba(180, 83, 9, 0.18);
-      --warn-border: rgba(251, 191, 36, 0.35);
-      --warn-text: #fcd34d;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     html { scroll-behavior: smooth; }
-
-    body {
-      background-color: var(--bg-page);
-      color: var(--navy-dark);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
+    body { background-color: var(--bg-page); color: var(--navy-dark); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; transition: background-color 0.25s ease, color 0.25s ease; }
     main { flex: 1; }
-
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .navbar {
-      background: var(--nav-bg);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-subtle);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 76px;
-      gap: 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--navy-dark);
-    }
-
-    .brand-logo {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      background: #fff;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .brand-title {
-      font-size: 1.3rem;
-      font-weight: 900;
-      color: var(--navy-dark);
-    }
-
-    .brand-sub {
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--navy-dark);
-      font-weight: 700;
-      font-size: 0.93rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--gold);
-    }
-
-    .admin-nav-link {
-      background: rgba(212, 166, 68, 0.16);
-      color: var(--gold) !important;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(212, 166, 68, 0.4);
-      font-weight: 800 !important;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .theme-toggle-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-soft);
-      color: var(--navy-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1.1rem;
-      transition: all 0.2s;
-    }
-
-    .theme-toggle-btn:hover {
-      border-color: var(--gold);
-      transform: translateY(-1px);
-    }
-
-    .login-pill {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #1d2939;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.88rem;
-      padding: 8px 18px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(212, 166, 68, 0.25);
-      transition: transform 0.2s, box-shadow 0.2s;
-      border: none;
-      cursor: pointer;
-    }
-
-    .login-pill:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(212, 166, 68, 0.35);
-    }
-
-    .nav-divider {
-      width: 1px;
-      height: 24px;
-      background: var(--border-subtle);
-    }
-
-    .social-icons {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .social-circle {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      color: var(--navy-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-
-    .social-circle:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-      transform: translateY(-2px);
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      background: var(--bg-soft);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 1.2rem;
-      cursor: pointer;
-      color: var(--navy-dark);
-    }
-
-    .footer {
-      background: var(--bg-card);
-      border-top: 1px solid var(--border-subtle);
-      padding: 18px 0;
-      font-size: 0.88rem;
-      color: var(--text-body);
-      margin-top: 48px;
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-copy {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      color: var(--navy-dark);
-    }
-
-    .footer-contacts {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .footer-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: var(--navy-dark);
-      font-weight: 700;
-    }
-
-    .footer-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      background: rgba(212, 166, 68, 0.16);
-      color: var(--gold);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .footer-sep {
-      width: 1px;
-      height: 18px;
-      background: var(--border-subtle);
-    }
-
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+    .navbar { background: var(--nav-bg); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-subtle); position: sticky; top: 0; z-index: 100; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy-dark); }
+    .brand-logo { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #fff; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-title { font-size: 1.3rem; font-weight: 900; color: var(--navy-dark); }
+    .brand-sub { font-size: 0.65rem; font-weight: 800; letter-spacing: 1px; color: var(--text-muted); }
+    .nav-links { display: flex; align-items: center; gap: 18px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--navy-dark); font-weight: 700; font-size: 0.93rem; display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .admin-nav-link { background: rgba(212, 166, 68, 0.16); color: var(--gold) !important; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(212, 166, 68, 0.4); font-weight: 800 !important; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .theme-toggle-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border-subtle); background: var(--bg-soft); color: var(--navy-dark); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.1rem; transition: all 0.2s; }
+    .theme-toggle-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .login-pill { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #1d2939; text-decoration: none; font-weight: 800; font-size: 0.88rem; padding: 8px 18px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(212, 166, 68, 0.25); transition: transform 0.2s, box-shadow 0.2s; border: none; cursor: pointer; }
+    .login-pill:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(212, 166, 68, 0.35); }
+    .nav-divider { width: 1px; height: 24px; background: var(--border-subtle); }
+    .social-icons { display: flex; align-items: center; gap: 8px; }
+    .social-circle { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--navy-dark); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.2s; }
+    .social-circle:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .mobile-menu-btn { display: none; background: var(--bg-soft); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 7px 12px; font-size: 1.2rem; cursor: pointer; color: var(--navy-dark); }
+    .footer { background: var(--bg-card); border-top: 1px solid var(--border-subtle); padding: 18px 0; font-size: 0.88rem; color: var(--text-body); margin-top: 48px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-copy { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy-dark); }
+    .footer-contacts { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .footer-item { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--navy-dark); font-weight: 700; }
+    .footer-badge { width: 28px; height: 28px; border-radius: 7px; background: rgba(212, 166, 68, 0.16); color: var(--gold); display: inline-flex; align-items: center; justify-content: center; }
+    .footer-sep { width: 1px; height: 18px; background: var(--border-subtle); }
     .hidden { display: none !important; }
+    @media (max-width: 1020px) { .nav-links, .social-icons, .nav-divider { display: none; } .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 76px; right: 0; left: 0; background: var(--bg-card); padding: 20px; border-bottom: 1px solid var(--border-subtle); box-shadow: var(--shadow-md); } .mobile-menu-btn { display: inline-flex; } }
+    @media (max-width: 580px) { .footer-inner { flex-direction: column; text-align: center; } .footer-sep { display: none; } }
 
-    @media (max-width: 1020px) {
-      .nav-links, .social-icons, .nav-divider { display: none; }
-      .nav-links.open {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 76px;
-        right: 0;
-        left: 0;
-        background: var(--bg-card);
-        padding: 20px;
-        border-bottom: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-md);
-      }
-      .mobile-menu-btn { display: inline-flex; }
-    }
+    .page-header { text-align: center; padding: 40px 20px 24px; }
+    .page-header h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 900; color: var(--navy-dark); margin-bottom: 8px; }
+    .page-header p { color: var(--text-body); font-weight: 700; font-size: 1rem; }
 
-    @media (max-width: 580px) {
-      .footer-inner { flex-direction: column; text-align: center; }
-      .footer-sep { display: none; }
-    }
-    .page-header {
-      text-align: center;
-      padding: 40px 20px 24px;
-    }
-    .page-header h1 {
-      font-size: 2.1rem;
-      font-weight: 900;
-      color: var(--navy-dark);
-      margin-bottom: 6px;
-    }
-    .page-header p {
-      color: var(--text-body);
-      font-weight: 700;
-    }
-    .search-bar {
-      max-width: 440px;
-      margin: 18px auto 28px;
-    }
-    .search-bar input {
+    .search-bar-wrap { max-width: 480px; margin: 0 auto 30px; padding: 0 16px; }
+    .search-input {
       width: 100%;
       padding: 12px 18px;
       border-radius: 999px;
@@ -379,59 +100,69 @@
       background: var(--bg-card);
       color: var(--navy-dark);
       font-size: 0.95rem;
+      font-weight: 700;
       box-shadow: var(--shadow-sm);
       outline: none;
+      transition: border-color 0.2s;
     }
-    .search-bar input:focus { border-color: var(--gold); }
+    .search-input:focus { border-color: var(--gold); }
+
     .members-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 20px;
+      padding-bottom: 24px;
     }
     .member-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 20px;
-      padding: 24px 16px;
+      padding: 24px 18px;
       text-align: center;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.2s, border-color 0.2s;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
-    .member-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-    }
+    .member-card:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: var(--shadow-md); }
+    .member-card.leader-card { border-color: rgba(124, 58, 237, 0.35); }
     .member-avatar {
-      width: 82px;
-      height: 82px;
+      width: 86px;
+      height: 86px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2.5px solid var(--gold);
-      margin: 0 auto 12px;
-      background: var(--bg-card);
+      border: 3px solid var(--gold);
+      margin-bottom: 12px;
+      background: var(--bg-soft);
     }
-    .member-card h3 {
-      font-size: 1.08rem;
-      font-weight: 900;
-      color: var(--navy-dark);
-      margin-bottom: 6px;
-    }
-    .role-pill {
-      display: inline-block;
-      background: rgba(212, 166, 68, 0.16);
-      color: var(--gold);
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 3px 12px;
+    .member-card.leader-card .member-avatar { border-color: var(--purple); }
+    .member-name { font-size: 1.08rem; font-weight: 900; color: var(--navy-dark); margin-bottom: 6px; }
+
+    /* Purple styling for رئيس النادي & نائب الرئيس */
+    .name-leader { color: var(--purple) !important; }
+    .admin-star { color: #f59e0b; font-size: 1rem; margin-right: 4px; }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 14px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: var(--bg-soft);
+      color: var(--text-body);
+      border: 1px solid var(--border-subtle);
     }
-    .member-bio {
-      font-size: 0.83rem;
-      color: var(--text-muted);
+    .role-badge.leader-badge {
+      background: rgba(124, 58, 237, 0.12);
+      color: var(--purple);
+      border-color: rgba(124, 58, 237, 0.35);
     }
-    @media (max-width: 960px) { .members-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 680px) { .members-grid { grid-template-columns: repeat(2, 1fr); } }
+    .role-badge.admin-badge {
+      background: rgba(212, 166, 68, 0.15);
+      color: var(--gold);
+      border-color: rgba(212, 166, 68, 0.4);
+    }
+    .empty-msg { text-align: center; padding: 50px 20px; color: var(--text-muted); font-weight: 800; grid-column: 1 / -1; }
   </style>
 </head>
 <body>
@@ -457,26 +188,16 @@
 
       <div class="nav-actions">
         <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleDarkMode()" title="تبديل الوضع الليلي / النهاري">🌙</button>
-
         <a href="login.html" class="login-pill" id="authNavBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
           <span id="authNavText">تسجيل الدخول</span>
         </a>
-
         <span class="nav-divider"></span>
-
         <div class="social-icons">
-          <a href="members.html" class="social-circle" title="أعضاء النادي">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-          </a>
-          <a href="https://facebook.com" target="_blank" rel="noopener" class="social-circle" title="فيسبوك">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
-          </a>
-          <a href="https://instagram.com/ofoq.club" target="_blank" rel="noopener" class="social-circle" title="إنستغرام">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          </a>
+          <a href="members.html" class="social-circle" title="أعضاء النادي"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="social-circle" title="فيسبوك"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+          <a href="https://instagram.com/ofoq.club" target="_blank" rel="noopener" class="social-circle" title="إنستغرام"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
         </div>
-
         <button class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="القائمة">☰</button>
       </div>
     </div>
@@ -484,53 +205,31 @@
 
   <main class="container">
     <div class="page-header">
-      <h1>عائلة نادي أفق</h1>
-      <p>تعرّف على الأعضاء المبدعين والمشاركين في أنشطة النادي</p>
-      <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="🔍 ابحث عن عضو بالاسم..." oninput="filterMembers()" />
-      </div>
+      <h1>👥 أعضاء نادي أفق</h1>
+      <p>تعرف على عائلة النادي والرتب الإدارية والأعضاء النشطين</p>
     </div>
 
-    <div class="members-grid" id="membersGrid">
-      <p style="grid-column:1/-1;text-align:center;color:var(--text-muted);">جاري تحميل قائمة الأعضاء...</p>
+    <div class="search-bar-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 ابحث باسم العضو أو الرتبة..." oninput="renderMembers()" />
+    </div>
+
+    <div id="membersGrid" class="members-grid">
+      <div class="empty-msg">⏳ جاري تحميل قائمة الأعضاء...</div>
     </div>
   </main>
 
   <footer class="footer" id="contact">
     <div class="container footer-inner">
       <div class="footer-copy">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polyline points="3 17 9 11 13 15 21 7"/>
-          <polyline points="14 7 21 7 21 14"/>
-        </svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>
         <span>جميع الحقوق محفوظة © نادي أفق 2027</span>
       </div>
-
       <div class="footer-contacts">
-        <a href="https://instagram.com/ofoq.club" target="_blank" rel="noopener" class="footer-item" dir="ltr">
-          <span class="footer-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
-          </span>
-          <span>@ofoq.club</span>
-        </a>
-
+        <a href="https://instagram.com/ofoq.club" target="_blank" rel="noopener" class="footer-item" dir="ltr"><span class="footer-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span><span>@ofoq.club</span></a>
         <span class="footer-sep"></span>
-
-        <a href="mailto:contact@club-ofoq.vercel.app" class="footer-item" dir="ltr">
-          <span class="footer-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          </span>
-          <span>contact@club-ofoq.vercel.app</span>
-        </a>
-
+        <a href="mailto:contact@club-ofoq.vercel.app" class="footer-item" dir="ltr"><span class="footer-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span><span>contact@club-ofoq.vercel.app</span></a>
         <span class="footer-sep"></span>
-
-        <span class="footer-item">
-          <span class="footer-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
-          </span>
-          <span>خميس مليانة</span>
-        </span>
+        <span class="footer-item"><span class="footer-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span><span>خميس مليانة</span></span>
       </div>
     </div>
   </footer>
@@ -538,11 +237,8 @@
   <script>
     function updateThemeBtnIcon() {
       const btn = document.getElementById("themeToggleBtn");
-      if (btn) {
-        btn.textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
-      }
+      if (btn) btn.textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
     }
-
     function toggleDarkMode() {
       const isDark = document.documentElement.classList.toggle("dark");
       localStorage.setItem("ofoq_theme", isDark ? "dark" : "light");
@@ -555,12 +251,28 @@
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const ADMIN_EMAILS = ["aminerahene@gmail.com"];
+    let allMembers = [];
 
     function isUserAdmin(user, memberRecord) {
       if (!user) return false;
+      if (memberRecord?.is_founder === true) return true;
       if (ADMIN_EMAILS.includes((user.email || "").toLowerCase())) return true;
       const role = (memberRecord?.role || "").toLowerCase();
       return role === "admin" || role === "مدير" || role === "إدارة" || memberRecord?.is_admin === true;
+    }
+
+    function isLeaderRole(roleStr) {
+      const r = String(roleStr || "");
+      return r.includes("رئيس") || r.includes("نائب");
+    }
+
+    function isMemberAdmin(m) {
+      const role = String(m?.role || "").toLowerCase();
+      return m?.is_admin === true || m?.is_founder === true || ADMIN_EMAILS.includes((m?.email || "").toLowerCase()) || role === "admin" || role === "مدير" || role === "إدارة";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     async function syncNavAuth() {
@@ -568,73 +280,58 @@
       const btn = document.getElementById("authNavBtn");
       const txt = document.getElementById("authNavText");
       const adminNav = document.getElementById("adminNavItem");
-
       if (session?.user) {
-        if (btn && txt) {
-          btn.href = "profile.html";
-          txt.textContent = "حسابي";
-        }
-        const { data: member } = await supabaseClient
-          .from("members")
-          .select("*")
-          .eq("id", session.user.id)
-          .maybeSingle();
-
-        if (isUserAdmin(session.user, member) && adminNav) {
-          adminNav.classList.remove("hidden");
-        }
-        return { session, member };
+        if (btn && txt) { btn.href = "profile.html"; txt.textContent = "حسابي"; }
+        const { data: member } = await supabaseClient.from("members").select("*").eq("id", session.user.id).maybeSingle();
+        if (isUserAdmin(session.user, member) && adminNav) adminNav.classList.remove("hidden");
       }
-      return { session: null, member: null };
-    }
-    const navReady = syncNavAuth();
-
-    let allMembers = [];
-
-    function getAvatar(m) {
-      if (m.avatar_url) return m.avatar_url;
-      return `https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=180&name=${encodeURIComponent(m.full_name || "عضو")}`;
-    }
-
-    function renderMembers(list) {
-      const grid = document.getElementById("membersGrid");
-      if (!list.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-weight:700;">لا يوجد أعضاء مطابقون لبحثك حالياً.</p>`;
-        return;
-      }
-      grid.innerHTML = list.map(m => `
-        <article class="member-card">
-          <img class="member-avatar" src="${getAvatar(m)}" alt="${m.full_name || 'عضو'}" />
-          <h3>${m.full_name || "عضو نادي أفق"}</h3>
-          <span class="role-pill">${m.role || "عضو نشط"}</span>
-          <p class="member-bio">${m.bio || "عضو في نادي أفق - خميس مليانة"}</p>
-        </article>
-      `).join("");
-    }
-
-    function filterMembers() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filtered = allMembers.filter(m => (m.full_name || "").toLowerCase().includes(q));
-      renderMembers(filtered);
     }
 
     async function loadMembers() {
-      const { data, error } = await supabaseClient
-        .from("members")
-        .select("id, full_name, role, avatar_url, bio")
-        .order("created_at", { ascending: false });
-
+      const { data, error } = await supabaseClient.from("members").select("*").order("created_at", { ascending: true });
+      const grid = document.getElementById("membersGrid");
       if (error) {
-        const fallback = await supabaseClient
-          .from("members")
-          .select("id, full_name, role");
-        allMembers = fallback.data || [];
-      } else {
-        allMembers = data || [];
+        grid.innerHTML = `<div class="empty-msg">⚠️ تعذر تحميل الأعضاء: ${escapeHtml(error.message)}</div>`;
+        return;
       }
-      renderMembers(allMembers);
+      allMembers = data || [];
+      renderMembers();
     }
 
+    function renderMembers() {
+      const grid = document.getElementById("membersGrid");
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filtered = allMembers.filter(m =>
+        (m.full_name || "").toLowerCase().includes(q) ||
+        (m.role || "عضو").toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-msg">لا يوجد أعضاء مطابقون للبحث.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(m => {
+        const avatar = m.avatar_url || `https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=160&name=${encodeURIComponent(m.full_name || "عضو")}`;
+        const role = m.role || "عضو";
+        const isLeader = isLeaderRole(role);
+        const isAdm = isMemberAdmin(m);
+        const badgeClass = isLeader ? "leader-badge" : (isAdm ? "admin-badge" : "");
+        return `
+          <article class="member-card ${isLeader ? "leader-card" : ""}">
+            <img src="${avatar}" alt="${escapeHtml(m.full_name || "عضو")}" class="member-avatar" />
+            <h3 class="member-name ${isLeader ? "name-leader" : ""}">
+              ${escapeHtml(m.full_name || "بدون اسم")}${isAdm ? ' <span class="admin-star" title="أدمن">⭐</span>' : ''}
+            </h3>
+            <span class="role-badge ${badgeClass}">
+              ${isAdm ? "⭐ " : ""}${escapeHtml(role)}
+            </span>
+          </article>
+        `;
+      }).join("");
+    }
+
+    syncNavAuth();
     loadMembers();
   </script>
 </body>
