@@ -109,6 +109,7 @@
     .admin-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
     .admin-header h1 { font-size: 1.85rem; font-weight: 900; color: var(--navy-dark); }
     .founder-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(124, 58, 237, 0.14); color: var(--purple); border: 1px solid rgba(124, 58, 237, 0.35); padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 900; margin-right: 8px; }
+    .protected-tag { display: inline-flex; align-items: center; gap: 4px; background: rgba(124, 58, 237, 0.12); color: var(--purple); border: 1px solid rgba(124, 58, 237, 0.3); padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 900; }
     .readonly-note { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); border-radius: 12px; padding: 10px 16px; font-size: 0.88rem; font-weight: 800; margin-bottom: 14px; }
     .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 26px; }
     .stat-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-right: 4px solid var(--gold); border-radius: 16px; padding: 18px; box-shadow: var(--shadow-sm); }
@@ -124,11 +125,10 @@
     .row-user { display: flex; align-items: center; gap: 10px; }
     .row-user img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); }
 
-    /* Purple styling for رئيس النادي & نائب الرئيس */
-    .name-leader {
-      color: var(--purple) !important;
-      font-weight: 900;
-    }
+    /* Role colors */
+    .name-leader { color: var(--purple) !important; font-weight: 900; }
+    .name-admin { color: var(--gold) !important; font-weight: 900; }
+    .name-member { color: var(--text-muted) !important; font-weight: 800; }
     .role-input {
       width: 155px;
       padding: 7px 10px;
@@ -148,13 +148,9 @@
       border: 1px solid var(--border-subtle);
       font-weight: 800;
       font-size: 0.84rem;
-      color: var(--navy-dark);
+      color: var(--text-muted);
     }
-    .admin-star {
-      color: #f59e0b;
-      font-size: 1rem;
-      margin-left: 4px;
-    }
+    .admin-star { color: #f59e0b; font-size: 1rem; margin-left: 4px; }
     .admin-check-label {
       display: inline-flex;
       align-items: center;
@@ -194,6 +190,8 @@
     .reply-input:focus { border-color: var(--gold); outline: none; }
     .save-sug-btn { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #1d2939; border: none; border-radius: 10px; padding: 9px 16px; font-weight: 900; cursor: pointer; }
     .denied-box { max-width: 480px; margin: 70px auto; background: var(--bg-card); border: 1px solid var(--danger-border); border-radius: 20px; padding: 32px; text-align: center; box-shadow: var(--shadow-md); }
+    .log-time { font-size: 0.82rem; color: var(--text-muted); font-weight: 700; white-space: nowrap; }
+    .log-action-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--border-subtle); font-weight: 800; font-size: 0.82rem; color: var(--gold); }
     @media (max-width: 900px) { .stats-row { grid-template-columns: repeat(2, 1fr); } .admin-sug-controls { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -247,7 +245,7 @@
       <div class="admin-header">
         <div>
           <h1>🛡️ لوحة تحكم إدارة نادي أفق <span id="founderBadge" class="founder-badge hidden">👑 مؤسس</span></h1>
-          <p style="color:var(--text-body);font-weight:700;">إدارة الأعضاء، ترقية الأدمنز، تعديل أسماء الرتب، ومراجعة الاقتراحات</p>
+          <p style="color:var(--text-body);font-weight:700;">إدارة الأعضاء، ترقية الأدمنز، تعديل أسماء الرتب، سجل النشاطات، ومراجعة الاقتراحات</p>
         </div>
         <a href="profile.html" class="login-pill">العودة إلى ملفي الشخصي</a>
       </div>
@@ -262,6 +260,7 @@
       <div class="admin-tabs">
         <button type="button" class="admin-tab-btn active" id="tabBtnSug" onclick="switchAdminTab('suggestions')">💡 إدارة الاقتراحات والردود</button>
         <button type="button" class="admin-tab-btn" id="tabBtnMem" onclick="switchAdminTab('members')">👥 إدارة الأعضاء والصلاحيات</button>
+        <button type="button" class="admin-tab-btn" id="tabBtnLogs" onclick="switchAdminTab('logs')">📜 سجل النشاطات</button>
       </div>
 
       <div id="panelSuggestions" class="admin-sug-grid">
@@ -282,6 +281,26 @@
             </tr>
           </thead>
           <tbody id="membersTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="panelLogs" class="table-card hidden">
+        <div id="logsHint" class="readonly-note hidden" style="background:var(--bg-soft);color:var(--text-body);border-color:var(--border-subtle);">
+          ℹ️ لعرض سجل النشاطات، تأكد من إنشاء جدول <code>admin_logs</code> في Supabase بأعمدة: <code>actor_name</code>, <code>action</code>, <code>target_name</code>, <code>details</code>, <code>created_at</code>.
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>التاريخ والوقت</th>
+              <th>المنفذ</th>
+              <th>الإجراء</th>
+              <th>المعني</th>
+              <th>التفاصيل</th>
+            </tr>
+          </thead>
+          <tbody id="logsTableBody">
+            <tr><td colspan="5" style="text-align:center;color:var(--text-muted);font-weight:700;">⏳ جاري تحميل السجل...</td></tr>
+          </tbody>
         </table>
       </div>
     </div>
@@ -321,6 +340,8 @@
 
     const ADMIN_EMAILS = ["aminerahene@gmail.com"];
     let currentUserIsFounder = false;
+    let currentActorName = "إدارة";
+    let membersCache = {};
 
     function isUserAdmin(user, memberRecord) {
       if (!user) return false;
@@ -333,6 +354,16 @@
     function isLeaderRole(roleStr) {
       const r = String(roleStr || "");
       return r.includes("رئيس") || r.includes("نائب");
+    }
+
+    function getMemberPriority(m) {
+      const role = String(m?.role || "");
+      if (m?.is_founder === true) return 0;
+      if (role.includes("رئيس")) return 1;
+      if (role.includes("نائب")) return 2;
+      const rl = role.toLowerCase();
+      if (m?.is_admin === true || ADMIN_EMAILS.includes((m?.email || "").toLowerCase()) || rl === "admin" || rl === "مدير" || rl === "إدارة") return 3;
+      return 4;
     }
 
     async function syncNavAuth() {
@@ -354,11 +385,28 @@
       return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
+    // Proposal 3: Activity logger
+    async function logAdminAction(action, targetName, details) {
+      try {
+        await supabaseClient.from("admin_logs").insert([{
+          actor_name: currentActorName,
+          action: action,
+          target_name: targetName || "—",
+          details: details || ""
+        }]);
+      } catch (e) {
+        console.warn("admin_logs insert skipped:", e);
+      }
+    }
+
     function switchAdminTab(tab) {
       document.getElementById("tabBtnSug").classList.toggle("active", tab === "suggestions");
       document.getElementById("tabBtnMem").classList.toggle("active", tab === "members");
+      document.getElementById("tabBtnLogs").classList.toggle("active", tab === "logs");
       document.getElementById("panelSuggestions").classList.toggle("hidden", tab !== "suggestions");
       document.getElementById("panelMembers").classList.toggle("hidden", tab !== "members");
+      document.getElementById("panelLogs").classList.toggle("hidden", tab !== "logs");
+      if (tab === "logs") loadAdminLogs();
     }
 
     async function initAdmin() {
@@ -371,6 +419,7 @@
         return;
       }
 
+      currentActorName = member?.full_name || session.user.email || "إدارة";
       currentUserIsFounder = member?.is_founder === true;
       if (currentUserIsFounder) {
         document.getElementById("founderBadge").classList.remove("hidden");
@@ -382,6 +431,39 @@
       document.getElementById("adminContent").classList.remove("hidden");
       loadAdminMembers();
       loadAdminSuggestions();
+    }
+
+    async function loadAdminLogs() {
+      const tbody = document.getElementById("logsTableBody");
+      const hint = document.getElementById("logsHint");
+      const { data, error } = await supabaseClient
+        .from("admin_logs")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(50);
+
+      if (error) {
+        hint.classList.remove("hidden");
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);font-weight:700;">⚠️ تعذر تحميل السجل (${escapeHtml(error.message)})</td></tr>`;
+        return;
+      }
+      hint.classList.add("hidden");
+      const list = data || [];
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);font-weight:700;">لا توجد نشاطات مسجلة بعد.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(l => {
+        const dt = l.created_at ? new Date(l.created_at).toLocaleString("ar-DZ", { dateStyle: "short", timeStyle: "short" }) : "—";
+        return `
+          <tr>
+            <td class="log-time">${escapeHtml(dt)}</td>
+            <td><strong>${escapeHtml(l.actor_name || "—")}</strong></td>
+            <td><span class="log-action-badge">${escapeHtml(l.action || "—")}</span></td>
+            <td>${escapeHtml(l.target_name || "—")}</td>
+            <td style="color:var(--text-body);">${escapeHtml(l.details || "")}</td>
+          </tr>`;
+      }).join("");
     }
 
     async function loadAdminSuggestions() {
@@ -417,54 +499,69 @@
                 <option value="مرفوض" ${st === "مرفوض" ? "selected" : ""}>❌ مرفوض</option>
               </select>
               <input type="text" id="reply-${s.id}" class="reply-input" value="${escapeHtml(s.admin_reply || "")}" placeholder="اكتب رد الإدارة للعضو هنا..." />
-              <button type="button" class="save-sug-btn" onclick="saveSuggestionDecision('${s.id}')">💾 حفظ القرار والرد</button>
-              <button type="button" class="del-btn" onclick="deleteSuggestion('${s.id}')">حذف</button>
+              <button type="button" class="save-sug-btn" onclick="saveSuggestionDecision('${s.id}', '${escapeHtml(s.title || "").replace(/'/g, "")}')">💾 حفظ القرار والرد</button>
+              <button type="button" class="del-btn" onclick="deleteSuggestion('${s.id}', '${escapeHtml(s.title || "").replace(/'/g, "")}')">حذف</button>
             </div>
           </div>`;
       }).join("");
     }
 
-    async function saveSuggestionDecision(sugId) {
+    async function saveSuggestionDecision(sugId, title) {
       const newStatus = document.getElementById(`status-${sugId}`).value;
       const adminReply = document.getElementById(`reply-${sugId}`).value.trim();
       const { error } = await supabaseClient.from("suggestions").update({ status: newStatus, admin_reply: adminReply }).eq("id", sugId);
       if (error) { alert("❌ تعذر حفظ القرار: " + error.message); return; }
+      await logAdminAction("قرار اقتراح", title, `الحالة: ${newStatus}${adminReply ? " | الرد: " + adminReply : ""}`);
       alert("✅ تم تحديث حالة الاقتراح وحفظ رد الإدارة بنجاح!");
       loadAdminSuggestions();
     }
 
-    async function deleteSuggestion(sugId) {
+    async function deleteSuggestion(sugId, title) {
       if (!confirm("هل أنت متأكد من حذف هذا الاقتراح نهائياً؟")) return;
       await supabaseClient.from("suggestions").delete().eq("id", sugId);
+      await logAdminAction("حذف اقتراح", title, "تم حذف الاقتراح نهائياً");
       loadAdminSuggestions();
     }
 
     async function loadAdminMembers() {
       const { data: members } = await supabaseClient.from("members").select("*").order("created_at", { ascending: false });
-      const list = members || [];
+      const list = (members || []).sort((a, b) => getMemberPriority(a) - getMemberPriority(b));
+      membersCache = {};
+      list.forEach(m => { membersCache[m.id] = m; });
+
       document.getElementById("statTotal").textContent = list.length;
       document.getElementById("statTg").textContent = list.filter(m => m.telegram_chat_id).length;
       const tbody = document.getElementById("membersTableBody");
       tbody.innerHTML = list.map(m => {
         const avatar = m.avatar_url || `https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=100&name=${encodeURIComponent(m.full_name || "عضو")}`;
         const currentRole = m.role || "عضو";
-        const isAdm = m.is_admin === true || m.is_founder === true || ADMIN_EMAILS.includes((m.email || "").toLowerCase()) || currentRole === "إدارة" || currentRole === "مدير" || currentRole.toLowerCase() === "admin";
-        const nameClass = isLeaderRole(currentRole) ? "name-leader" : "";
+        const isTargetFounder = m.is_founder === true;
+        const isAdm = m.is_admin === true || isTargetFounder || ADMIN_EMAILS.includes((m.email || "").toLowerCase()) || currentRole === "إدارة" || currentRole === "مدير" || currentRole.toLowerCase() === "admin";
+        const nameClass = isLeaderRole(currentRole) ? "name-leader" : (isAdm ? "name-admin" : "name-member");
 
-        const roleCell = currentUserIsFounder
+        // Proposal 4: Protect founder from modification/deletion by non-founders
+        const canEditThisRow = currentUserIsFounder && (!isTargetFounder || m.full_name === currentActorName);
+
+        const roleCell = canEditThisRow
           ? `<input type="text" id="role-${m.id}" class="role-input" value="${escapeHtml(currentRole)}" placeholder="مثال: رئيس النادي" />`
           : `<span class="role-pill-text ${nameClass}">${escapeHtml(currentRole)}</span>`;
 
-        const adminCell = currentUserIsFounder
-          ? `<label class="admin-check-label">
-               <input type="checkbox" id="adm-${m.id}" ${isAdm ? "checked" : ""} />
-               <span>${isAdm ? "⭐ أدمن" : "عادي"}</span>
-             </label>`
-          : `<span style="font-weight:800;font-size:0.86rem;">${isAdm ? "⭐ أدمن" : "عادي"}</span>`;
+        const adminCell = isTargetFounder
+          ? `<span class="protected-tag">👑 مؤسس محمي</span>`
+          : (canEditThisRow
+              ? `<label class="admin-check-label">
+                   <input type="checkbox" id="adm-${m.id}" ${isAdm ? "checked" : ""} />
+                   <span>${isAdm ? "⭐ أدمن" : "عادي"}</span>
+                 </label>`
+              : `<span style="font-weight:800;font-size:0.86rem;">${isAdm ? "⭐ أدمن" : "عادي"}</span>`);
 
-        const saveBtn = currentUserIsFounder
+        const saveBtn = canEditThisRow
           ? `<button class="save-row-btn" onclick="saveMemberRole('${m.id}')">💾 حفظ</button>`
           : ``;
+
+        const delBtn = isTargetFounder
+          ? `<span class="protected-tag" title="لا يمكن حذف المؤسس">🔒 محمي</span>`
+          : `<button class="del-btn" onclick="deleteMember('${m.id}', '${escapeHtml(m.full_name || "").replace(/'/g, "")}')">حذف</button>`;
 
         return `
           <tr>
@@ -480,7 +577,7 @@
             <td>${adminCell}</td>
             <td>
               ${saveBtn}
-              <button class="del-btn" onclick="deleteMember('${m.id}', '${escapeHtml(m.full_name || "").replace(/'/g, "")}')">حذف</button>
+              ${delBtn}
             </td>
           </tr>`;
       }).join("");
@@ -491,8 +588,10 @@
         alert("⛔ هذه الصلاحية مخصصة للمؤسس فقط.");
         return;
       }
+      const target = membersCache[memberId];
       const newRole = document.getElementById(`role-${memberId}`).value.trim() || "عضو";
-      const isAdm = document.getElementById(`adm-${memberId}`).checked;
+      const admEl = document.getElementById(`adm-${memberId}`);
+      const isAdm = admEl ? admEl.checked : (target?.is_admin === true);
       const { error } = await supabaseClient
         .from("members")
         .update({ role: newRole, is_admin: isAdm })
@@ -502,13 +601,24 @@
         alert("❌ تعذر الحفظ: " + error.message);
         return;
       }
+      await logAdminAction(
+        "تعديل رتبة/صلاحية",
+        target?.full_name || memberId,
+        `الرتبة الجديدة: ${newRole} | أدمن: ${isAdm ? "نعم" : "لا"}`
+      );
       alert("✅ تم تحديث الرتبة والصلاحية بنجاح!");
       loadAdminMembers();
     }
 
     async function deleteMember(memberId, name) {
+      const target = membersCache[memberId];
+      if (target?.is_founder === true) {
+        alert("⛔ لا يمكن حذف حساب المؤسس.");
+        return;
+      }
       if (!confirm(`هل أنت متأكد من حذف العضو "${name}" من القائمة؟`)) return;
       await supabaseClient.from("members").delete().eq("id", memberId);
+      await logAdminAction("حذف عضو", name, "تم حذف العضو من القائمة");
       loadAdminMembers();
     }
 
