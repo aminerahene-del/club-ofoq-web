@@ -29,6 +29,7 @@
       --text-muted: #667085;
       --gold: #d4a644;
       --gold-light: #e2b857;
+      --purple: #7c3aed;
       --border-subtle: #e4e7ec;
       --shadow-sm: 0 2px 10px rgba(16, 24, 40, 0.04);
       --shadow-md: 0 10px 25px rgba(16, 24, 40, 0.06);
@@ -54,6 +55,7 @@
       --text-muted: #94a3b8;
       --gold: #e2b857;
       --gold-light: #f0cc75;
+      --purple: #a78bfa;
       --border-subtle: #24324d;
       --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
       --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
@@ -373,12 +375,15 @@
     }
     .member-pass {
       background: var(--bg-card);
-      border: 2px solid var(--gold);
+      border: 2px solid var(--border-subtle);
       border-radius: 22px;
       padding: 26px 22px;
       box-shadow: var(--shadow-md);
       text-align: center;
+      transition: border-color 0.25s ease;
     }
+    .member-pass.leader-pass { border-color: var(--purple); }
+    .member-pass.admin-pass { border-color: var(--gold); }
     .member-pass-header {
       display: flex;
       align-items: center;
@@ -400,12 +405,26 @@
       border: 2px solid var(--gold);
     }
     .badge-role {
-      background: rgba(212, 166, 68, 0.18);
-      color: var(--gold);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
       font-weight: 800;
       font-size: 0.8rem;
       padding: 4px 12px;
       border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-role.leader-badge {
+      background: rgba(124, 58, 237, 0.14);
+      color: var(--purple);
+      border-color: rgba(124, 58, 237, 0.35);
+    }
+    .badge-role.admin-badge {
+      background: rgba(212, 166, 68, 0.18);
+      color: var(--gold);
+      border-color: rgba(212, 166, 68, 0.4);
     }
     .avatar-box {
       position: relative;
@@ -418,10 +437,12 @@
       height: 112px;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid var(--gold);
+      border: 3px solid var(--border-subtle);
       background: var(--bg-card);
       box-shadow: var(--shadow-sm);
     }
+    .member-pass.leader-pass .avatar-img { border-color: var(--purple); }
+    .member-pass.admin-pass .avatar-img { border-color: var(--gold); }
     .avatar-edit-btn {
       position: absolute;
       bottom: 2px;
@@ -441,9 +462,12 @@
     .member-name {
       font-size: 1.45rem;
       font-weight: 900;
-      color: var(--navy-dark);
+      color: var(--text-muted);
       margin-bottom: 2px;
     }
+    .member-name.name-leader { color: var(--purple); }
+    .member-name.name-admin { color: var(--gold); }
+    .member-name.name-member { color: var(--text-muted); }
     .member-email {
       font-size: 0.88rem;
       color: var(--text-muted);
@@ -608,7 +632,7 @@
 
   <main class="profile-wrap">
     <div class="profile-grid">
-      <div class="member-pass">
+      <div class="member-pass" id="memberPassCard">
         <div class="member-pass-header">
           <div class="member-pass-brand">
             <img src="icon-512.png" alt="شعار أفق" onerror="this.src='https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=120&name=أفق'" />
@@ -748,9 +772,47 @@
 
     function isUserAdmin(user, memberRecord) {
       if (!user) return false;
+      if (memberRecord?.is_founder === true) return true;
       if (ADMIN_EMAILS.includes((user.email || "").toLowerCase())) return true;
       const role = (memberRecord?.role || "").toLowerCase();
       return role === "admin" || role === "مدير" || role === "إدارة" || memberRecord?.is_admin === true;
+    }
+
+    function isLeaderRole(roleStr) {
+      const r = String(roleStr || "");
+      return r.includes("رئيس") || r.includes("نائب");
+    }
+
+    // Proposal 6: Apply unified role colors (Purple: leader, Gold: admin, Gray: regular member)
+    function applyProfileRoleStyle(member, user) {
+      const passCard = document.getElementById("memberPassCard");
+      const roleBadge = document.getElementById("memberRole");
+      const nameEl = document.getElementById("cardName");
+
+      const roleText = member?.role || "عضو";
+      const isLeader = isLeaderRole(roleText);
+      const isAdm = isUserAdmin(user, member);
+
+      passCard.classList.remove("leader-pass", "admin-pass");
+      roleBadge.classList.remove("leader-badge", "admin-badge");
+      nameEl.classList.remove("name-leader", "name-admin", "name-member");
+
+      if (isLeader) {
+        passCard.classList.add("leader-pass");
+        roleBadge.classList.add("leader-badge");
+        nameEl.classList.add("name-leader");
+      } else if (isAdm) {
+        passCard.classList.add("admin-pass");
+        roleBadge.classList.add("admin-badge");
+        nameEl.classList.add("name-admin");
+      } else {
+        nameEl.classList.add("name-member");
+      }
+
+      roleBadge.textContent = (isAdm ? "⭐ " : "") + roleText;
+      if (isAdm) {
+        document.getElementById("adminQuickPanel").classList.remove("hidden");
+      }
     }
 
     async function syncNavAuth() {
@@ -836,12 +898,8 @@
       document.getElementById("inputPhone").value = member?.phone || "";
       document.getElementById("avatarPreview").src = currentAvatarUrl || getDefaultAvatar(fullName);
 
-      if (isUserAdmin(currentUser, member)) {
-        document.getElementById("memberRole").textContent = "🛡️ الإدارة";
-        document.getElementById("adminQuickPanel").classList.remove("hidden");
-      } else if (member?.role) {
-        document.getElementById("memberRole").textContent = member.role;
-      }
+      // Apply unified rank badge, name color, avatar border, and pass card border
+      applyProfileRoleStyle(member, currentUser);
 
       const tgContainer = document.getElementById("tgContainer");
       if (member?.telegram_chat_id) {
