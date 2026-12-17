@@ -129,15 +129,18 @@
       height: 86px;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid var(--gold);
+      border: 3px solid var(--border-subtle);
       margin-bottom: 12px;
       background: var(--bg-soft);
     }
     .member-card.leader-card .member-avatar { border-color: var(--purple); }
-    .member-name { font-size: 1.08rem; font-weight: 900; color: var(--navy-dark); margin-bottom: 6px; }
+    .member-card.admin-card .member-avatar { border-color: var(--gold); }
+    .member-name { font-size: 1.08rem; font-weight: 900; color: var(--text-muted); margin-bottom: 6px; }
 
-    /* Purple styling for رئيس النادي & نائب الرئيس */
+    /* Role colors */
     .name-leader { color: var(--purple) !important; }
+    .name-admin { color: var(--gold) !important; }
+    .name-member { color: var(--text-muted) !important; }
     .admin-star { color: #f59e0b; font-size: 1rem; margin-right: 4px; }
 
     .role-badge {
@@ -149,7 +152,7 @@
       font-size: 0.84rem;
       font-weight: 800;
       background: var(--bg-soft);
-      color: var(--text-body);
+      color: var(--text-muted);
       border: 1px solid var(--border-subtle);
     }
     .role-badge.leader-badge {
@@ -316,11 +319,13 @@
         const role = m.role || "عضو";
         const isLeader = isLeaderRole(role);
         const isAdm = isMemberAdmin(m);
+        const cardClass = isLeader ? "leader-card" : (isAdm ? "admin-card" : "");
+        const nameClass = isLeader ? "name-leader" : (isAdm ? "name-admin" : "name-member");
         const badgeClass = isLeader ? "leader-badge" : (isAdm ? "admin-badge" : "");
         return `
-          <article class="member-card ${isLeader ? "leader-card" : ""}">
+          <article class="member-card ${cardClass}">
             <img src="${avatar}" alt="${escapeHtml(m.full_name || "عضو")}" class="member-avatar" />
-            <h3 class="member-name ${isLeader ? "name-leader" : ""}">
+            <h3 class="member-name ${nameClass}">
               ${escapeHtml(m.full_name || "بدون اسم")}${isAdm ? ' <span class="admin-star" title="أدمن">⭐</span>' : ''}
             </h3>
             <span class="role-badge ${badgeClass}">
