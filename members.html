@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -87,11 +88,19 @@
     @media (max-width: 1020px) { .nav-links, .social-icons, .nav-divider { display: none; } .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 76px; right: 0; left: 0; background: var(--bg-card); padding: 20px; border-bottom: 1px solid var(--border-subtle); box-shadow: var(--shadow-md); } .mobile-menu-btn { display: inline-flex; } }
     @media (max-width: 580px) { .footer-inner { flex-direction: column; text-align: center; } .footer-sep { display: none; } }
 
-    .page-header { text-align: center; padding: 40px 20px 24px; }
+    .page-header { text-align: center; padding: 40px 20px 22px; }
     .page-header h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 900; color: var(--navy-dark); margin-bottom: 8px; }
     .page-header p { color: var(--text-body); font-weight: 700; font-size: 1rem; }
 
-    .search-bar-wrap { max-width: 480px; margin: 0 auto 30px; padding: 0 16px; }
+    .controls-bar {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
     .search-input {
       width: 100%;
       padding: 12px 18px;
@@ -106,6 +115,31 @@
       transition: border-color 0.2s;
     }
     .search-input:focus { border-color: var(--gold); }
+
+    .filter-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .filter-btn {
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-body);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #1d2939;
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(212, 166, 68, 0.22);
+    }
 
     .members-grid {
       display: grid;
@@ -124,6 +158,7 @@
     }
     .member-card:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: var(--shadow-md); }
     .member-card.leader-card { border-color: rgba(124, 58, 237, 0.35); }
+    .member-card.admin-card { border-color: rgba(212, 166, 68, 0.35); }
     .member-avatar {
       width: 86px;
       height: 86px;
@@ -212,8 +247,13 @@
       <p>تعرف على عائلة النادي والرتب الإدارية والأعضاء النشطين</p>
     </div>
 
-    <div class="search-bar-wrap">
+    <div class="controls-bar">
       <input type="text" id="searchInput" class="search-input" placeholder="🔍 ابحث باسم العضو أو الرتبة..." oninput="renderMembers()" />
+      <div class="filter-pills">
+        <button type="button" class="filter-btn active" id="filterAll" onclick="setFilter('all')">الكل</button>
+        <button type="button" class="filter-btn" id="filterAdmin" onclick="setFilter('admin')">⭐ الإدارة</button>
+        <button type="button" class="filter-btn" id="filterMember" onclick="setFilter('member')">الأعضاء</button>
+      </div>
     </div>
 
     <div id="membersGrid" class="members-grid">
@@ -255,6 +295,7 @@
 
     const ADMIN_EMAILS = ["aminerahene@gmail.com"];
     let allMembers = [];
+    let currentFilter = "all";
 
     function isUserAdmin(user, memberRecord) {
       if (!user) return false;
@@ -272,6 +313,24 @@
     function isMemberAdmin(m) {
       const role = String(m?.role || "").toLowerCase();
       return m?.is_admin === true || m?.is_founder === true || ADMIN_EMAILS.includes((m?.email || "").toLowerCase()) || role === "admin" || role === "مدير" || role === "إدارة";
+    }
+
+    // Proposal 1: Rank priority (Founder -> President/Vice -> Admin -> Member)
+    function getMemberPriority(m) {
+      const role = String(m?.role || "");
+      if (m?.is_founder === true) return 0;
+      if (role.includes("رئيس")) return 1;
+      if (role.includes("نائب")) return 2;
+      if (isMemberAdmin(m)) return 3;
+      return 4;
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.getElementById("filterAll").classList.toggle("active", filter === "all");
+      document.getElementById("filterAdmin").classList.toggle("active", filter === "admin");
+      document.getElementById("filterMember").classList.toggle("active", filter === "member");
+      renderMembers();
     }
 
     function escapeHtml(str) {
@@ -297,20 +356,26 @@
         grid.innerHTML = `<div class="empty-msg">⚠️ تعذر تحميل الأعضاء: ${escapeHtml(error.message)}</div>`;
         return;
       }
-      allMembers = data || [];
+      // Sort automatically by rank priority
+      allMembers = (data || []).sort((a, b) => getMemberPriority(a) - getMemberPriority(b));
       renderMembers();
     }
 
     function renderMembers() {
       const grid = document.getElementById("membersGrid");
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const filtered = allMembers.filter(m =>
-        (m.full_name || "").toLowerCase().includes(q) ||
-        (m.role || "عضو").toLowerCase().includes(q)
-      );
+
+      const filtered = allMembers.filter(m => {
+        const matchesSearch = (m.full_name || "").toLowerCase().includes(q) || (m.role || "عضو").toLowerCase().includes(q);
+        if (!matchesSearch) return false;
+        const isAdmOrLeader = isMemberAdmin(m) || isLeaderRole(m.role);
+        if (currentFilter === "admin") return isAdmOrLeader;
+        if (currentFilter === "member") return !isAdmOrLeader;
+        return true;
+      });
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-msg">لا يوجد أعضاء مطابقون للبحث.</div>`;
+        grid.innerHTML = `<div class="empty-msg">لا يوجد أعضاء مطابقون للبحث أو التصفية.</div>`;
         return;
       }
 
