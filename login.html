@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -501,6 +502,7 @@
       </ul>
 
       <div class="nav-actions">
+        <button type="button" class="theme-toggle-btn" id="langToggleBtn" onclick="toggleLanguage()" title="تغيير اللغة / Switch Language" style="font-size:0.78rem;font-weight:900;">EN</button>
         <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleDarkMode()" title="تبديل الوضع الليلي / النهاري">🌙</button>
 
         <a href="login.html" class="login-pill" id="authNavBtn">
@@ -824,6 +826,69 @@
         forgotBtn.textContent = "✈️ نسيت كلمة المرور؟ استعدها عبر تيليغرام";
       }
     }
+  </script>
+
+  <script>
+    (function() {
+      const I18N = {
+        ar: {
+          dir: "rtl", btn: "EN",
+          nav_home: "الرئيسية", nav_about: "عن النادي", nav_activities: "الأنشطة",
+          nav_members: "الأعضاء", nav_suggestions: "💡 الاقتراحات", nav_admin: "🛡️ الإدارة", nav_contact: "تواصل معنا",
+          login_btn: "تسجيل الدخول", account_btn: "حسابي",
+          footer_copy: "جميع الحقوق محفوظة © نادي أفق 2027", city: "خميس مليانة"
+        },
+        en: {
+          dir: "ltr", btn: "ع",
+          nav_home: "Home", nav_about: "About", nav_activities: "Activities",
+          nav_members: "Members", nav_suggestions: "💡 Suggestions", nav_admin: "🛡️ Admin", nav_contact: "Contact",
+          login_btn: "Login", account_btn: "My Account",
+          footer_copy: "All rights reserved © Ofoq Club 2027", city: "Khemis Miliana"
+        }
+      };
+
+      window.applyLanguage = function(lang) {
+        const t = I18N[lang] || I18N.ar;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = t.dir;
+        const btn = document.getElementById("langToggleBtn");
+        if (btn) btn.textContent = t.btn;
+
+        const navMap = {
+          "index.html": t.nav_home,
+          "index.html#about": t.nav_about,
+          "index.html#activities": t.nav_activities,
+          "members.html": t.nav_members,
+          "suggestions.html": t.nav_suggestions,
+          "admin.html": t.nav_admin,
+          "index.html#contact": t.nav_contact
+        };
+        document.querySelectorAll("#navLinks a").forEach(a => {
+          const href = a.getAttribute("href");
+          if (navMap[href]) a.textContent = navMap[href];
+        });
+
+        const authTxt = document.getElementById("authNavText");
+        if (authTxt) {
+          authTxt.textContent = (authTxt.textContent.includes("حساب") || authTxt.textContent.includes("Account"))
+            ? t.account_btn : t.login_btn;
+        }
+
+        const copySpan = document.querySelector(".footer-copy span");
+        if (copySpan) copySpan.textContent = t.footer_copy;
+        document.querySelectorAll(".footer-item span:last-child").forEach(sp => {
+          if (sp.textContent.includes("خميس") || sp.textContent.includes("Khemis")) sp.textContent = t.city;
+        });
+      };
+
+      window.toggleLanguage = function() {
+        const next = localStorage.getItem("ofoq_lang") === "en" ? "ar" : "en";
+        localStorage.setItem("ofoq_lang", next);
+        window.applyLanguage(next);
+      };
+
+      window.applyLanguage(localStorage.getItem("ofoq_lang") || "ar");
+    })();
   </script>
 </body>
 </html>
