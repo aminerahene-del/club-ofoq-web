@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#f5f6f8" />
+  <meta name="theme-color" content="#0d1f38" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -16,67 +16,42 @@
       }
     })();
   </script>
-  <title>نادي أفق - HORIZON CLUB</title>
+  <title>نادي أفق - الرئيسية | HORIZON CLUB</title>
   <style>
     :root {
-      --bg-page: #f5f6f8;
+      --bg-page: #f7f2e4;
       --bg-card: #ffffff;
-      --bg-soft: #f8f9fa;
-      --nav-bg: rgba(255, 255, 255, 0.95);
-      --navy-dark: #1d2939;
-      --navy-btn: #253447;
-      --text-body: #475467;
-      --text-muted: #667085;
-      --gold: #d4a644;
+      --bg-soft: #fdfbf5;
+      --nav-bg: rgba(247, 242, 228, 0.96);
+      --navy-dark: #0d1f38;
+      --navy-btn: #162e50;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --gold: #c99e48;
       --gold-light: #e2b857;
-      --border-subtle: #e4e7ec;
-      --shadow-sm: 0 2px 10px rgba(16, 24, 40, 0.04);
-      --shadow-md: 0 10px 25px rgba(16, 24, 40, 0.06);
-      --danger-bg: #fef2f2;
-      --danger-border: #fecaca;
-      --danger-text: #b91c1c;
-      --success-bg: #f0fdf4;
-      --success-border: #bbf7d0;
-      --success-text: #15803d;
-      --warn-bg: #fffbeb;
-      --warn-border: #fde68a;
-      --warn-text: #b45309;
+      --border-subtle: #e5dec9;
+      --shadow-sm: 0 4px 12px rgba(13, 31, 56, 0.05);
+      --shadow-md: 0 12px 28px rgba(13, 31, 56, 0.08);
     }
 
     html.dark {
-      --bg-page: #0b1120;
-      --bg-card: #131c31;
-      --bg-soft: #1b2640;
-      --nav-bg: rgba(19, 28, 49, 0.95);
-      --navy-dark: #f1f5f9;
-      --navy-btn: #263554;
+      --bg-page: #071324;
+      --bg-card: #0d1f38;
+      --bg-soft: #132a4a;
+      --nav-bg: rgba(13, 31, 56, 0.96);
+      --navy-dark: #f7f2e4;
+      --navy-btn: #1b3860;
       --text-body: #cbd5e1;
       --text-muted: #94a3b8;
       --gold: #e2b857;
       --gold-light: #f0cc75;
-      --border-subtle: #24324d;
-      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
-      --danger-bg: rgba(185, 28, 28, 0.16);
-      --danger-border: rgba(248, 113, 113, 0.35);
-      --danger-text: #fca5a5;
-      --success-bg: rgba(21, 128, 61, 0.16);
-      --success-border: rgba(74, 222, 128, 0.35);
-      --success-text: #86efac;
-      --warn-bg: rgba(180, 83, 9, 0.18);
-      --warn-border: rgba(251, 191, 36, 0.35);
-      --warn-text: #fcd34d;
+      --border-subtle: #1e3a5f;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     html { scroll-behavior: smooth; }
-
     body {
       background-color: var(--bg-page);
       color: var(--navy-dark);
@@ -87,15 +62,10 @@
       overflow-x: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
-
     main { flex: 1; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
 
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
+    /* Navbar */
     .navbar {
       background: var(--nav-bg);
       backdrop-filter: blur(10px);
@@ -104,7 +74,6 @@
       top: 0;
       z-index: 100;
     }
-
     .nav-inner {
       display: flex;
       align-items: center;
@@ -112,7 +81,6 @@
       height: 76px;
       gap: 14px;
     }
-
     .brand {
       display: flex;
       align-items: center;
@@ -120,42 +88,19 @@
       text-decoration: none;
       color: var(--navy-dark);
     }
-
     .brand-logo {
       width: 50px;
       height: 50px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--gold);
-      background: #fff;
+      background: #0d1f38;
     }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-title { font-size: 1.3rem; font-weight: 900; color: var(--navy-dark); }
+    .brand-sub { font-size: 0.65rem; font-weight: 800; letter-spacing: 1px; color: var(--gold); }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .brand-title {
-      font-size: 1.3rem;
-      font-weight: 900;
-      color: var(--navy-dark);
-    }
-
-    .brand-sub {
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      list-style: none;
-    }
-
+    .nav-links { display: flex; align-items: center; gap: 18px; list-style: none; }
     .nav-links a {
       text-decoration: none;
       color: var(--navy-dark);
@@ -166,27 +111,17 @@
       gap: 6px;
       transition: color 0.2s;
     }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--gold);
-    }
-
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
     .admin-nav-link {
-      background: rgba(212, 166, 68, 0.16);
+      background: rgba(201, 158, 72, 0.16);
       color: var(--gold) !important;
       padding: 5px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(212, 166, 68, 0.4);
+      border: 1px solid rgba(201, 158, 72, 0.4);
       font-weight: 800 !important;
     }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
     .theme-toggle-btn {
       width: 38px;
       height: 38px;
@@ -198,49 +133,29 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 1.1rem;
+      font-size: 1rem;
       transition: all 0.2s;
     }
-
-    .theme-toggle-btn:hover {
-      border-color: var(--gold);
-      transform: translateY(-1px);
-    }
-
+    .theme-toggle-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
     .login-pill {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #1d2939;
+      color: #0d1f38;
       text-decoration: none;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 0.88rem;
       padding: 8px 18px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 4px 12px rgba(212, 166, 68, 0.25);
+      box-shadow: 0 4px 12px rgba(201, 158, 72, 0.25);
       transition: transform 0.2s, box-shadow 0.2s;
       border: none;
       cursor: pointer;
     }
-
-    .login-pill:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(212, 166, 68, 0.35);
-    }
-
-    .nav-divider {
-      width: 1px;
-      height: 24px;
-      background: var(--border-subtle);
-    }
-
-    .social-icons {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .login-pill:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(201, 158, 72, 0.35); }
+    .nav-divider { width: 1px; height: 24px; background: var(--border-subtle); }
+    .social-icons { display: flex; align-items: center; gap: 8px; }
     .social-circle {
       width: 34px;
       height: 34px;
@@ -254,13 +169,7 @@
       text-decoration: none;
       transition: all 0.2s;
     }
-
-    .social-circle:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-      transform: translateY(-2px);
-    }
-
+    .social-circle:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
     .mobile-menu-btn {
       display: none;
       background: var(--bg-soft);
@@ -272,6 +181,185 @@
       color: var(--navy-dark);
     }
 
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at top right, #163055 0%, #0d1f38 60%, #071324 100%);
+      color: #f7f2e4;
+      padding: 72px 20px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201, 158, 72, 0.14);
+      border: 1px solid rgba(201, 158, 72, 0.45);
+      color: #e2b857;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 900;
+      color: #e2b857;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .hero h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .btn-primary-gold {
+      background: linear-gradient(135deg, #e2b857, #c99e48);
+      color: #0d1f38;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 13px 28px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(201, 158, 72, 0.3);
+      transition: transform 0.2s;
+    }
+    .btn-primary-gold:hover { transform: translateY(-2px); }
+    .btn-outline-cream {
+      background: rgba(247, 242, 228, 0.08);
+      color: #f7f2e4;
+      border: 1.5px solid rgba(247, 242, 228, 0.5);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 13px 28px;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+    .btn-outline-cream:hover { border-color: #e2b857; color: #e2b857; }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(201, 158, 72, 0.35);
+      border-radius: 14px;
+      padding: 10px 20px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #f7f2e4;
+    }
+
+    /* Activities Section */
+    .section { padding: 62px 20px; }
+    .section-head { text-align: center; margin-bottom: 38px; }
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+      font-weight: 900;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+    }
+    .section-head p { color: var(--text-muted); font-weight: 700; font-size: 1rem; }
+
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .act-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px 22px;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .act-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+    .act-num {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0d1f38;
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .act-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+    .act-card h3 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+    }
+    .act-card p {
+      color: var(--text-body);
+      font-size: 0.94rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .act-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    /* About / Join Banner */
+    .join-banner {
+      background: var(--bg-card);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      margin-top: 20px;
+    }
+    .join-banner h3 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      margin-bottom: 10px;
+    }
+    .join-banner p {
+      color: var(--text-body);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    /* Footer */
     .footer {
       background: var(--bg-card);
       border-top: 1px solid var(--border-subtle);
@@ -280,343 +368,31 @@
       color: var(--text-body);
       margin-top: 48px;
     }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-copy {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      color: var(--navy-dark);
-    }
-
-    .footer-contacts {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .footer-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: var(--navy-dark);
-      font-weight: 700;
-    }
-
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .footer-copy { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy-dark); }
+    .footer-contacts { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .footer-item { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--navy-dark); font-weight: 700; }
     .footer-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      background: rgba(212, 166, 68, 0.16);
-      color: var(--gold);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      width: 28px; height: 28px; border-radius: 7px;
+      background: rgba(201, 158, 72, 0.16); color: var(--gold);
+      display: inline-flex; align-items: center; justify-content: center;
     }
-
-    .footer-sep {
-      width: 1px;
-      height: 18px;
-      background: var(--border-subtle);
-    }
-
+    .footer-sep { width: 1px; height: 18px; background: var(--border-subtle); }
     .hidden { display: none !important; }
 
     @media (max-width: 1020px) {
       .nav-links, .social-icons, .nav-divider { display: none; }
       .nav-links.open {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 76px;
-        right: 0;
-        left: 0;
-        background: var(--bg-card);
-        padding: 20px;
-        border-bottom: 1px solid var(--border-subtle);
-        box-shadow: var(--shadow-md);
+        display: flex; flex-direction: column; position: absolute; top: 76px; right: 0; left: 0;
+        background: var(--bg-card); padding: 20px; border-bottom: 1px solid var(--border-subtle); box-shadow: var(--shadow-md);
       }
       .mobile-menu-btn { display: inline-flex; }
+      .activities-grid { grid-template-columns: repeat(2, 1fr); }
     }
-
-    @media (max-width: 580px) {
+    @media (max-width: 640px) {
+      .activities-grid { grid-template-columns: 1fr; }
       .footer-inner { flex-direction: column; text-align: center; }
       .footer-sep { display: none; }
-    }
-    .hero {
-      padding: 46px 0 36px;
-      position: relative;
-      background:
-        radial-gradient(circle at 20% 30%, rgba(212, 166, 68, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 80% 70%, rgba(37, 52, 71, 0.08) 0%, transparent 45%);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: 32px;
-    }
-    .hero-content { text-align: center; }
-    .hero-title {
-      font-size: clamp(2.6rem, 5vw, 4rem);
-      font-weight: 900;
-      color: var(--navy-dark);
-      line-height: 1.15;
-      margin-bottom: 8px;
-    }
-    .hero-tagline {
-      font-size: clamp(1.35rem, 2.8vw, 2rem);
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 14px;
-    }
-    .hero-desc {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--navy-dark);
-      margin-bottom: 26px;
-    }
-    .hero-cta-row {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #1d2939;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 1.05rem;
-      padding: 11px 28px 11px 14px;
-      border-radius: 999px;
-      box-shadow: 0 8px 20px rgba(212, 166, 68, 0.3);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .cta-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(212, 166, 68, 0.4);
-    }
-    .cta-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-card);
-      color: var(--navy-dark);
-      border: 1px solid var(--border-subtle);
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 1rem;
-      padding: 11px 24px;
-      border-radius: 999px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .cta-secondary:hover {
-      border-color: var(--gold);
-      transform: translateY(-2px);
-    }
-    .cta-arrow {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #1d2939;
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-    }
-    .hero-emblem-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-    }
-    .hero-emblem-ring {
-      width: 270px;
-      height: 270px;
-      border-radius: 50%;
-      padding: 10px;
-      background: var(--bg-card);
-      border: 3px solid var(--gold);
-      box-shadow: var(--shadow-md);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .hero-emblem-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-    .sparkle {
-      position: absolute;
-      color: var(--gold);
-      font-size: 1.2rem;
-      opacity: 0.7;
-      user-select: none;
-    }
-    .section-divider-title {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      margin: 10px 0 28px;
-    }
-    .section-divider-title::before,
-    .section-divider-title::after {
-      content: "";
-      height: 1.5px;
-      width: 90px;
-      background: var(--border-subtle);
-    }
-    .section-divider-title h2 {
-      font-size: 1.65rem;
-      font-weight: 900;
-      color: var(--navy-dark);
-    }
-    .activities-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 16px;
-      margin-bottom: 34px;
-    }
-    .activity-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 22px 14px;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .activity-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-      box-shadow: var(--shadow-md);
-    }
-    .activity-icon {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--navy-dark);
-    }
-    .activity-card h3 {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--navy-dark);
-      margin-bottom: 8px;
-    }
-    .activity-card p {
-      font-size: 0.82rem;
-      color: var(--text-body);
-      line-height: 1.55;
-    }
-    .about-banner {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: 28px 34px;
-      box-shadow: var(--shadow-sm);
-      display: grid;
-      grid-template-columns: 1.1fr auto 1fr;
-      align-items: center;
-      gap: 32px;
-    }
-    .about-text h2 {
-      font-size: 1.55rem;
-      font-weight: 900;
-      color: var(--navy-dark);
-      margin-bottom: 10px;
-    }
-    .about-text p {
-      font-size: 0.96rem;
-      color: var(--text-body);
-      line-height: 1.75;
-    }
-    .banner-emblem {
-      width: 145px;
-      height: 145px;
-      border-radius: 50%;
-      border: 3px solid var(--gold);
-      padding: 6px;
-      background: var(--bg-card);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .banner-emblem img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-    .quote-box {
-      text-align: center;
-      padding: 10px 16px;
-    }
-    .quote-mark {
-      color: var(--gold);
-      font-size: 2.4rem;
-      font-weight: 900;
-      line-height: 1;
-      vertical-align: middle;
-      margin-left: 6px;
-    }
-    .quote-title {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--navy-dark);
-      margin-bottom: 18px;
-      line-height: 1.5;
-    }
-    .contact-dark-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--navy-btn);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 11px 28px;
-      border-radius: 999px;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .contact-dark-btn:hover {
-      opacity: 0.92;
-      transform: translateY(-2px);
-    }
-    @media (max-width: 1100px) {
-      .activities-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; text-align: center; }
-      .hero-emblem-ring { width: 210px; height: 210px; }
-      .about-banner { grid-template-columns: 1fr; text-align: center; padding: 24px 20px; }
-      .banner-emblem { margin: 0 auto; }
-    }
-    @media (max-width: 580px) {
-      .activities-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -624,181 +400,128 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <img src="icon-512.png" alt="شعار نادي أفق" class="brand-logo" onerror="this.src='https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=128&name=أفق'" />
+        <img src="51880.jpg" alt="شعار نادي أفق" class="brand-logo" onerror="this.src='icon-512.png'" />
         <div class="brand-text">
           <span class="brand-title">نادي أفق</span>
-          <span class="brand-sub">HORIZON CLUB</span>
+          <span class="brand-sub">HORIZON CLUB • EST. 2027</span>
         </div>
       </a>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html" class="active">الرئيسية</a></li>
-        <li><a href="index.html#about">عن النادي</a></li>
-        <li><a href="index.html#activities">الأنشطة</a></li>
+        <li><a href="#about">عن النادي</a></li>
+        <li><a href="#activities">الأنشطة</a></li>
         <li><a href="members.html">الأعضاء</a></li>
         <li><a href="suggestions.html">💡 الاقتراحات</a></li>
         <li><a href="admin.html" id="adminNavItem" class="admin-nav-link hidden">🛡️ الإدارة</a></li>
-        <li><a href="index.html#contact">تواصل معنا</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
       </ul>
 
       <div class="nav-actions">
+        <button type="button" class="theme-toggle-btn" id="langToggleBtn" onclick="toggleLanguage()" title="تغيير اللغة / Switch Language" style="font-size:0.78rem;font-weight:900;">EN</button>
         <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleDarkMode()" title="تبديل الوضع الليلي / النهاري">🌙</button>
-
         <a href="login.html" class="login-pill" id="authNavBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
           <span id="authNavText">تسجيل الدخول</span>
         </a>
-
         <span class="nav-divider"></span>
-
         <div class="social-icons">
           <a href="members.html" class="social-circle" title="أعضاء النادي">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
           </a>
-          <a href="https://www.tiktok.com/@ofoq_club" target="_blank" rel="noopener" class="social-circle" title="تيك توك">
+          <a href="https://www.tiktok.com/@ofoq_club?_r=1&_t=ZS-9CJMfDFT3Dw" target="_blank" rel="noopener" class="social-circle" title="تيك توك">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
           </a>
-          <a href="https://instagram.com/ofoq__club" target="_blank" rel="noopener" class="social-circle" title="إنستغرام">
+          <a href="https://www.instagram.com/ofoq__club?gwpx=MWMyY2wzaDN2NXIzNQ==" target="_blank" rel="noopener" class="social-circle" title="إنستغرام">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
           </a>
         </div>
-
         <button class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="القائمة">☰</button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <h1 class="hero-title">نادي أفق</h1>
-          <p class="hero-tagline">نتعلم .. نلعب .. نكتشف معاً</p>
-          <p class="hero-desc">نادي ترفيهي يجمع بين المعرفة والمرح، لنصنع معاً تجربة استثنائية!</p>
-          <div class="hero-cta-row">
-            <a href="login.html" class="cta-btn">
-              <span>انضم إلينا</span>
-              <span class="cta-arrow">←</span>
-            </a>
-            <a href="suggestions.html" class="cta-secondary">
-              <span>💡 شاركنا اقتراحك</span>
-            </a>
-          </div>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">★ HORIZON CLUB • خميس مليانة</div>
+        <h1 id="heroTitle">مليت من جو القراية؟</h1>
+        <h2 id="heroSub">جيب فضولك، والباقي علينا!</h2>
+        <p id="heroDesc">نتعلم بلا ملل، نستمتع بلا إضاعة وقت، ونبني صداقات حقيقية في جو شبابي مليء بالتحدي والإبداع.</p>
+        <div class="hero-btns">
+          <a href="login.html" class="btn-primary-gold" id="heroBtnJoin">انضم إلينا الآن ✨</a>
+          <a href="#activities" class="btn-outline-cream" id="heroBtnExplore">اكتشف أنشطتنا</a>
         </div>
-
-        <div class="hero-emblem-wrap">
-          <span class="sparkle" style="top: 10px; right: 18%;">✦</span>
-          <span class="sparkle" style="bottom: 18px; right: 14%;">✦</span>
-          <span class="sparkle" style="top: 22px; left: 16%;">✧</span>
-          <div class="hero-emblem-ring">
-            <img src="icon-512.png" alt="شعار نادي أفق HORIZON CLUB" onerror="this.src='https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=300&name=HORIZON+CLUB'" />
-          </div>
+        <div class="hero-stats">
+          <div class="stat-pill">📍 خميس مليانة</div>
+          <div class="stat-pill">🎯 6 مجالات وأنشطة</div>
+          <div class="stat-pill">💡 صندوق اقتراحات مفتوح</div>
         </div>
       </div>
     </section>
 
-    <section class="container" id="activities">
-      <div class="section-divider-title">
-        <h2>ماذا نقدم في أفق؟</h2>
+    <section class="section container" id="activities">
+      <div class="section-head">
+        <h2 id="actHeading">واش نديروا في أفق؟</h2>
+        <p id="actSub">6 مجالات تجمع الفضول، التحدي والمتعة</p>
       </div>
 
       <div class="activities-grid">
-        <article class="activity-card">
-          <div class="activity-icon">
-            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" />
-              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
-              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="rgba(212,166,68,0.22)" />
-              <polygon points="12 5 12.9 6.8 14.9 7.1 13.45 8.5 13.8 10.5 12 9.5 10.2 10.5 10.55 8.5 9.1 7.1 11.1 6.8 12 5" fill="#d4a644" stroke="none"/>
-            </svg>
-          </div>
+        <article class="act-card">
+          <span class="act-num">01</span>
+          <span class="act-icon">🏆</span>
           <h3>مسابقات المعرفة</h3>
           <p>تاريخ، علوم، جغرافيا وفنون في أجواء تنافسية ممتعة.</p>
+          <a href="suggestions.html" class="act-link">اقترح فكرة أو مسابقة ←</a>
         </article>
 
-        <article class="activity-card">
-          <div class="activity-icon">
-            <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="currentColor"/>
-              <circle cx="9.5" cy="11.5" r="1.2" fill="#d4a644"/><circle cx="12.5" cy="11.5" r="1.2" fill="#d4a644"/><circle cx="15.5" cy="11.5" r="1.2" fill="#d4a644"/>
-            </svg>
-          </div>
-          <h3>نقاشات حرة</h3>
-          <p>مواضيع مثيرة وظواهر علمية وأسئلة فلسفية من الحياة.</p>
-        </article>
-
-        <article class="activity-card">
-          <div class="activity-icon">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-              <polygon points="10 6 3 19 17 19" fill="currentColor"/><polygon points="10 6 7.5 11 10 10 12.5 11" fill="#94a3b8"/>
-              <polygon points="16 10 11 19 21 19" fill="#d4a644"/>
-              <polygon points="19 4 19.6 5.4 21 6 19.6 6.6 19 8 18.4 6.6 17 6 18.4 5.4" fill="#d4a644"/>
-            </svg>
-          </div>
-          <h3>مغامرات واكتشافات</h3>
-          <p>خرجات وزيارات ثقافية وألعاب البحث عن الكنز.</p>
-        </article>
-
-        <article class="activity-card">
-          <div class="activity-icon">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-              <rect x="2" y="7" width="20" height="11" rx="5.5" fill="currentColor"/>
-              <path d="M8 10.5v4M6 12.5h4" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
-              <circle cx="15.5" cy="11.5" r="1.1" fill="#d4a644"/><circle cx="17.5" cy="13.5" r="1.1" fill="#94a3b8"/>
-            </svg>
-          </div>
-          <h3>ألعاب وتعارف</h3>
-          <p>تمثيل أدوار ومسابقات خفيفة تكسر الجليد بين الأعضاء.</p>
-        </article>
-
-        <article class="activity-card">
-          <div class="activity-icon">
-            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 3h6"/><path d="M10 3v5.5L5.2 17.6A2 2 0 0 0 7 20.5h10a2 2 0 0 0 1.8-2.9L14 8.5V3"/>
-              <path d="M7.5 15h9" stroke="#d4a644" stroke-width="2"/>
-            </svg>
-          </div>
-          <h3>ورشات وتجارب</h3>
-          <p>تجارب علمية آمنة ومهارات عملية وأعمال يدوية.</p>
-        </article>
-
-        <article class="activity-card">
-          <div class="activity-icon">
-            <svg width="38" height="38" viewBox="0 0 24 24" fill="#d4a644">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-            </svg>
-          </div>
+        <article class="act-card">
+          <span class="act-num">02</span>
+          <span class="act-icon">🧩</span>
           <h3>ألغاز وتحديات</h3>
           <p>تفكير منطقي وذكاء جماعي في تحديات تجمع الفريق.</p>
+          <a href="suggestions.html" class="act-link">اقترح لغزاً أو تحدياً ←</a>
+        </article>
+
+        <article class="act-card">
+          <span class="act-num">03</span>
+          <span class="act-icon">🧪</span>
+          <h3>ورشات وتجارب</h3>
+          <p>تجارب علمية آمنة ومهارات عملية وأعمال يدوية.</p>
+          <a href="suggestions.html" class="act-link">اقترح ورشة عملية ←</a>
+        </article>
+
+        <article class="act-card">
+          <span class="act-num">04</span>
+          <span class="act-icon">💬</span>
+          <h3>نقاشات حرة</h3>
+          <p>مواضيع مثيرة وظواهر علمية وأسئلة فلسفية عن الحياة.</p>
+          <a href="suggestions.html" class="act-link">اقترح موضوع نقاش ←</a>
+        </article>
+
+        <article class="act-card">
+          <span class="act-num">05</span>
+          <span class="act-icon">⛰️</span>
+          <h3>مغامرات واكتشافات</h3>
+          <p>خرجات وزيارات ثقافية وألعاب البحث عن الكنز.</p>
+          <a href="suggestions.html" class="act-link">اقترح وجهة أو خرجة ←</a>
+        </article>
+
+        <article class="act-card">
+          <span class="act-num">06</span>
+          <span class="act-icon">🎮</span>
+          <h3>ألعاب وتعارف</h3>
+          <p>تمثيل أدوار ومسابقات خفيفة تكسر الجليد بين الأعضاء.</p>
+          <a href="suggestions.html" class="act-link">اقترح لعبة جماعية ←</a>
         </article>
       </div>
     </section>
 
     <section class="container" id="about">
-      <div class="about-banner">
-        <div class="about-text">
-          <h2>عن النادي</h2>
-          <p>
-            نادي أفق هو فضاء شبابي يجمع بين التسلية والتعلم، حيث نكتشف مهارات جديدة، نكوّن صداقات، ونستمتع بوقتنا في أجواء ملهمة وتفاعلية.
-          </p>
-        </div>
-
-        <div class="banner-emblem">
-          <img src="icon-512.png" alt="شعار نادي أفق" onerror="this.src='https://ui-avatars.com/api/?background=1d2939&color=d4a644&size=200&name=أفق'" />
-        </div>
-
-        <div class="quote-box">
-          <p class="quote-title">
-            <span class="quote-mark">”</span>
-            بلا خبرة، بلا تعقيد...<br />
-            جيب فضولك وحماسك برك!
-          </p>
-          <a href="#contact" class="contact-dark-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-            تواصل معنا
-          </a>
-        </div>
+      <div class="join-banner">
+        <h3 id="joinTitle">بلا خبرة بلا تعقيد، جيب فضولك وحماسك برك!</h3>
+        <p id="joinSub">سجّل حسابك الآن واحصل على بطاقة عضوية نادي أفق الرقمية.</p>
+        <a href="login.html" class="btn-primary-gold" id="joinBtn">سجل كعضو الآن</a>
       </div>
     </section>
   </main>
@@ -806,45 +529,27 @@
   <footer class="footer" id="contact">
     <div class="container footer-inner">
       <div class="footer-copy">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polyline points="3 17 9 11 13 15 21 7"/>
-          <polyline points="14 7 21 7 21 14"/>
-        </svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>
         <span>جميع الحقوق محفوظة © نادي أفق 2027</span>
       </div>
-
       <div class="footer-contacts">
-        <a href="https://instagram.com/ofoq__club" target="_blank" rel="noopener" class="footer-item" dir="ltr">
-          <span class="footer-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
-          </span>
+        <a href="https://www.instagram.com/ofoq__club?gwpx=MWMyY2wzaDN2NXIzNQ==" target="_blank" rel="noopener" class="footer-item" dir="ltr">
+          <span class="footer-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span>
           <span>@ofoq__club</span>
         </a>
-
         <span class="footer-sep"></span>
-
-        <a href="https://www.tiktok.com/@ofoq_club" target="_blank" rel="noopener" class="footer-item" dir="ltr">
-          <span class="footer-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-          </span>
+        <a href="https://www.tiktok.com/@ofoq_club?_r=1&_t=ZS-9CJMfDFT3Dw" target="_blank" rel="noopener" class="footer-item" dir="ltr">
+          <span class="footer-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></span>
           <span>@ofoq_club</span>
         </a>
-
         <span class="footer-sep"></span>
-
         <a href="mailto:ofoqclub3@gmail.com" class="footer-item" dir="ltr">
-          <span class="footer-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          </span>
+          <span class="footer-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
           <span>ofoqclub3@gmail.com</span>
         </a>
-
         <span class="footer-sep"></span>
-
         <span class="footer-item">
-          <span class="footer-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
-          </span>
+          <span class="footer-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
           <span>خميس مليانة</span>
         </span>
       </div>
@@ -854,11 +559,8 @@
   <script>
     function updateThemeBtnIcon() {
       const btn = document.getElementById("themeToggleBtn");
-      if (btn) {
-        btn.textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
-      }
+      if (btn) btn.textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
     }
-
     function toggleDarkMode() {
       const isDark = document.documentElement.classList.toggle("dark");
       localStorage.setItem("ofoq_theme", isDark ? "dark" : "light");
@@ -866,14 +568,89 @@
     }
     updateThemeBtnIcon();
 
+    const I18N = {
+      ar: {
+        dir: "rtl", btn: "EN",
+        nav_home: "الرئيسية", nav_about: "عن النادي", nav_activities: "الأنشطة",
+        nav_members: "الأعضاء", nav_suggestions: "💡 الاقتراحات", nav_admin: "🛡️ الإدارة", nav_contact: "تواصل معنا",
+        login_btn: "تسجيل الدخول", account_btn: "حسابي",
+        footer_copy: "جميع الحقوق محفوظة © نادي أفق 2027", city: "خميس مليانة",
+        hero_title: "مليت من جو القراية؟", hero_sub: "جيب فضولك، والباقي علينا!",
+        hero_desc: "نتعلم بلا ملل، نستمتع بلا إضاعة وقت، ونبني صداقات حقيقية في جو شبابي مليء بالتحدي والإبداع.",
+        hero_btn_join: "انضم إلينا الآن ✨", hero_btn_explore: "اكتشف أنشطتنا",
+        act_heading: "واش نديروا في أفق؟", act_sub: "6 مجالات تجمع الفضول، التحدي والمتعة",
+        join_title: "بلا خبرة بلا تعقيد، جيب فضولك وحماسك برك!",
+        join_sub: "سجّل حسابك الآن واحصل على بطاقة عضوية نادي أفق الرقمية.", join_btn: "سجل كعضو الآن"
+      },
+      en: {
+        dir: "ltr", btn: "ع",
+        nav_home: "Home", nav_about: "About", nav_activities: "Activities",
+        nav_members: "Members", nav_suggestions: "💡 Suggestions", nav_admin: "🛡️ Admin", nav_contact: "Contact",
+        login_btn: "Login", account_btn: "My Account",
+        footer_copy: "All rights reserved © Ofoq Club 2027", city: "Khemis Miliana",
+        hero_title: "Tired of routine studying?", hero_sub: "Bring your curiosity, leave the rest to us!",
+        hero_desc: "Learn without boredom, enjoy without wasting time, and build real friendships in a creative youth atmosphere.",
+        hero_btn_join: "Join Us Now ✨", hero_btn_explore: "Explore Activities",
+        act_heading: "What do we do at Ofoq?", act_sub: "6 tracks combining curiosity, challenge, and fun",
+        join_title: "No experience needed — just bring your curiosity and energy!",
+        join_sub: "Create your account now and get your digital Ofoq Club membership pass.", join_btn: "Register as a Member"
+      }
+    };
+
+    function applyLanguage(lang) {
+      const t = I18N[lang] || I18N.ar;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      const btn = document.getElementById("langToggleBtn");
+      if (btn) btn.textContent = t.btn;
+
+      const navMap = {
+        'index.html': t.nav_home, '#about': t.nav_about, '#activities': t.nav_activities,
+        'members.html': t.nav_members, 'suggestions.html': t.nav_suggestions,
+        'admin.html': t.nav_admin, '#contact': t.nav_contact
+      };
+      document.querySelectorAll('#navLinks a').forEach(a => {
+        const href = a.getAttribute('href');
+        if (navMap[href]) a.textContent = navMap[href];
+      });
+      const authTxt = document.getElementById("authNavText");
+      if (authTxt) {
+        authTxt.textContent = (authTxt.textContent.includes("حساب") || authTxt.textContent.includes("Account"))
+          ? t.account_btn : t.login_btn;
+      }
+      document.getElementById("heroTitle").textContent = t.hero_title;
+      document.getElementById("heroSub").textContent = t.hero_sub;
+      document.getElementById("heroDesc").textContent = t.hero_desc;
+      document.getElementById("heroBtnJoin").textContent = t.hero_btn_join;
+      document.getElementById("heroBtnExplore").textContent = t.hero_btn_explore;
+      document.getElementById("actHeading").textContent = t.act_heading;
+      document.getElementById("actSub").textContent = t.act_sub;
+      document.getElementById("joinTitle").textContent = t.join_title;
+      document.getElementById("joinSub").textContent = t.join_sub;
+      document.getElementById("joinBtn").textContent = t.join_btn;
+
+      const copySpan = document.querySelector(".footer-copy span");
+      if (copySpan) copySpan.textContent = t.footer_copy;
+      document.querySelectorAll(".footer-item span:last-child").forEach(sp => {
+        if (sp.textContent.includes("خميس") || sp.textContent.includes("Khemis")) sp.textContent = t.city;
+      });
+    }
+
+    function toggleLanguage() {
+      const next = localStorage.getItem("ofoq_lang") === "en" ? "ar" : "en";
+      localStorage.setItem("ofoq_lang", next);
+      applyLanguage(next);
+    }
+    applyLanguage(localStorage.getItem("ofoq_lang") || "ar");
+
     const SUPABASE_URL = "https://sichzcohndhpqafwrili.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_i3GuZpCZ1Ayl2ZNYTit0FQ_siBVq7Au";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
     const ADMIN_EMAILS = ["aminerahene@gmail.com"];
 
     function isUserAdmin(user, memberRecord) {
       if (!user) return false;
+      if (memberRecord?.is_founder === true) return true;
       if (ADMIN_EMAILS.includes((user.email || "").toLowerCase())) return true;
       const role = (memberRecord?.role || "").toLowerCase();
       return role === "admin" || role === "مدير" || role === "إدارة" || memberRecord?.is_admin === true;
@@ -884,26 +661,14 @@
       const btn = document.getElementById("authNavBtn");
       const txt = document.getElementById("authNavText");
       const adminNav = document.getElementById("adminNavItem");
-
       if (session?.user) {
-        if (btn && txt) {
-          btn.href = "profile.html";
-          txt.textContent = "حسابي";
-        }
-        const { data: member } = await supabaseClient
-          .from("members")
-          .select("*")
-          .eq("id", session.user.id)
-          .maybeSingle();
-
-        if (isUserAdmin(session.user, member) && adminNav) {
-          adminNav.classList.remove("hidden");
-        }
-        return { session, member };
+        const lang = localStorage.getItem("ofoq_lang") || "ar";
+        if (btn && txt) { btn.href = "profile.html"; txt.textContent = I18N[lang].account_btn; }
+        const { data: member } = await supabaseClient.from("members").select("*").eq("id", session.user.id).maybeSingle();
+        if (isUserAdmin(session.user, member) && adminNav) adminNav.classList.remove("hidden");
       }
-      return { session: null, member: null };
     }
-    const navReady = syncNavAuth();
+    syncNavAuth();
   </script>
 </body>
 </html>
